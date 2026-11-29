@@ -12,25 +12,28 @@ import { routes } from "@/lib/routes"
 
 const dateFormat = new Intl.DateTimeFormat("vi-VN", { dateStyle: "short", timeZone: "Asia/Ho_Chi_Minh" })
 
-/** TODO: replace with the latest published articles from the database. */
-const articles: ArticleSummary[] = [
+/** TODO: replace with the latest articles from the database. Placeholders have no date yet. */
+const articles: (Omit<ArticleSummary, "category" | "createdAt"> & { createdAt: Date | null })[] = [
   {
-    title: "So sánh máy ép bùn khung bản và băng tải: nên chọn loại nào?",
-    slug: "so-sanh-may-ep-bun-khung-ban-va-bang-tai",
-    excerpt: "Khác biệt về độ khô bùn, chi phí đầu tư và chế độ vận hành giữa hai dòng máy phổ biến nhất.",
-    publishedAt: null,
+    title: "Máy ép bùn trục vít đa đĩa: nguyên lý hoạt động và ưu điểm",
+    slug: "may-ep-bun-truc-vit-da-dia-nguyen-ly-va-uu-diem",
+    excerpt: "Vì sao dòng máy trục vít đa đĩa ít tắc nghẽn, tiết kiệm nước rửa và xử lý được nhiều loại bùn.",
+    createdAt: null,
+    image: null,
   },
   {
-    title: "Cách chọn máy ép bùn theo lưu lượng bùn",
-    slug: "cach-chon-may-ep-bun-theo-luu-luong",
-    excerpt: "Hướng dẫn tính công suất máy dựa trên lưu lượng, nồng độ bùn và thời gian vận hành.",
-    publishedAt: null,
+    title: "Tuyển nổi siêu nông khác gì bể tuyển nổi truyền thống?",
+    slug: "tuyen-noi-sieu-nong-khac-gi-tuyen-noi-truyen-thong",
+    excerpt: "So sánh hiệu suất tách dầu mỡ, chất rắn lơ lửng và diện tích lắp đặt giữa hai giải pháp.",
+    createdAt: null,
+    image: null,
   },
   {
-    title: "Bảo trì máy ép bùn trục vít đúng cách",
-    slug: "bao-tri-may-ep-bun-truc-vit",
+    title: "Bảo trì máy ép bùn trục vít đa đĩa đúng cách",
+    slug: "bao-tri-may-ep-bun-truc-vit-da-dia",
     excerpt: "Checklist bảo trì định kỳ giúp máy vận hành ổn định và kéo dài tuổi thọ.",
-    publishedAt: null,
+    createdAt: null,
+    image: null,
   },
 ]
 
@@ -57,9 +60,9 @@ export function NewsAndQuote() {
                     {article.excerpt}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    {article.publishedAt ? (
-                      <time dateTime={article.publishedAt.toISOString()}>
-                        {dateFormat.format(article.publishedAt)}
+                    {article.createdAt ? (
+                      <time dateTime={article.createdAt.toISOString()}>
+                        {dateFormat.format(article.createdAt)}
                       </time>
                     ) : (
                       "[Ngày đăng]"

@@ -1,13 +1,15 @@
 import { z } from "zod"
 
 /*
- * Building blocks shared by every entity schema in src/features/*.
- * Database-agnostic: ids are plain strings (cuid/uuid/ObjectId all fit).
+ * Building blocks shared by the entity schemas in src/features/*.
+ * Each entity schema mirrors one database table (camelCase field names, as in
+ * Prisma Client); mappers convert storage types into these shapes.
  */
 
-export const idSchema = z.string().min(1)
+/** Database ids are BIGINT; mappers turn them into decimal strings (bigint is not JSON-serializable). */
+export const idSchema = z.string().regex(/^\d+$/, "Id không hợp lệ")
 
-/** URL segment: lowercase, no diacritics, words joined by "-" (e.g. "may-ep-bun-khung-ban"). */
+/** URL segment: lowercase, no diacritics, words joined by "-" (e.g. "may-ep-bun-truc-vit-da-dia"). */
 export const slugSchema = z
   .string()
   .trim()
@@ -18,24 +20,47 @@ export const timestampsSchema = z.object({
   updatedAt: z.date(),
 })
 
-/** "Ẩn/hiện" toggle used by categories, products and projects in Admin. */
-export const visibilitySchema = z.enum(["visible", "hidden"])
-export type Visibility = z.infer<typeof visibilitySchema>
-
-/** Uploaded image. `alt` is required: it is both accessibility and image SEO. */
-export const imageSchema = z.object({
-  url: z.string().min(1),
-  alt: z.string().trim().min(1, "Vui lòng nhập mô tả ảnh (alt)"),
-  width: z.number().int().positive().optional(),
-  height: z.number().int().positive().optional(),
-})
-export type Image = z.infer<typeof imageSchema>
-
+/** One item of a `faqs_vi` / `faqs_en` JSONB column. */
 export const faqItemSchema = z.object({
   question: z.string().trim().min(1),
   answer: z.string().trim().min(1),
 })
 export type FaqItem = z.infer<typeof faqItemSchema>
+
+/**
+ * One item of an `images` JSONB column. The file lives in object storage; only
+ * its URL is stored. Alt text is required in Vietnamese (accessibility + image SEO)
+ * and optional in English (falls back to Vietnamese on English pages).
+ * Width/height let next/image reserve space and avoid layout shift.
+ */
+export const imageSchema = z.object({
+  url: z.string().trim().min(1),
+  altVi: z.string().trim().min(1, "Vui lòng nhập mô tả ảnh (alt)").max(200),
+  altEn: z
+    .string()
+    .trim()
+    .max(200)
+    .nullable()
+    .default(null)
+    .transform((value) => value || null),
+  width: z.number().int().positive().nullable().default(null),
+  height: z.number().int().positive().nullable().default(null),
+})
+export type StoredImage = z.output<typeof imageSchema>
+
+/** One item of a `videos` JSONB column: a YouTube link or an uploaded file URL. */
+export const videoSchema = z.object({
+  url: z.url("Link video không hợp lệ"),
+})
+export type StoredVideo = z.infer<typeof videoSchema>
+
+/** An image as a page renders it: alt already resolved for the page's locale. */
+export type ImageView = {
+  url: string
+  alt: string
+  width: number | null
+  height: number | null
+}
 
 /** Vietnamese phone: 0xxxxxxxxx or +84xxxxxxxxx; spaces, dots and dashes are stripped. */
 export const vnPhoneSchema = z

@@ -4,12 +4,16 @@ import { ArrowRightIcon, ChevronRightIcon } from "lucide-react"
 import { ImagePlaceholder } from "@/components/shared/image-placeholder"
 import { SectionHeading } from "@/components/shared/section-heading"
 import { productCategories } from "@/config/site"
+import { productCategoryDefinitions } from "@/features/products/categories"
 import { revealDelay } from "@/lib/reveal"
 import { routes } from "@/lib/routes"
 
 export function CategoryShowcase() {
-  const machines = productCategories.slice(0, 3)
-  const accessories = productCategories.slice(3)
+  const featuredSlugs = new Set<string>(
+    productCategoryDefinitions.filter((category) => category.featured).map((category) => category.slug.vi)
+  )
+  const machines = productCategories.filter((category) => featuredSlugs.has(category.slug))
+  const accessories = productCategories.filter((category) => !featuredSlugs.has(category.slug))
 
   return (
     <section aria-labelledby="categories-title" className="container-page py-14 md:py-20">
@@ -17,11 +21,11 @@ export function CategoryShowcase() {
         align="center"
         eyebrow="Danh mục sản phẩm"
         title="Chọn dòng máy phù hợp với hệ thống của bạn"
-        description="Ba dòng máy ép bùn chủ lực cùng đầy đủ thiết bị đi kèm và phụ tùng thay thế."
+        description="Hai dòng thiết bị chủ lực cùng các thiết bị xử lý nước thải đi kèm."
         id="categories-title"
       />
 
-      <ul className="grid gap-5 md:grid-cols-3">
+      <ul className="grid gap-5 md:grid-cols-2">
         {machines.map((category, index) => (
           <li key={category.slug} data-reveal style={revealDelay(index, 120)}>
             <Link
@@ -48,7 +52,7 @@ export function CategoryShowcase() {
         ))}
       </ul>
 
-      <ul className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <ul className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-5">
         {accessories.map((category, index) => (
           <li key={category.slug} data-reveal style={revealDelay(index)}>
             <Link

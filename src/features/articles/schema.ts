@@ -1,46 +1,53 @@
 import { z } from "zod"
 
-import { idSchema, imageSchema, serverManagedKeys, slugSchema, timestampsSchema } from "@/types/common"
-import { seoFieldsSchema } from "@/types/seo"
+import {
+  faqItemSchema,
+  idSchema,
+  imageSchema,
+  serverManagedKeys,
+  slugSchema,
+  timestampsSchema,
+  type ImageView,
+} from "@/types/common"
 
-/* Knowledge / news articles (proposal §2.6, §3.4) */
+import { articleCategoryCodes } from "./categories"
 
-/** Topic used to group articles. No public page of its own, so no SEO fields. */
-export const articleTopicSchema = z.object({
-  id: idSchema,
-  slug: slugSchema,
-  name: z.string().trim().min(1),
-  sortOrder: z.number().int().default(0),
-})
-export type ArticleTopic = z.infer<typeof articleTopicSchema>
+/* Mirrors the `articles` table. `_vi` fields are required, `_en` fields are optional. */
 
-/** draft = "Lưu nháp", published = "Xuất bản", hidden = "Ẩn". */
-export const articleStatusSchema = z.enum(["draft", "published", "hidden"])
-export type ArticleStatus = z.infer<typeof articleStatusSchema>
+export const articleCategorySchema = z.enum(articleCategoryCodes)
 
 export const articleSchema = z.object({
   id: idSchema,
-  slug: slugSchema,
-  title: z.string().trim().min(1),
-  excerpt: z.string().trim(),
-  coverImage: imageSchema.optional(),
+  category: articleCategorySchema,
+  titleVi: z.string().trim().min(1).max(200),
+  titleEn: z.string().trim().max(200).nullable(),
+  slugVi: slugSchema.max(220),
+  slugEn: slugSchema.max(220).nullable(),
+  excerptVi: z.string().trim().max(300).nullable(),
+  excerptEn: z.string().trim().max(300).nullable(),
   /** Rich text HTML; H2/H3 headings feed the table of contents. */
-  content: z.string(),
-  topicId: idSchema.nullable(),
-  authorName: z.string().trim().min(1),
-  status: articleStatusSchema,
-  /** Set when first published; `updatedAt` is shown as "Cập nhật". */
-  publishedAt: z.date().nullable(),
-  featured: z.boolean().default(false),
-  /** "Sản phẩm liên quan" block inside the article. */
-  relatedProductIds: z.array(idSchema).default([]),
-  seo: seoFieldsSchema,
+  contentVi: z.string().min(1),
+  contentEn: z.string().nullable(),
+  faqsVi: z.array(faqItemSchema),
+  faqsEn: z.array(faqItemSchema),
+  /** First image is the cover (lists, share image); images inside the content are in the HTML. */
+  images: z.array(imageSchema),
+  /** "Thời gian đăng" = createdAt, "Thời gian sửa gần nhất" = updatedAt. */
   ...timestampsSchema.shape,
 })
 export type Article = z.infer<typeof articleSchema>
 
+/** Admin create/update form. */
 export const articleInputSchema = articleSchema.omit(serverManagedKeys)
 export type ArticleInput = z.infer<typeof articleInputSchema>
 
-/** Article as shown in lists ("Tin tức & kiến thức", related posts). */
-export type ArticleSummary = Pick<Article, "slug" | "title" | "excerpt" | "publishedAt">
+/* ---- Read models: one locale, only the fields a list or card renders ---- */
+
+/** Article as shown in lists ("Tin tức & kiến thức", projects, related posts). */
+export type ArticleSummary = Pick<Article, "category" | "createdAt"> & {
+  slug: string
+  title: string
+  excerpt: string | null
+  /** Cover image, or null to show a placeholder. */
+  image: ImageView | null
+}

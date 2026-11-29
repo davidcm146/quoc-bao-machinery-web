@@ -6,7 +6,7 @@ import { ImagePlaceholder } from "@/components/shared/image-placeholder"
 import { siteConfig } from "@/config/site"
 
 const highlights = [
-  "Khung bản · Băng tải · Trục vít",
+  "Ép bùn trục vít đa đĩa · Tuyển nổi siêu nông",
   "Bán mới & cho thuê theo công trình",
   "Lắp đặt, chạy thử, đào tạo vận hành",
 ]
@@ -29,11 +29,12 @@ export function Hero() {
             id="hero-title"
             className="text-3xl leading-tight font-bold text-brand-dark-foreground md:text-4xl lg:text-5xl"
           >
-            Máy ép bùn cho hệ thống xử lý nước thải công nghiệp &amp; sinh hoạt
+            Máy ép bùn &amp; thiết bị xử lý nước thải công nghiệp, sinh hoạt
           </h1>
           <p className="max-w-xl text-base text-brand-dark-foreground/80 md:text-lg">
-            {siteConfig.name} tư vấn, cung cấp và cho thuê máy ép bùn khung bản, băng tải, trục vít — chọn
-            đúng máy theo lưu lượng và loại bùn thực tế của nhà máy bạn.
+            {siteConfig.name} tư vấn, cung cấp và cho thuê máy ép bùn trục vít đa đĩa, thiết bị tuyển nổi siêu
+            nông cùng thiết bị lược rác, phản ứng đi kèm — chọn đúng thiết bị theo lưu lượng và đặc tính nước
+            thải thực tế của nhà máy bạn.
           </p>
           <ul className="flex flex-col gap-2 text-sm">
             {highlights.map((item) => (

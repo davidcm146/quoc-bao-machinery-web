@@ -22,7 +22,7 @@ const reasons = [
   {
     icon: PackageCheckIcon,
     title: "Sẵn phụ tùng",
-    text: "Vải lọc, tấm lọc và linh kiện thay thế luôn có sẵn trong kho.",
+    text: "Linh kiện và phụ tùng thay thế cho từng dòng máy luôn có sẵn trong kho.",
   },
 ]
 

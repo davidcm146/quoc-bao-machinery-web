@@ -9,12 +9,12 @@ import { Button } from "@/components/ui/button"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { quoteFormSchema, type QuoteFormInput } from "@/features/leads/schema"
+import { customerRequestFormSchema, type CustomerRequestFormInput } from "@/features/customer-requests/schema"
 
 /**
- * Quick quote form (proposal §2.8). Validation rules live in features/leads/schema.ts
+ * Quick quote form (proposal §2.8). Validation rules live in features/customer-requests/schema.ts
  * so the future server handler reuses exactly the same schema.
- * TODO(backend): POST to a Route Handler / Server Action that stores the lead
+ * TODO(backend): call a Server Action that stores the customer_requests row
  * and emails the person in charge; add anti-spam and the `submit_quote` event.
  */
 export function QuoteForm() {
@@ -23,7 +23,7 @@ export function QuoteForm() {
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<QuoteFormInput>({ resolver: zodResolver(quoteFormSchema) })
+  } = useForm<CustomerRequestFormInput>({ resolver: zodResolver(customerRequestFormSchema) })
 
   const onSubmit = handleSubmit(async () => {
     toast.info("Biểu mẫu chưa được kết nối máy chủ", {
@@ -35,12 +35,17 @@ export function QuoteForm() {
   return (
     <form onSubmit={onSubmit} noValidate aria-label="Yêu cầu báo giá nhanh">
       <FieldGroup className="gap-4">
-        <Field data-invalid={!!errors.name || undefined}>
+        <Field data-invalid={!!errors.customerName || undefined}>
           <FieldLabel htmlFor="quote-name">
             Họ tên <span className="text-destructive">*</span>
           </FieldLabel>
-          <Input id="quote-name" autoComplete="name" aria-invalid={!!errors.name} {...register("name")} />
-          <FieldError errors={[errors.name]} />
+          <Input
+            id="quote-name"
+            autoComplete="name"
+            aria-invalid={!!errors.customerName}
+            {...register("customerName")}
+          />
+          <FieldError errors={[errors.customerName]} />
         </Field>
 
         <Field data-invalid={!!errors.phone || undefined}>
@@ -60,7 +65,12 @@ export function QuoteForm() {
 
         <Field>
           <FieldLabel htmlFor="quote-need">Nhu cầu</FieldLabel>
-          <Textarea id="quote-need" rows={3} placeholder="Loại máy, lưu lượng bùn…" {...register("need")} />
+          <Textarea
+            id="quote-need"
+            rows={3}
+            placeholder="Loại máy, lưu lượng bùn…"
+            {...register("message")}
+          />
         </Field>
 
         <Button type="submit" size="lg" className="h-11 text-base" disabled={isSubmitting}>

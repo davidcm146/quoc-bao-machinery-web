@@ -6,9 +6,10 @@ import { ProductCard } from "@/components/shared/product-card"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { JsonLd } from "@/components/seo/json-ld"
 import { getProductCategory, productCategories } from "@/config/site"
-import type { CategorySummary, ProductCategory, ProductSummary } from "@/features/products/schema"
+import type { CategorySummary, ProductSummary } from "@/features/products/schema"
 import { routes } from "@/lib/routes"
 import { createMetadata, faqJsonLd, itemListJsonLd } from "@/lib/seo"
+import type { FaqItem } from "@/types/common"
 
 /*
  * EXAMPLE: how a new page plugs into the SEO kit.
@@ -19,14 +20,18 @@ import { createMetadata, faqJsonLd, itemListJsonLd } from "@/lib/seo"
  *   5. sitemap.ts            → already lists these URLs (from productCategories)
  */
 
-type CategoryPageContent = Pick<ProductCategory, "intro" | "faqs" | "seo"> & {
+/** Category pages are static (categories are not stored in the database). */
+type CategoryPageContent = {
+  intro: string
+  faqs: FaqItem[]
+  /** Overrides the default `<title>`; falls back to the category name. */
+  title?: string
   products: ProductSummary[]
 }
 
 /**
- * Placeholder content. TODO: replace with a DB query, e.g. getCategoryPage(slug),
- * returning the fields managed in Admin. Wrap it in React `cache()` so metadata
- * and page share one query.
+ * Placeholder content. TODO: intro/FAQs come from the business (static copy);
+ * products come from getProductsByCategory(category) in features/products/queries.ts.
  */
 function getCategoryContent(category: CategorySummary): CategoryPageContent {
   return {
@@ -35,19 +40,16 @@ function getCategoryContent(category: CategorySummary): CategoryPageContent {
       { question: `${category.name} giá bao nhiêu?`, answer: "[Câu trả lời do doanh nghiệp cung cấp.]" },
       { question: "Thời gian giao hàng và lắp đặt?", answer: "[Câu trả lời do doanh nghiệp cung cấp.]" },
       {
-        question: "Bao lâu thì cần bảo trì, thay vải lọc?",
+        question: "Bao lâu thì cần bảo trì định kỳ?",
         answer: "[Câu trả lời do doanh nghiệp cung cấp.]",
       },
     ],
-    // Empty SEO fields fall back to name/description in generateMetadata
-    seo: { title: `${category.name} - Báo giá, thông số, lắp đặt toàn quốc` },
+    title: `${category.name} - Báo giá, thông số, lắp đặt toàn quốc`,
     products: Array.from({ length: 8 }, (_, i) => ({
       slug: `model-${i + 1}`,
-      categorySlug: category.slug,
       name: `${category.name} [MODEL ${i + 1}]`,
-      price: null,
-      keySpec: { label: "Thông số chính", value: "[xx]" },
-      rentable: false,
+      categorySlug: category.slug,
+      image: null,
     })),
   }
 }
@@ -61,10 +63,10 @@ export async function generateMetadata({ params }: PageProps<"/san-pham/[categor
   const category = getProductCategory(slug)
   if (!category) return {}
 
-  const { seo } = getCategoryContent(category)
+  const { title } = getCategoryContent(category)
   return createMetadata({
-    title: seo.title ?? category.name,
-    description: seo.description ?? category.description,
+    title: title ?? category.name,
+    description: category.description,
     path: routes.category(category.slug),
   })
 }
