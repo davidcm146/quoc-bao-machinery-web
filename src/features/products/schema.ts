@@ -13,7 +13,7 @@ import {
 } from "@/types/common"
 import type { Locale } from "@/types/i18n"
 
-import { productCategoryCodes } from "./categories"
+import { productCategoryCodes, type ProductCategoryCode } from "./categories"
 
 /* Mirrors the `products` table. `_vi` fields are required, `_en` fields are optional. */
 
@@ -41,13 +41,13 @@ export type Product = z.infer<typeof productSchema>
 
 /* ---- Admin create/update form -------------------------------------- */
 
-/** Optional text input: an empty box is stored as NULL. */
+/** Optional text input: an empty box, null or a missing field is stored as NULL. */
 const optionalText = (max?: number) =>
-  (max ? z.string().trim().max(max) : z.string().trim()).nullable().transform((value) => value || null)
+  (max ? z.string().trim().max(max) : z.string().trim()).nullish().transform((value) => value || null)
 
 const optionalSlug = z
   .union([z.literal(""), slugSchema.max(120)])
-  .nullable()
+  .nullish()
   .transform((value) => value || null)
 
 export const productInputSchema = z
@@ -91,8 +91,20 @@ export const productListFilterSchema = z.object({
 })
 export type ProductListFilter = z.input<typeof productListFilterSchema>
 
+/** One row of the Admin product table: no long text, so the list stays light. */
+export type ProductListItem = Pick<
+  Product,
+  "id" | "category" | "nameVi" | "nameEn" | "slugVi" | "slugEn" | "createdAt" | "updatedAt"
+> & {
+  categoryName: string
+  /** False when name_en / slug_en are empty (the product has no English page). */
+  hasEnglishPage: boolean
+  /** Main image (Vietnamese alt), or null. */
+  image: ImageView | null
+}
+
 export type ProductList = {
-  items: Product[]
+  items: ProductListItem[]
   total: number
   page: number
   pageSize: number
@@ -105,6 +117,16 @@ export type CategorySummary = {
   slug: string
   name: string
   description: string
+}
+
+/** Options for public product lists (category page, homepage, related products). */
+export type ProductSummaryQuery = {
+  locale: Locale
+  category?: ProductCategoryCode
+  /** Newest first; omit for all. */
+  limit?: number
+  /** Leave this product out, e.g. the current one under "related products". */
+  excludeId?: string
 }
 
 /** Product as shown on a card. */

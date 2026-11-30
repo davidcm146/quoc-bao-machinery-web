@@ -36,7 +36,7 @@ async function findDuplicates(
 export async function createArticle(
   data: ArticleInputData,
 ): Promise<ArticleMutationResult> {
-  var actor = await requireAdmin()
+  const actor = await requireAdmin()
 
   try {
     return await db.$transaction(async (tx) => {
@@ -74,7 +74,7 @@ export async function updateArticle(
   id: bigint,
   data: ArticleInputData,
 ): Promise<ArticleMutationResult> {
-  var actor = await requireAdmin()
+  const actor = await requireAdmin()
 
   try {
     return await db.$transaction(async (tx) => {
@@ -119,7 +119,7 @@ export async function updateArticle(
 
 /** Delete an article. */
 export async function deleteArticle(id: bigint): Promise<ActionResult> {
-  var actor = await requireAdmin()
+  const actor = await requireAdmin()
 
   try {
     return await db.$transaction(async (tx) => {

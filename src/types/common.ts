@@ -6,10 +6,17 @@ import { z } from "zod"
  * Prisma Client); mappers convert storage types into these shapes.
  */
 
-/** Database ids are BIGINT; mappers turn them into decimal strings (bigint is not JSON-serializable). */
-export const idSchema = z.string().regex(/^\d+$/, "Id không hợp lệ")
+export const idSchema = z.string().regex(/^\d{1,19}$/, "Id không hợp lệ")
 
-/** URL segment: lowercase, no diacritics, words joined by "-" (e.g. "may-ep-bun-truc-vit-da-dia"). */
+const MAX_BIGINT = BigInt("9223372036854775807")
+
+export function parseId(value: unknown): bigint | null {
+  const parsed = idSchema.safeParse(value)
+  if (!parsed.success) return null
+  const id = BigInt(parsed.data)
+  return id > BigInt(0) && id <= MAX_BIGINT ? id : null
+}
+
 export const slugSchema = z
   .string()
   .trim()
