@@ -1,14 +1,16 @@
+
 import { z } from "zod"
 
 import {
   faqItemSchema,
   idSchema,
   imageSchema,
-  serverManagedKeys,
   slugSchema,
   timestampsSchema,
+  type FaqItem,
   type ImageView,
 } from "@/types/common"
+import type { Locale } from "@/types/i18n"
 
 import { articleCategoryCodes } from "./categories"
 
@@ -19,15 +21,15 @@ export const articleCategorySchema = z.enum(articleCategoryCodes)
 export const articleSchema = z.object({
   id: idSchema,
   category: articleCategorySchema,
-  titleVi: z.string().trim().min(1).max(200),
-  titleEn: z.string().trim().max(200).nullable(),
+  titleVi: z.string().trim().min(1, "Vui lòng nhập tiêu đề bài viết").max(200),
+  titleEn: z.string().trim().max(200),
   slugVi: slugSchema.max(220),
-  slugEn: slugSchema.max(220).nullable(),
+  slugEn: slugSchema.max(220),
   excerptVi: z.string().trim().max(300).nullable(),
-  excerptEn: z.string().trim().max(300).nullable(),
+  excerptEn: z.string().trim().max(300),
   /** Rich text HTML; H2/H3 headings feed the table of contents. */
-  contentVi: z.string().min(1),
-  contentEn: z.string().nullable(),
+  contentVi: z.string().min(1, "Vui lòng nhập nội dung bài viết"),
+  contentEn: z.string(),
   faqsVi: z.array(faqItemSchema),
   faqsEn: z.array(faqItemSchema),
   /** First image is the cover (lists, share image); images inside the content are in the HTML. */
@@ -35,11 +37,80 @@ export const articleSchema = z.object({
   /** "Thời gian đăng" = createdAt, "Thời gian sửa gần nhất" = updatedAt. */
   ...timestampsSchema.shape,
 })
+
 export type Article = z.infer<typeof articleSchema>
 
-/** Admin create/update form. */
-export const articleInputSchema = articleSchema.omit(serverManagedKeys)
-export type ArticleInput = z.infer<typeof articleInputSchema>
+/* ---- Admin create/update form -------------------------------------- */
+
+/** Optional text input: an empty box is stored as NULL. */
+const optionalText = (max?: number) =>
+  (max ? z.string().trim().max(max) : z.string().trim())
+    .nullable()
+    .transform((value: string | null) => value || null)
+
+const optionalSlug = z
+  .union([z.literal(""), slugSchema.max(220)])
+  .nullable()
+  .transform((value: string | null) => value || null)
+
+export const articleInputSchema = z
+  .object({
+    category: articleCategorySchema,
+    titleVi: articleSchema.shape.titleVi,
+    titleEn: optionalText(200),
+    slugVi: articleSchema.shape.slugVi,
+    slugEn: optionalSlug,
+    excerptVi: optionalText(300),
+    excerptEn: optionalText(300),
+    contentVi: z.string().trim().min(1, "Vui lòng nhập nội dung bài viết"),
+    contentEn: optionalText(),
+    faqsVi: z.array(faqItemSchema).default([]),
+    faqsEn: z.array(faqItemSchema).default([]),
+    images: z.array(imageSchema).default([]),
+  })
+  .superRefine(
+  (
+    article: {
+      titleEn: string | null
+      slugEn: string | null
+    },
+    ctx: z.RefinementCtx
+  ) => {
+    // The English page exists only when it has both a title and a slug.
+    if ((article.titleEn === null) !== (article.slugEn === null)) {
+      ctx.addIssue({
+        code: "custom",
+        path: [article.titleEn === null ? "titleEn" : "slugEn"],
+        message: "Nhập cả tiêu đề và slug tiếng Anh, hoặc để trống cả hai",
+      })
+    }
+  }
+)
+
+/** What the form sends. */
+export type ArticleInput = z.input<typeof articleInputSchema>
+
+/** What mutations receive after validation (empty strings already turned into null). */
+export type ArticleInputData = z.output<typeof articleInputSchema>
+
+/* ---- Admin list filters -------------------------------------------- */
+
+export const articleListFilterSchema = z.object({
+  category: articleCategorySchema.optional(),
+  /** Matches the Vietnamese or English title, case-insensitive. */
+  search: z.string().trim().max(100).optional(),
+  page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce.number().int().min(1).max(100).default(20),
+})
+
+export type ArticleListFilter = z.input<typeof articleListFilterSchema>
+
+export type ArticleList = {
+  items: Article[]
+  total: number
+  page: number
+  pageSize: number
+}
 
 /* ---- Read models: one locale, only the fields a list or card renders ---- */
 
@@ -50,4 +121,23 @@ export type ArticleSummary = Pick<Article, "category" | "createdAt"> & {
   excerpt: string | null
   /** Cover image, or null to show a placeholder. */
   image: ImageView | null
+}
+
+/** Article detail page in one locale. */
+export type ArticleDetail = Pick<Article, "id" | "category" | "createdAt" | "updatedAt"> & {
+  locale: Locale
+  slug: string
+  title: string
+  excerpt: string | null
+  content: string
+  faqs: FaqItem[]
+  images: ImageView[]
+  /** This article's slug in each locale (null = no page in that locale): hreflang, language switcher. */
+  slugs: Record<Locale, string | null>
+}
+
+/** One article URL per locale, for the sitemap and generateStaticParams. */
+export type ArticlePath = {
+  slug: string
+  updatedAt: Date
 }
