@@ -1,0 +1,15 @@
+# HTTPS certificates are issued and renewed automatically by Caddy.
+# SITE_DOMAIN is the address the site lives at; SITE_DOMAIN_ALIAS redirects to it
+# (e.g. SITE_DOMAIN=www.example.vn, SITE_DOMAIN_ALIAS=example.vn).
+
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy app:3000 {
+		# Send streamed page parts as soon as they are ready.
+		flush_interval -1
+	}
+}
+
+{$SITE_DOMAIN_ALIAS} {
+	redir https://{$SITE_DOMAIN}{uri} permanent
+}

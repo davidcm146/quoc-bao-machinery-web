@@ -1,0 +1,89 @@
+# Production stack for one VPS. Run it with deploy/deploy.sh (values come from deploy/.env).
+#   caddy    HTTPS (free Let's Encrypt certificates) → app
+#   app      the website
+#   db       PostgreSQL; its data is kept in the `pgdata` volume
+#   migrate  applies database migrations before each release, then exits
+name: quoc-bao
+
+x-database: &database
+  POSTGRES_USER: ${POSTGRES_USER:-quocbao}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in deploy/.env}
+  POSTGRES_DB: ${POSTGRES_DB:-quoc_bao_machinery}
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment: *database
+    # Reachable from the VPS itself only (the build and backups use it), never from the internet.
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build:
+      context: ..
+      target: migrator
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-quocbao}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-quoc_bao_machinery}
+    depends_on:
+      db:
+        condition: service_healthy
+    profiles: ["tools"] # started only by deploy.sh
+    restart: "no"
+
+  app:
+    # Built by deploy.sh (the build needs the database, which Compose builds cannot reach).
+    image: quoc-bao-app:latest
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-quocbao}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-quoc_bao_machinery}
+    volumes:
+      # Pages and optimized images regenerated after Admin edits survive restarts.
+      - nextcache:/app/.next/cache
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?Set SITE_DOMAIN in deploy/.env}
+      SITE_DOMAIN_ALIAS: ${SITE_DOMAIN_ALIAS:?Set SITE_DOMAIN_ALIAS in deploy/.env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  nextcache:
+  caddy_data:
+  caddy_config:
