@@ -1,4 +1,5 @@
 import { FloatingContact } from "@/components/layout/floating-contact"
+import { MobileBottomBar } from "@/components/layout/mobile-bottom-bar"
 import { SiteFooter } from "@/components/layout/site-footer"
 import { SiteHeader } from "@/components/layout/site-header"
 import { JsonLd } from "@/components/seo/json-ld"
@@ -24,6 +25,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       </main>
       <SiteFooter />
       <FloatingContact />
+      <MobileBottomBar />
       <ScrollReveal />
       {/* Without JS the observer never runs – keep revealed content visible */}
       <noscript>

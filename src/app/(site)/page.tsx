@@ -1,12 +1,14 @@
-import { CategoryShowcase } from "@/components/home/category-showcase"
+import { AboutSection } from "@/components/home/about-section"
+import { ContactCta } from "@/components/home/contact-cta"
 import { FeaturedProducts } from "@/components/home/featured-products"
 import { Hero } from "@/components/home/hero"
-import { NewsAndQuote } from "@/components/home/news-and-quote"
+import { IndustriesGrid } from "@/components/home/industries-grid"
+import { NewsHighlight } from "@/components/home/news-highlight"
+import { PartnersMarquee } from "@/components/home/partners-marquee"
 import { ProcessSteps } from "@/components/home/process-steps"
-import { ProjectsShowcase } from "@/components/home/projects-showcase"
 import { RentalPromo } from "@/components/home/rental-promo"
+import { StatsBand } from "@/components/home/stats-band"
 import { TrustStrip } from "@/components/home/trust-strip"
-import { WhyChooseUs } from "@/components/home/why-choose-us"
 import { JsonLd } from "@/components/seo/json-ld"
 import { siteConfig } from "@/config/site"
 import { createMetadata, websiteJsonLd } from "@/lib/seo"
@@ -22,13 +24,15 @@ export default function HomePage() {
     <>
       <Hero />
       <TrustStrip />
-      <CategoryShowcase />
+      <AboutSection />
+      <StatsBand />
       <FeaturedProducts />
       <RentalPromo />
-      <WhyChooseUs />
+      <IndustriesGrid />
+      <PartnersMarquee />
       <ProcessSteps />
-      <ProjectsShowcase />
-      <NewsAndQuote />
+      <NewsHighlight />
+      <ContactCta />
       <JsonLd data={websiteJsonLd()} />
     </>
   )

@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation"
 import { useState } from "react"
 import { ChevronRightIcon, MenuIcon, PhoneIcon } from "lucide-react"
 
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
 import {
   Sheet,
   SheetContent,
@@ -15,20 +16,26 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { HeaderSearch } from "@/components/layout/header-search"
 import { isActivePath } from "@/components/layout/main-nav"
 import { mainNav, productCategoryNav, siteConfig } from "@/config/site"
+import { routes } from "@/lib/routes"
 import { cn } from "@/lib/utils"
 
-/** Hamburger menu for < lg screens. */
+/** Hamburger menu for < lg screens (design-spec "Drawer" / `MMenuC`). */
 export function MobileNav() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
+  const close = () => setOpen(false)
+
+  const rentalItem = mainNav.find((item) => item.href === routes.rental())
+  const otherItems = mainNav.filter(
+    (item) => item.href !== "/" && item.href !== "/san-pham" && item.href !== routes.rental()
+  )
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="outline" size="icon-lg" className="lg:hidden" aria-label="Mở menu">
+        <Button variant="outline" size="icon-lg" className="bg-accent lg:hidden" aria-label="Mở menu">
           <MenuIcon />
         </Button>
       </SheetTrigger>
@@ -38,52 +45,110 @@ export function MobileNav() {
           <SheetDescription>{siteConfig.tagline}</SheetDescription>
         </SheetHeader>
 
-        <div className="flex flex-col gap-4 p-4">
-          <HeaderSearch id="mobile-search" />
-
-          <nav aria-label="Menu di động" className="flex flex-col">
-            {mainNav.map((item) => {
-              const active = isActivePath(pathname, item.href)
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "rounded-md px-3 py-2.5 text-sm font-semibold text-brand-dark hover:bg-accent",
-                    active && "bg-accent text-primary"
-                  )}
-                >
-                  {item.title}
-                </Link>
-              )
-            })}
-          </nav>
-
-          <Separator />
-
-          <div className="flex flex-col">
-            <p className="px-3 pb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-              Danh mục sản phẩm
-            </p>
-            {productCategoryNav.map((category) => (
+        <nav aria-label="Menu di động" className="flex flex-col p-2">
+          <Link
+            href="/"
+            onClick={close}
+            aria-current={isActivePath(pathname, "/") ? "page" : undefined}
+            className={cn(
+              "flex items-center justify-between rounded-md px-3 py-3 text-sm font-semibold text-brand-dark hover:bg-accent",
+              isActivePath(pathname, "/") && "bg-accent text-primary"
+            )}
+          >
+            Trang chủ
+          </Link>
+          {otherItems
+            .filter((item) => item.href === "/gioi-thieu")
+            .map((item) => (
               <Link
-                key={category.href}
-                href={category.href}
-                onClick={() => setOpen(false)}
-                className="flex items-center justify-between rounded-md px-3 py-2 text-sm hover:bg-accent"
+                key={item.href}
+                href={item.href}
+                onClick={close}
+                aria-current={isActivePath(pathname, item.href) ? "page" : undefined}
+                className={cn(
+                  "flex items-center justify-between rounded-md px-3 py-3 text-sm font-semibold text-brand-dark hover:bg-accent",
+                  isActivePath(pathname, item.href) && "bg-accent text-primary"
+                )}
               >
-                {category.title}
-                <ChevronRightIcon className="size-4 text-muted-foreground" aria-hidden />
+                {item.title}
               </Link>
             ))}
-          </div>
 
+          <Accordion
+            type="single"
+            collapsible
+            defaultValue={pathname.startsWith("/san-pham") ? "san-pham" : undefined}
+          >
+            <AccordionItem value="san-pham" className="border-b-0">
+              <AccordionTrigger className="rounded-md px-3 py-3 text-sm font-semibold text-brand-dark hover:bg-accent hover:no-underline">
+                Sản phẩm
+              </AccordionTrigger>
+              <AccordionContent className="flex flex-col gap-0.5 pt-0 pb-1 pl-3">
+                <Link
+                  href="/san-pham"
+                  onClick={close}
+                  className="rounded-md px-3 py-2 text-sm font-semibold text-primary hover:bg-accent"
+                >
+                  Tất cả sản phẩm
+                </Link>
+                {productCategoryNav.map((category) => (
+                  <Link
+                    key={category.href}
+                    href={category.href}
+                    onClick={close}
+                    className="flex items-center justify-between rounded-md px-3 py-2 text-sm hover:bg-accent"
+                  >
+                    {category.title}
+                    <ChevronRightIcon className="size-4 text-muted-foreground" aria-hidden />
+                  </Link>
+                ))}
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+
+          {rentalItem && (
+            <Link
+              href={rentalItem.href}
+              onClick={close}
+              aria-current={isActivePath(pathname, rentalItem.href) ? "page" : undefined}
+              className={cn(
+                "flex items-center justify-between rounded-md px-3 py-3 text-sm font-semibold text-brand-dark hover:bg-accent",
+                isActivePath(pathname, rentalItem.href) && "bg-accent text-primary"
+              )}
+            >
+              {rentalItem.title}
+              <Badge className="bg-gold text-gold-foreground">Dịch vụ</Badge>
+            </Link>
+          )}
+
+          {otherItems
+            .filter((item) => item.href !== "/gioi-thieu")
+            .map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={close}
+                aria-current={isActivePath(pathname, item.href) ? "page" : undefined}
+                className={cn(
+                  "flex items-center justify-between rounded-md px-3 py-3 text-sm font-semibold text-brand-dark hover:bg-accent",
+                  isActivePath(pathname, item.href) && "bg-accent text-primary"
+                )}
+              >
+                {item.title}
+              </Link>
+            ))}
+        </nav>
+
+        <div className="mt-auto flex flex-col gap-2 p-4">
           <Button asChild size="lg" className="h-11">
             <a href={siteConfig.contact.hotlineHref}>
               <PhoneIcon data-icon="inline-start" />
               Gọi {siteConfig.contact.hotline}
+            </a>
+          </Button>
+          <Button asChild size="lg" className="h-11 bg-zalo text-zalo-foreground hover:bg-zalo/85">
+            <a href={siteConfig.contact.zaloHref} target="_blank" rel="noopener noreferrer">
+              Chat Zalo
             </a>
           </Button>
         </div>

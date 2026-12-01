@@ -15,7 +15,7 @@ export function HeaderSearch({ className, id = "site-search" }: { className?: st
       method="get"
       role="search"
       className={cn(
-        "flex h-10 w-full items-center overflow-hidden rounded-lg border-2 border-primary bg-background",
+        "flex h-11 w-full items-center gap-1.5 rounded-full border border-input bg-surface py-0.5 pr-0.5 pl-4",
         className
       )}
     >
@@ -26,11 +26,11 @@ export function HeaderSearch({ className, id = "site-search" }: { className?: st
         id={id}
         name="q"
         type="search"
-        placeholder="Bạn cần tìm máy ép bùn nào?"
-        className="h-full flex-1 rounded-none border-0 shadow-none focus-visible:ring-0"
+        placeholder="Tìm máy ép bùn…"
+        className="h-full flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0"
       />
-      <Button type="submit" size="icon-lg" className="h-full w-11 rounded-none" aria-label="Tìm kiếm">
-        <SearchIcon />
+      <Button type="submit" size="icon" className="size-8.5 shrink-0 rounded-full" aria-label="Tìm kiếm">
+        <SearchIcon className="size-4" />
       </Button>
     </form>
   )

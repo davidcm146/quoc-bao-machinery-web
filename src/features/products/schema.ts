@@ -120,7 +120,14 @@ export type ProductInput = z.infer<typeof productInputSchema>
 /* ------------------------------------------------------------------ */
 
 /** Category as shown in menus, cards and the sidebar. */
-export type CategorySummary = Pick<ProductCategory, "slug" | "name" | "description">
+export type CategorySummary = Pick<ProductCategory, "slug" | "name" | "description"> & {
+  /**
+   * First spec row shown on every product card in this category
+   * (design-spec "ProductCard"), e.g. "Diện tích lọc" → m². Required so a
+   * new category can't silently fall back to a generic label.
+   */
+  keySpecLabel: { label: string; unit?: string }
+}
 
 /**
  * Product as shown on a card. The query layer derives the extra fields:
@@ -129,5 +136,7 @@ export type CategorySummary = Pick<ProductCategory, "slug" | "name" | "descripti
 export type ProductSummary = Pick<Product, "slug" | "name" | "price"> & {
   categorySlug: ProductCategory["slug"]
   keySpec: Pick<ProductSpec, "label" | "value" | "unit"> | null
+  /** Second highlighted spec row shown on the card (design-spec "ProductCard"). */
+  keySpec2?: Pick<ProductSpec, "label" | "value" | "unit"> | null
   rentable: boolean
 }

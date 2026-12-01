@@ -16,6 +16,13 @@
   --color-surface: var(--surface);
   --color-zalo: var(--zalo);
   --color-zalo-foreground: var(--zalo-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-primary-deep: var(--primary-deep);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-muted: var(--on-dark-muted);
+  --color-hot: var(--hot);
+  --color-hot-foreground: var(--hot-foreground);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -86,6 +93,13 @@
   --surface: oklch(0.972 0.014 150); /* #eef6ef – top bar, alt sections, footer */
   --zalo: oklch(0.56 0.23 262); /* #0068ff – Zalo brand blue */
   --zalo-foreground: oklch(0.985 0 0);
+  --gold: oklch(0.852 0.173 92); /* #facc15 – "CÓ CHO THUÊ" badge, standout secondary CTA */
+  --gold-foreground: oklch(0.286 0.06 55); /* #3f2d00 */
+  --primary-deep: oklch(0.444 0.128 150.5); /* #0f6630 – PageHeader background */
+  --on-dark: oklch(0.925 0.06 160); /* #ddf2e3 – description text on dark/green sections */
+  --on-dark-muted: oklch(0.86 0.075 160); /* #bfe0ca – breadcrumb/footer links on dark */
+  --hot: oklch(0.606 0.19 35); /* #e4572e – "Tin hot" rank numbers and bar */
+  --hot-foreground: oklch(0.985 0 0);
 
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.24 0.03 155);
@@ -133,6 +147,70 @@
     transparent 0 14px,
     color-mix(in oklch, var(--primary) 9%, transparent) 14px 28px
   );
+}
+
+/* Dark variant for placeholders on green/dark sections (footer map, PageHeader media) */
+@utility placeholder-stripes-dark {
+  background-color: var(--brand-dark);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 14px,
+    color-mix(in oklch, white 10%, transparent) 14px 28px
+  );
+}
+
+/* Dotted texture behind PageHeader content (design-spec §4 "PageHeader") */
+@utility page-header-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1.5px, transparent 1.6px);
+  background-size: 22px 22px;
+}
+
+/* Hides the scrollbar on mobile horizontal-scroll rows (category chips, carousels) */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes spin-slow {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    .animate-spin-slow {
+      animation: spin-slow 18s linear infinite;
+    }
+  }
+
+  /* Hero slider progress bar + partner logo marquee */
+  @keyframes bar {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .animate-marquee {
+      animation: marquee 28s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+  }
 }
 
 /* Shared page container: 1200px content width as in the mockups */

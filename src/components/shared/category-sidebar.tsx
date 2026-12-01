@@ -1,16 +1,27 @@
 import Link from "next/link"
-import { ChevronRightIcon, MenuIcon, PhoneIcon } from "lucide-react"
+import { ChevronRightIcon, MenuIcon } from "lucide-react"
 
-import { productCategoryNav, siteConfig } from "@/config/site"
+import { Button } from "@/components/ui/button"
+import { productCategoryNav } from "@/config/site"
 import { cn } from "@/lib/utils"
 
+const AREA_OPTIONS = ["Dưới 20 m²", "20 - 60 m²", "Trên 60 m²"]
+const OPERATION_OPTIONS = ["Thủy lực tay", "Tự động"]
+
 /**
- * "Danh mục sản phẩm" panel + consult box from the mockups (category, product
- * and article pages). Pass the current category href to highlight it.
+ * "Danh mục sản phẩm" panel + consult box (category, product and article
+ * pages). `showFilter` adds the "Bộ lọc" box (design-spec "FilterBox",
+ * category page only) — static UI, not wired to real filtering yet.
  */
-export function CategorySidebar({ activeHref }: { activeHref?: string }) {
+export function CategorySidebar({
+  activeHref,
+  showFilter = false,
+}: {
+  activeHref?: string
+  showFilter?: boolean
+}) {
   return (
-    <aside className="flex flex-col gap-4">
+    <aside className="hidden flex-col gap-4 lg:flex">
       <nav aria-label="Danh mục sản phẩm" className="overflow-hidden rounded-lg border bg-card">
         <p className="flex items-center gap-2 bg-brand-dark px-4 py-3 text-sm font-bold text-brand-dark-foreground">
           <MenuIcon className="size-4" aria-hidden />
@@ -38,13 +49,34 @@ export function CategorySidebar({ activeHref }: { activeHref?: string }) {
         </ul>
       </nav>
 
-      <div className="flex flex-col gap-1 rounded-lg bg-primary p-4 text-primary-foreground">
-        <p className="font-bold">Cần tư vấn chọn máy?</p>
-        <a href={siteConfig.contact.hotlineHref} className="flex items-center gap-1.5 text-sm">
-          <PhoneIcon className="size-3.5" aria-hidden />
-          Gọi kỹ sư: {siteConfig.contact.hotline}
-        </a>
-      </div>
+      {showFilter && (
+        <div className="overflow-hidden rounded-lg border bg-card">
+          <p className="bg-brand-dark px-4 py-3 text-sm font-bold text-brand-dark-foreground">Bộ lọc</p>
+          <div className="flex flex-col gap-5 p-4">
+            <fieldset className="flex flex-col gap-2.5">
+              <legend className="mb-1 font-bold text-brand-dark">Diện tích lọc</legend>
+              {AREA_OPTIONS.map((option) => (
+                <label key={option} className="flex items-center gap-2.5 text-sm">
+                  <input type="checkbox" className="size-4 accent-primary" />
+                  {option}
+                </label>
+              ))}
+            </fieldset>
+            <fieldset className="flex flex-col gap-2.5">
+              <legend className="mb-1 font-bold text-brand-dark">Vận hành</legend>
+              {OPERATION_OPTIONS.map((option) => (
+                <label key={option} className="flex items-center gap-2.5 text-sm">
+                  <input type="checkbox" className="size-4 accent-primary" />
+                  {option}
+                </label>
+              ))}
+            </fieldset>
+            <Button type="button" className="h-10">
+              Lọc sản phẩm
+            </Button>
+          </div>
+        </div>
+      )}
     </aside>
   )
 }

@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next"
 
 import { footerNav, mainNav, productCategories, siteConfig } from "@/config/site"
+import { articleCategorySchema } from "@/features/articles/schema"
+import { mockArticles } from "@/features/articles/mock-data"
 import { routes } from "@/lib/routes"
 
 /**
@@ -27,5 +29,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }))
 
-  return [...staticRoutes, ...categoryRoutes]
+  const newsCategoryRoutes = articleCategorySchema.options.map((category) => ({
+    url: url(routes.newsCategory(category)),
+    lastModified: now,
+    changeFrequency: "weekly" as const,
+    priority: 0.6,
+  }))
+
+  const articleRoutes = mockArticles.map((article) => ({
+    url: url(routes.article(article.slug)),
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+  }))
+
+  return [...staticRoutes, ...categoryRoutes, ...newsCategoryRoutes, ...articleRoutes]
 }

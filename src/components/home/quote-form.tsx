@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { SendIcon } from "lucide-react"
 import { useForm } from "react-hook-form"
@@ -10,6 +11,7 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { quoteFormSchema, type QuoteFormInput } from "@/features/leads/schema"
+import { siteConfig } from "@/config/site"
 
 /**
  * Quick quote form (proposal §2.8). Validation rules live in features/leads/schema.ts
@@ -17,13 +19,17 @@ import { quoteFormSchema, type QuoteFormInput } from "@/features/leads/schema"
  * TODO(backend): POST to a Route Handler / Server Action that stores the lead
  * and emails the person in charge; add anti-spam and the `submit_quote` event.
  */
-export function QuoteForm() {
+export function QuoteForm({
+  productId,
+  productName,
+  compact = false,
+}: { productId?: string; productName?: string; compact?: boolean } = {}) {
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<QuoteFormInput>({ resolver: zodResolver(quoteFormSchema) })
+  } = useForm<QuoteFormInput>({ resolver: zodResolver(quoteFormSchema), defaultValues: { productId } })
 
   const onSubmit = handleSubmit(async () => {
     toast.info("Biểu mẫu chưa được kết nối máy chủ", {
@@ -35,33 +41,72 @@ export function QuoteForm() {
   return (
     <form onSubmit={onSubmit} noValidate aria-label="Yêu cầu báo giá nhanh">
       <FieldGroup className="gap-4">
-        <Field data-invalid={!!errors.name || undefined}>
-          <FieldLabel htmlFor="quote-name">
-            Họ tên <span className="text-destructive">*</span>
-          </FieldLabel>
-          <Input id="quote-name" autoComplete="name" aria-invalid={!!errors.name} {...register("name")} />
-          <FieldError errors={[errors.name]} />
-        </Field>
+        {productId && <input type="hidden" {...register("productId")} />}
+        {productName && (
+          <p className="text-sm text-muted-foreground">
+            Yêu cầu báo giá cho: <strong className="text-brand-dark">{productName}</strong>
+          </p>
+        )}
 
-        <Field data-invalid={!!errors.phone || undefined}>
-          <FieldLabel htmlFor="quote-phone">
-            Số điện thoại <span className="text-destructive">*</span>
-          </FieldLabel>
-          <Input
-            id="quote-phone"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            aria-invalid={!!errors.phone}
-            {...register("phone")}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field data-invalid={!!errors.name || undefined}>
+            <FieldLabel htmlFor="quote-name">
+              Họ tên <span className="text-destructive">*</span>
+            </FieldLabel>
+            <Input id="quote-name" autoComplete="name" aria-invalid={!!errors.name} {...register("name")} />
+            <FieldError errors={[errors.name]} />
+          </Field>
+
+          <Field data-invalid={!!errors.phone || undefined}>
+            <FieldLabel htmlFor="quote-phone">
+              Số điện thoại <span className="text-destructive">*</span>
+            </FieldLabel>
+            <Input
+              id="quote-phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              aria-invalid={!!errors.phone}
+              {...register("phone")}
+            />
+            <FieldError errors={[errors.phone]} />
+          </Field>
+        </div>
+
+        {!compact && (
+          <Field>
+            <FieldLabel htmlFor="quote-need">Nhu cầu</FieldLabel>
+            <Textarea id="quote-need" rows={3} placeholder="Loại máy, lưu lượng bùn…" {...register("need")} />
+          </Field>
+        )}
+
+        <Field
+          orientation="horizontal"
+          data-invalid={!!errors.consent || undefined}
+          className="items-start gap-2.5"
+        >
+          <input
+            id="quote-consent"
+            type="checkbox"
+            className="mt-0.5 size-4.5 shrink-0 accent-primary"
+            aria-invalid={!!errors.consent}
+            {...register("consent")}
           />
-          <FieldError errors={[errors.phone]} />
+          <FieldLabel
+            htmlFor="quote-consent"
+            className="text-xs leading-snug font-normal text-muted-foreground"
+          >
+            Tôi đồng ý để {siteConfig.name} liên hệ và xử lý thông tin theo{" "}
+            <Link
+              href="/chinh-sach-bao-mat"
+              className="font-medium text-primary underline underline-offset-2"
+            >
+              Chính sách bảo mật
+            </Link>
+            .
+          </FieldLabel>
         </Field>
-
-        <Field>
-          <FieldLabel htmlFor="quote-need">Nhu cầu</FieldLabel>
-          <Textarea id="quote-need" rows={3} placeholder="Loại máy, lưu lượng bùn…" {...register("need")} />
-        </Field>
+        <FieldError errors={[errors.consent]} />
 
         <Button type="submit" size="lg" className="h-11 text-base" disabled={isSubmitting}>
           <SendIcon data-icon="inline-start" />

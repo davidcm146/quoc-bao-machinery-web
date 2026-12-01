@@ -5,12 +5,12 @@ import { siteConfig } from "@/config/site"
 const items = [
   { icon: ClipboardCheckIcon, title: "Khảo sát miễn phí", text: "Kỹ sư đến tận nơi" },
   { icon: FileTextIcon, title: "Báo giá trong ngày", text: `Gọi ${siteConfig.contact.hotline}` },
+  { icon: TruckIcon, title: "Lắp đặt toàn quốc", text: "Chạy thử, bàn giao" },
   {
     icon: ShieldCheckIcon,
     title: `Bảo hành ${siteConfig.warrantyMonths} tháng`,
     text: "Sẵn linh kiện thay thế",
   },
-  { icon: TruckIcon, title: "Lắp đặt toàn quốc", text: "Chạy thử & đào tạo vận hành" },
 ]
 
 /** USP strip overlapping the hero bottom edge. */

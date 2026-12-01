@@ -9,20 +9,20 @@ import { siteConfig } from "@/config/site"
 export function FloatingContact() {
   const { contact } = siteConfig
   return (
-    <div className="fixed right-4 bottom-4 z-40 flex flex-col items-center gap-3 md:right-6 md:bottom-6">
+    <div className="fixed right-4 bottom-4 z-40 hidden flex-col items-center gap-3 md:right-6 md:bottom-6 md:flex">
       <a
         href={contact.zaloHref}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat Zalo"
-        className="flex size-12 items-center justify-center rounded-full bg-zalo text-xs font-bold text-zalo-foreground shadow-lg transition-transform hover:scale-105"
+        className="flex size-14 items-center justify-center rounded-full bg-zalo text-xs font-bold text-zalo-foreground shadow-lg transition-transform hover:scale-105"
       >
         Zalo
       </a>
       <a
         href={contact.hotlineHref}
         aria-label={`Gọi ${contact.hotline}`}
-        className="relative flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105"
+        className="relative flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105"
       >
         <span
           className="absolute inset-0 animate-ping rounded-full bg-primary/40 motion-reduce:hidden"

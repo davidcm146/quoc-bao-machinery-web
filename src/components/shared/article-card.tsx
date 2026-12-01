@@ -1,0 +1,35 @@
+import Link from "next/link"
+import { ArrowRightIcon } from "lucide-react"
+
+import { ImagePlaceholder } from "@/components/shared/image-placeholder"
+import { NewsCategoryBadge } from "@/components/shared/news-category-badge"
+import type { ArticleSummary } from "@/features/articles/schema"
+import { routes } from "@/lib/routes"
+
+/** design-spec §4 "NewsCard". */
+export function ArticleCard({ article }: { article: ArticleSummary }) {
+  return (
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border bg-card">
+      <ImagePlaceholder label="Ảnh tin" className="aspect-video rounded-none" />
+      <div className="flex flex-1 flex-col gap-2 p-5">
+        <div className="flex items-center gap-2">
+          <NewsCategoryBadge category={article.category} />
+          <span className="text-xs text-muted-foreground">[Ngày đăng]</span>
+        </div>
+        <h3 className="line-clamp-2 text-lg font-bold">
+          <Link
+            href={routes.article(article.slug)}
+            className="group-hover:text-primary after:absolute after:inset-0"
+          >
+            {article.title}
+          </Link>
+        </h3>
+        <p className="line-clamp-2 flex-1 text-sm text-muted-foreground">{article.excerpt}</p>
+        <span className="flex items-center gap-1 text-sm font-semibold text-primary">
+          Xem thêm
+          <ArrowRightIcon className="size-4" aria-hidden />
+        </span>
+      </div>
+    </article>
+  )
+}
