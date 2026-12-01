@@ -12,11 +12,11 @@ import { routes } from "@/lib/routes"
 import { articleJsonLd, createMetadata } from "@/lib/seo"
 
 const comparisonRows = [
-  { label: "Độ khô bùn sau ép", khungBan: "[…]", bangTai: "[…]" },
-  { label: "Chế độ vận hành", khungBan: "[…]", bangTai: "[…]" },
-  { label: "Chi phí đầu tư", khungBan: "[…]", bangTai: "[…]" },
-  { label: "Diện tích lắp đặt", khungBan: "[…]", bangTai: "[…]" },
-  { label: "Phù hợp với", khungBan: "[…]", bangTai: "[…]" },
+  { label: "Độ khô bùn sau ép", truc: "[…]", bangTai: "[…]" },
+  { label: "Chế độ vận hành", truc: "[…]", bangTai: "[…]" },
+  { label: "Chi phí đầu tư", truc: "[…]", bangTai: "[…]" },
+  { label: "Diện tích lắp đặt", truc: "[…]", bangTai: "[…]" },
+  { label: "Phù hợp với", truc: "[…]", bangTai: "[…]" },
 ]
 
 function getArticle(slug: string) {
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: PageProps<"/tin-tuc/[slug]">)
 
   return createMetadata({
     title: article.title,
-    description: article.excerpt,
+    description: article.excerpt ?? undefined,
     path: routes.article(slug),
     type: "article",
   })
@@ -52,8 +52,9 @@ export default async function ArticlePage({ params }: PageProps<"/tin-tuc/[slug]
   const article = getArticle(slug)
   if (!article) notFound()
 
-  const isComparison = slug === "so-sanh-may-ep-bun-khung-ban-va-bang-tai"
-  const relatedCategory = getProductCategory("may-ep-bun-khung-ban")!
+  const isComparison = slug === "so-sanh-may-ep-bun-truc-vit-da-dia-va-bang-tai"
+  const relatedCategory = getProductCategory("may-ep-bun-truc-vit-da-dia")
+  if (!relatedCategory) notFound()
   const popularArticles = [...mockArticles]
     .filter((a) => a.slug !== slug)
     .sort((a, b) => b.views - a.views)
@@ -123,7 +124,7 @@ export default async function ArticlePage({ params }: PageProps<"/tin-tuc/[slug]
                   <thead>
                     <tr className="bg-primary text-primary-foreground">
                       <th className="px-3.5 py-3 text-left font-semibold">Tiêu chí</th>
-                      <th className="px-3.5 py-3 text-left font-semibold">Khung bản</th>
+                      <th className="px-3.5 py-3 text-left font-semibold">Trục vít đa đĩa</th>
                       <th className="px-3.5 py-3 text-left font-semibold">Băng tải</th>
                     </tr>
                   </thead>
@@ -133,7 +134,7 @@ export default async function ArticlePage({ params }: PageProps<"/tin-tuc/[slug]
                         <th scope="row" className="px-3.5 py-3 text-left font-semibold text-brand-dark">
                           {row.label}
                         </th>
-                        <td className="px-3.5 py-3">{row.khungBan}</td>
+                        <td className="px-3.5 py-3">{row.truc}</td>
                         <td className="px-3.5 py-3">{row.bangTai}</td>
                       </tr>
                     ))}
@@ -146,8 +147,8 @@ export default async function ArticlePage({ params }: PageProps<"/tin-tuc/[slug]
               </h2>
               <p>
                 [Nội dung… liên kết tới{" "}
-                <Link href={routes.category("may-ep-bun-khung-ban")} className="text-primary underline">
-                  máy ép bùn khung bản
+                <Link href={routes.category("may-ep-bun-truc-vit-da-dia")} className="text-primary underline">
+                  máy ép bùn trục vít đa đĩa
                 </Link>
                 .]
               </p>
@@ -212,10 +213,10 @@ export default async function ArticlePage({ params }: PageProps<"/tin-tuc/[slug]
       <JsonLd
         data={articleJsonLd({
           title: article.title,
-          description: article.excerpt,
+          description: article.excerpt ?? "",
           path,
           authorName: siteConfig.name,
-          publishedAt: article.publishedAt,
+          publishedAt: article.createdAt,
         })}
       />
     </>

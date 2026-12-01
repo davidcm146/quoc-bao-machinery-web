@@ -1,103 +1,133 @@
 # Website Quoc Bao Machinery
 
-A Next.js (App Router) app for both the public website and the backend (Route Handlers / Server Actions, added later).
+The website of Quoc Bao Machinery, a company that sells and rents sludge dewatering and wastewater treatment machines (screw presses, belt filter presses, flotation units, screens, reactors).
+
+One Next.js app serves both parts:
+
+- **Public website** in Vietnamese and English: product categories, product pages, news, projects and a quote request form.
+- **Admin** for the company's staff: manage products and articles, and handle customer rent/buy requests.
 
 ## Stack
 
-| Concern    | Choice                                                           |
-| ---------- | ---------------------------------------------------------------- |
-| Framework  | Next.js 16 (App Router, Turbopack, Cache Components), React 19   |
-| Styling    | Tailwind CSS v4 (`@theme` tokens in `src/app/globals.css`)       |
-| UI kit     | shadcn/ui (`radix-nova` style, Radix primitives)                 |
-| Icons      | lucide-react                                                     |
-| Forms      | react-hook-form + zod + @hookform/resolvers                      |
-| Toasts     | sonner                                                           |
-| SEO typing | schema-dts (typed JSON-LD)                                       |
-| Tooling    | pnpm, ESLint, Prettier + prettier-plugin-tailwindcss, TypeScript |
+| Concern   | Choice                                                         |
+| --------- | -------------------------------------------------------------- |
+| Framework | Next.js 16 (App Router, Turbopack, Cache Components), React 19 |
+| Styling   | Tailwind CSS v4, shadcn/ui, lucide-react icons                 |
+| Forms     | react-hook-form + zod                                          |
+| Database  | PostgreSQL + Prisma 7                                          |
+| Tooling   | pnpm, TypeScript, ESLint, Prettier                             |
+
+## Requirements
+
+- Node.js 24
+- pnpm 12
+- PostgreSQL 18, or Docker to run it locally
 
 ## Getting started
 
-```bash
-pnpm install
-cp .env.example .env.local
-pnpm dev
-```
+1. Install dependencies:
 
-Scripts: `pnpm build`, `pnpm start`, `pnpm lint`, `pnpm typecheck`, `pnpm format`.
+   ```bash
+   pnpm install
+   ```
 
-Add shadcn components with `pnpm dlx shadcn@latest add <component>`.
+2. Create your local environment file and fill in the values (each one is explained in `.env.example`):
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+3. Start a local database (skip this if PostgreSQL is already installed and `DATABASE_URL` points to it):
+
+   ```bash
+   docker compose up -d
+   ```
+
+4. Create the tables:
+
+   ```bash
+   pnpm db:migrate
+   ```
+
+5. Start the development server and open http://localhost:3000:
+
+   ```bash
+   pnpm dev
+   ```
+
+## Scripts
+
+| Command           | What it does                                                    |
+| ----------------- | --------------------------------------------------------------- |
+| `pnpm dev`        | Development server                                              |
+| `pnpm build`      | Production build                                                |
+| `pnpm start`      | Run the production build                                        |
+| `pnpm lint`       | Lint                                                            |
+| `pnpm typecheck`  | Type check                                                      |
+| `pnpm format`     | Format all files                                                |
+| `pnpm db:migrate` | Apply migrations locally (and create one after a schema change) |
+| `pnpm db:deploy`  | Apply migrations in production / CI, before `pnpm start`        |
+| `pnpm db:reset`   | Drop the local database and rebuild it from the migrations      |
+| `pnpm db:studio`  | Browse the data in the browser                                  |
 
 ## Project structure
 
 ```
+prisma/
+├─ schema.prisma          # database tables
+└─ migrations/            # database changes, applied in order
+docker-compose.yml        # local PostgreSQL
 src/
-├─ app/
-│  ├─ layout.tsx            # <html lang="vi">, font, global metadata, viewport, Toaster
-│  ├─ (site)/               # public website route group (header + footer + floating contact)
-│  │  ├─ layout.tsx
-│  │  └─ page.tsx           # homepage
-│  ├─ not-found.tsx         # 404 page (noindex)
-│  ├─ sitemap.ts            # /sitemap.xml
-│  ├─ robots.ts             # /robots.txt (blocks crawlers unless NEXT_PUBLIC_APP_ENV=production)
-│  ├─ manifest.ts           # /manifest.webmanifest
-│  ├─ opengraph-image.tsx   # default 1200×630 share image (Facebook/Zalo)
-│  └─ icon.svg              # favicon placeholder
+├─ app/                   # pages and routes
+│  ├─ (site)/             # public website (header, footer, contact buttons)
+│  │  ├─ page.tsx         # homepage
+│  │  └─ san-pham/        # product category pages
+│  ├─ admin/              # Admin pages
+│  └─ api/                # API routes (health check)
 ├─ components/
-│  ├─ ui/                   # shadcn components (generated, don't hand-edit styling)
-│  ├─ layout/               # top-bar, site-header, main-nav, mobile-nav, header-search, site-footer, floating-contact, logo
-│  ├─ home/                 # homepage sections
-│  ├─ shared/               # product-card, section-heading, image-placeholder
-│  └─ seo/                  # json-ld, breadcrumbs (visible + BreadcrumbList schema)
-├─ config/site.ts           # company info, nav, product categories (move to Admin later)
-├─ features/                # one folder per business area (entity types now; queries/actions later)
-│  ├─ products/schema.ts    # ProductCategory, Product, RentalInfo, ProductSpec
-│  ├─ articles/schema.ts    # Article, ArticleTopic
-│  ├─ content/schema.ts     # editable fixed pages (about, contact, policies, rental service)
-│  ├─ settings/schema.ts    # SiteSettings (hotline, Zalo, notification emails…)
-│  └─ users/schema.ts       # AdminUser, roles
-├─ types/
-│  ├─ common.ts             # id, slug, timestamps, image (with alt), FAQ, company phone
-│  ├─ nav.ts                # NavItem (menus, footer, sidebar)
-│  └─ seo.ts                # SeoFields (only on entities with a public page), PageLink
-└─ lib/
-   ├─ seo.ts                # createMetadata(), Organization/WebSite/Breadcrumb JSON-LD
-   ├─ routes.ts             # URL patterns for entity pages (category, product, article, project)
-   └─ utils.ts              # cn()
+│  ├─ ui/                 # base components from shadcn/ui
+│  ├─ layout/             # header, navigation, footer, floating contact
+│  ├─ home/               # homepage sections
+│  ├─ shared/             # pieces used on several pages (product card, headings)
+│  └─ seo/                # breadcrumbs, structured data
+├─ features/              # one folder per database table: products, articles,
+│  │                      # customer-requests, users, audit-logs
+│  └─ <table>/            # each folder has these files:
+│     ├─ schema.ts        # validation rules and types
+│     ├─ queries.ts       # reading data
+│     ├─ mutations.ts     # saving data
+│     ├─ actions.ts       # what Admin forms call (not in audit-logs: only the server writes it)
+│     ├─ mappers.ts       # turning database rows into page data
+│     └─ categories.ts    # products and articles only: the fixed category list
+├─ config/                # company information, menus
+├─ lib/                   # shared code: database, sign-in, SEO, file storage, email
+└─ types/                 # shared types
 ```
 
-The future **Admin** should live outside the `(site)` group (e.g. `src/app/admin/`) so it gets its own layout. **API** routes go in `src/app/api/`.
+## Working on the project
 
-### Entity types
+- **Languages.** Vietnamese is required for every product and article; English is optional. Content without an English version has no English page.
+- **Changing the database.** Edit `prisma/schema.prisma`, then run `pnpm db:migrate`. Commit the migration, and never edit a migration that has already been applied anywhere.
+- **Product categories** (the 7 machine types) and **article categories** (event, product, project) are fixed lists in the code, not database tables. Rename them there.
+- **Admin access.** Sign-in is not built yet, so every Admin action is refused for now.
+- **Search engines** may index the site only when `NEXT_PUBLIC_APP_ENV=production`.
 
-Each entity is a **zod schema**, and its TypeScript type is inferred from it (`type Product = z.infer<typeof productSchema>`). One definition gives both the type and the validation for Admin forms and API input. Each feature also exports an `…InputSchema` without `id`/`createdAt`/`updatedAt` for create and update forms.
+## Brand colours
 
-**Read models.** Lists and cards don't take full entities. They take a `Pick<>` of the fields they render: `CategorySummary`, `ProductSummary`, `ArticleSummary`, `ProjectSummary`. The homepage and category page placeholder data are typed with these, so a DB query that returns the same type can replace them without touching the components. Fixed marketing copy (hero highlights, USP strip, reasons, stats, process steps, rental benefits, menus) stays as plain constants in the components. It never comes from the database, so it has no entity type.
+Defined in `src/app/globals.css`:
 
-When features gain data access, add files next to `schema.ts`, e.g. `queries.ts` (server-only reads), `actions.ts` (Server Actions) and `mappers.ts` (entity → UI props such as `ProductCardProps`).
+| Colour              | Used for                               |
+| ------------------- | -------------------------------------- |
+| Green #15803d       | Navigation bar, buttons, prices, links |
+| Dark green #0f3d22  | Headings, table headers, dark sections |
+| Light green #eef6ef | Top bar, alternate sections, footer    |
+| Blue #0068ff        | Zalo button                            |
 
-## Design tokens (Option C)
+## To do
 
-Defined in `src/app/globals.css` and used as Tailwind classes:
-
-| Token                    | Use                                          | Class examples                     |
-| ------------------------ | -------------------------------------------- | ---------------------------------- |
-| `--primary` #15803d      | Nav bar, CTA buttons, prices, links          | `bg-primary`, `text-primary`       |
-| `--brand-dark` #0f3d22   | Headings, panel/table headers, dark sections | `text-brand-dark`, `bg-brand-dark` |
-| `--surface` #eef6ef      | Top bar, alternate sections, footer          | `bg-surface`                       |
-| `--secondary`/`--accent` | Soft-green buttons ("Nhận báo giá" on cards) | `variant="secondary"`, `bg-accent` |
-| `--zalo` #0068ff         | Zalo button                                  | `bg-zalo`                          |
-
-Utilities: `container-page` (76rem content width) and `placeholder-stripes` (striped image placeholder).
-
-## SEO checklist (proposal §4)
-
-- [x] `lang="vi"`, title template, meta description, keywords, canonical, Open Graph, Twitter card
-- [x] `createMetadata()` helper: every new page calls it with its own `title`, `description` and `path`
-- [x] JSON-LD: LocalBusiness (site-wide), WebSite + SearchAction (home), BreadcrumbList (`<Breadcrumbs>`)
-- [x] `sitemap.xml`, `robots.txt` (environment-aware), web manifest, default OG image, 404 page
-- [x] Semantic landmarks: one H1 per page, skip link, `aria-labelledby` sections
-- [x] Security headers, `poweredByHeader: false`, AVIF/WebP images, `redirects()` hook for 301s
-- [ ] Replace placeholders in `src/config/site.ts`, add the real logo and photos (`next/image`)
-- [ ] Add dynamic routes (products, articles, projects) to the sitemap once the data layer exists
-- [ ] Product/Article/FAQ JSON-LD on the detail pages
-- [ ] Analytics events (`submit_quote`, `click_call`, `click_zalo`, `download_catalog`); see the TODOs
+- [ ] Admin sign-in
+- [ ] Image and video uploads
+- [ ] Connect the public pages to the database (products, articles, projects) and add them to the sitemap
+- [ ] Replace the placeholder company details, logo and photos
+- [ ] Product, article and FAQ structured data on the detail pages
+- [ ] Analytics events (quote submitted, call, Zalo, catalog download)

@@ -19,16 +19,24 @@ import type { FaqItem } from "@/types/common"
 import { routes } from "@/lib/routes"
 import { createMetadata, faqJsonLd, productJsonLd } from "@/lib/seo"
 
-/** Machine categories that can also be rented (design-spec "RentalInfo"). */
-const RENTABLE_CATEGORIES = new Set(["may-ep-bun-khung-ban", "may-ep-bun-bang-tai", "may-ep-bun-truc-vit"])
+/** Machine categories that can also be rented (design-spec "RentalInfo"), kept in sync with rental-mock-data.ts. */
+const RENTABLE_CATEGORIES = new Set([
+  "may-ep-bun-truc-vit-da-dia",
+  "may-ep-bun-bang-tai",
+  "thiet-bi-tuyen-noi-sieu-nong",
+])
 const MODELS_PER_CATEGORY = 8
 
+/**
+ * TODO: replace with real specs per category from the business. Generic
+ * placeholder labels per machine family until then.
+ */
 const KEY_SPECS: Record<string, { label: string; value: string; unit?: string }[]> = {
-  "may-ep-bun-khung-ban": [
-    { label: "Diện tích lọc", value: "[xx]", unit: "m²" },
-    { label: "Số tấm lọc", value: "[xx]", unit: "tấm" },
+  "may-ep-bun-truc-vit-da-dia": [
+    { label: "Công suất", value: "[xx]", unit: "kg DS/h" },
+    { label: "Số đĩa ép", value: "[xx]", unit: "đĩa" },
     { label: "Động cơ", value: "[xx]", unit: "kW" },
-    { label: "Áp lực ép", value: "[xx]", unit: "MPa" },
+    { label: "Tốc độ quay", value: "[xx]", unit: "vòng/ph" },
   ],
   "may-ep-bun-bang-tai": [
     { label: "Khổ băng", value: "[xx]", unit: "mm" },
@@ -36,106 +44,51 @@ const KEY_SPECS: Record<string, { label: string; value: string; unit?: string }[
     { label: "Động cơ", value: "[xx]", unit: "kW" },
     { label: "Công suất xử lý", value: "[xx]", unit: "kg DS/h" },
   ],
-  "may-ep-bun-truc-vit": [
-    { label: "Công suất", value: "[xx]", unit: "kg DS/h" },
-    { label: "Đường kính trục", value: "[xx]", unit: "mm" },
-    { label: "Động cơ", value: "[xx]", unit: "kW" },
-    { label: "Tốc độ quay", value: "[xx]", unit: "vòng/ph" },
+  "thiet-bi-tuyen-noi-sieu-nong": [
+    { label: "Lưu lượng xử lý", value: "[xx]", unit: "m³/h" },
+    { label: "Chiều cao bể", value: "[xx]", unit: "mm" },
+    { label: "Công suất máy nén khí", value: "[xx]", unit: "kW" },
+    { label: "Hiệu suất tách", value: "[xx]", unit: "%" },
   ],
-  "bon-pha-hoa-chat": [
-    { label: "Dung tích", value: "[xx]", unit: "L" },
+  "thiet-bi-tuyen-noi-ap-luc-sau": [
+    { label: "Lưu lượng xử lý", value: "[xx]", unit: "m³/h" },
+    { label: "Áp lực bão hòa khí", value: "[xx]", unit: "bar" },
+    { label: "Công suất", value: "[xx]", unit: "kW" },
+    { label: "Tải trọng bề mặt", value: "[xx]", unit: "m³/m²/h" },
+  ],
+  "thiet-bi-luoc-rac-tinh": [
+    { label: "Kích thước khe lọc", value: "[xx]", unit: "mm" },
+    { label: "Lưu lượng xử lý", value: "[xx]", unit: "m³/h" },
+    { label: "Động cơ", value: "[xx]", unit: "kW" },
+    { label: "Vật liệu", value: "[Vật liệu]" },
+  ],
+  "thiet-bi-luoc-rac-chong-quay": [
+    { label: "Kích thước khe lọc", value: "[xx]", unit: "mm" },
+    { label: "Lưu lượng xử lý", value: "[xx]", unit: "m³/h" },
+    { label: "Động cơ", value: "[xx]", unit: "kW" },
+    { label: "Vật liệu", value: "[Vật liệu]" },
+  ],
+  "thiet-bi-phan-ung-sieu-toc": [
+    { label: "Lưu lượng xử lý", value: "[xx]", unit: "m³/h" },
+    { label: "Thời gian lưu", value: "[xx]", unit: "phút" },
     { label: "Động cơ khuấy", value: "[xx]", unit: "kW" },
     { label: "Vật liệu bồn", value: "[Vật liệu]" },
-    { label: "Số ngăn", value: "[xx]" },
-  ],
-  "bom-bun": [
-    { label: "Lưu lượng", value: "[xx]", unit: "m³/h" },
-    { label: "Cột áp", value: "[xx]", unit: "m" },
-    { label: "Công suất", value: "[xx]", unit: "kW" },
-    { label: "Vật liệu tiếp bùn", value: "[Vật liệu]" },
-  ],
-  "vai-loc-tam-loc": [
-    { label: "Kích thước", value: "[xx]", unit: "mm" },
-    { label: "Vật liệu", value: "[Vật liệu]" },
-    { label: "Độ dày", value: "[xx]", unit: "mm" },
-    { label: "Xuất xứ", value: "[Xuất xứ]" },
-  ],
-  "phu-tung-thay-the": [
-    { label: "Tương thích model", value: "[Model]" },
-    { label: "Vật liệu", value: "[Vật liệu]" },
-    { label: "Xuất xứ", value: "[Xuất xứ]" },
-    { label: "Bảo hành", value: "[xx] tháng" },
   ],
 }
 
 function buildSpecRows(categorySlug: string, modelLabel: string) {
-  const common = [{ label: "Model", value: modelLabel }]
-  switch (categorySlug) {
-    case "may-ep-bun-bang-tai":
-      return [
-        ...common,
-        { label: "Khổ băng (mm)", value: "[giá trị]" },
-        { label: "Số lớp băng", value: "[giá trị]" },
-        { label: "Tốc độ băng (m/ph)", value: "[giá trị]" },
-        { label: "Công suất động cơ (kW)", value: "[giá trị]" },
-        { label: "Kích thước D×R×C (mm)", value: "[giá trị]" },
-        { label: "Trọng lượng (kg)", value: "[giá trị]" },
-      ]
-    case "may-ep-bun-truc-vit":
-      return [
-        ...common,
-        { label: "Công suất xử lý (kg DS/h)", value: "[giá trị]" },
-        { label: "Đường kính trục (mm)", value: "[giá trị]" },
-        { label: "Tốc độ quay (vòng/ph)", value: "[giá trị]" },
-        { label: "Công suất động cơ (kW)", value: "[giá trị]" },
-        { label: "Kích thước D×R×C (mm)", value: "[giá trị]" },
-        { label: "Trọng lượng (kg)", value: "[giá trị]" },
-      ]
-    case "bon-pha-hoa-chat":
-      return [
-        ...common,
-        { label: "Dung tích (L)", value: "[giá trị]" },
-        { label: "Vật liệu", value: "[giá trị]" },
-        { label: "Động cơ khuấy (kW)", value: "[giá trị]" },
-        { label: "Kích thước D×R×C (mm)", value: "[giá trị]" },
-        { label: "Trọng lượng (kg)", value: "[giá trị]" },
-      ]
-    case "bom-bun":
-      return [
-        ...common,
-        { label: "Lưu lượng (m³/h)", value: "[giá trị]" },
-        { label: "Cột áp (m)", value: "[giá trị]" },
-        { label: "Công suất động cơ (kW)", value: "[giá trị]" },
-        { label: "Vật liệu tiếp bùn", value: "[giá trị]" },
-        { label: "Trọng lượng (kg)", value: "[giá trị]" },
-      ]
-    case "vai-loc-tam-loc":
-      return [
-        { label: "Mã", value: modelLabel },
-        { label: "Kích thước (mm)", value: "[giá trị]" },
-        { label: "Vật liệu", value: "[giá trị]" },
-        { label: "Độ dày (mm)", value: "[giá trị]" },
-        { label: "Xuất xứ", value: "[giá trị]" },
-      ]
-    case "phu-tung-thay-the":
-      return [
-        { label: "Mã", value: modelLabel },
-        { label: "Tương thích model", value: "[giá trị]" },
-        { label: "Vật liệu", value: "[giá trị]" },
-        { label: "Xuất xứ", value: "[giá trị]" },
-      ]
-    default:
-      return [
-        ...common,
-        { label: "Diện tích lọc (m²)", value: "[giá trị]" },
-        { label: "Kích thước tấm lọc (mm)", value: "[giá trị]" },
-        { label: "Số tấm lọc", value: "[giá trị]" },
-        { label: "Thể tích buồng lọc (L)", value: "[giá trị]" },
-        { label: "Công suất động cơ (kW)", value: "[giá trị]" },
-        { label: "Kích thước D×R×C (mm)", value: "[giá trị]" },
-        { label: "Trọng lượng (kg)", value: "[giá trị]" },
-      ]
-  }
+  // Builds the full spec table from the same per-category key specs shown
+  // above the fold (KEY_SPECS), plus the dimensions every machine needs.
+  const categorySpecs = (KEY_SPECS[categorySlug] ?? []).map((spec) => ({
+    label: spec.unit ? `${spec.label} (${spec.unit})` : spec.label,
+    value: "[giá trị]",
+  }))
+  return [
+    { label: "Model", value: modelLabel },
+    ...categorySpecs,
+    { label: "Kích thước D×R×C (mm)", value: "[giá trị]" },
+    { label: "Trọng lượng (kg)", value: "[giá trị]" },
+  ]
 }
 
 const FAQS: FaqItem[] = [
@@ -166,23 +119,8 @@ function getProductContent(categorySlug: string, slug: string) {
       slug: `model-${m}`,
       categorySlug,
       name: modelName(category.name, m),
-      price: null,
-      keySpec: KEY_SPECS[categorySlug]?.[0] ?? null,
-      rentable: RENTABLE_CATEGORIES.has(categorySlug) && m <= 2,
+      image: null,
     }))
-
-  const accessoryCategorySlug = categorySlug === "vai-loc-tam-loc" ? "phu-tung-thay-the" : "vai-loc-tam-loc"
-  const accessoryCategory = getProductCategory(accessoryCategorySlug)
-  if (accessoryCategory) {
-    related.push({
-      slug: "model-1",
-      categorySlug: accessoryCategorySlug,
-      name: `${accessoryCategory.name} thay thế [MÃ]`,
-      price: null,
-      keySpec: KEY_SPECS[accessoryCategorySlug]?.[0] ?? null,
-      rentable: false,
-    })
-  }
 
   return {
     category,

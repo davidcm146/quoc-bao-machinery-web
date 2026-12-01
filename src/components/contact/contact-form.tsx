@@ -6,20 +6,44 @@ import { SendIcon } from "lucide-react"
 import { Controller, useForm } from "react-hook-form"
 import { toast } from "sonner"
 
+import { z } from "zod"
+
 import { Button } from "@/components/ui/button"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import {
-  CONTACT_TOPIC_LABEL,
-  contactFormSchema,
-  type ContactFormInput,
-  type ContactTopic,
-} from "@/features/leads/schema"
 import { siteConfig } from "@/config/site"
+import { customerRequestFormSchema } from "@/features/customer-requests/schema"
 import { cn } from "@/lib/utils"
 
+/**
+ * UI-only topic picker: `customer_requests` only distinguishes RENT/BUY, so
+ * `topic` never reaches the backend as-is — it's mapped to `type` and folded
+ * into `message` (see `topicToRequest` below) before the row is ever saved.
+ */
+const contactTopicSchema = z.enum(["mua-may", "thue-may", "phu-tung-vai-loc", "bao-tri-sua-chua", "khac"])
+type ContactTopic = z.infer<typeof contactTopicSchema>
+
+const CONTACT_TOPIC_LABEL: Record<ContactTopic, string> = {
+  "mua-may": "Mua máy",
+  "thue-may": "Thuê máy",
+  "phu-tung-vai-loc": "Phụ tùng, vải lọc",
+  "bao-tri-sua-chua": "Bảo trì, sửa chữa",
+  khac: "Khác",
+}
+
 const topics = Object.entries(CONTACT_TOPIC_LABEL) as [ContactTopic, string][]
+
+/** `customer_requests.type` has no "contact"/"khác" bucket, so anything that isn't a rental request is a BUY-type inquiry. */
+function topicToRequestType(topic: ContactTopic) {
+  return topic === "thue-may" ? ("RENT" as const) : ("BUY" as const)
+}
+
+const contactFormClientSchema = customerRequestFormSchema.extend({
+  topic: contactTopicSchema,
+  consent: z.literal(true, { error: "Vui lòng đồng ý để chúng tôi liên hệ lại" }),
+})
+type ContactFormInput = z.input<typeof contactFormClientSchema>
 
 /**
  * Contact request form (design-spec "Liên hệ" §5, with a topic picker).
@@ -34,11 +58,14 @@ export function ContactForm() {
     control,
     formState: { errors, isSubmitting },
   } = useForm<ContactFormInput>({
-    resolver: zodResolver(contactFormSchema),
+    resolver: zodResolver(contactFormClientSchema),
     defaultValues: { topic: "mua-may" },
   })
 
-  const onSubmit = handleSubmit(async () => {
+  const onSubmit = handleSubmit(async (data) => {
+    // TODO(backend): once a real Server Action exists, send
+    // { ...rest, type: topicToRequestType(data.topic), message: `[${CONTACT_TOPIC_LABEL[data.topic]}] ${data.message ?? ""}` }
+    void topicToRequestType(data.topic)
     toast.info("Biểu mẫu chưa được kết nối máy chủ", {
       description: "Giao diện demo – chức năng gửi sẽ được bổ sung ở giai đoạn backend.",
     })
@@ -77,12 +104,17 @@ export function ContactForm() {
         </Field>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field data-invalid={!!errors.name || undefined}>
+          <Field data-invalid={!!errors.customerName || undefined}>
             <FieldLabel htmlFor="contact-name">
               Họ tên <span className="text-destructive">*</span>
             </FieldLabel>
-            <Input id="contact-name" autoComplete="name" aria-invalid={!!errors.name} {...register("name")} />
-            <FieldError errors={[errors.name]} />
+            <Input
+              id="contact-name"
+              autoComplete="name"
+              aria-invalid={!!errors.customerName}
+              {...register("customerName")}
+            />
+            <FieldError errors={[errors.customerName]} />
           </Field>
           <Field data-invalid={!!errors.phone || undefined}>
             <FieldLabel htmlFor="contact-phone">
@@ -105,7 +137,7 @@ export function ContactForm() {
           </Field>
           <Field className="hidden sm:block">
             <FieldLabel htmlFor="contact-company">Công ty</FieldLabel>
-            <Input id="contact-company" autoComplete="organization" {...register("company")} />
+            <Input id="contact-company" autoComplete="organization" {...register("companyName")} />
           </Field>
         </div>
 

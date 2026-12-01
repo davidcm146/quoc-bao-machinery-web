@@ -15,13 +15,13 @@ import { routes } from "@/lib/routes"
 import { cn } from "@/lib/utils"
 
 export const CATEGORY_ICON_BY_SLUG: Record<string, LucideIcon> = {
-  "may-ep-bun-khung-ban": TableIcon,
+  "may-ep-bun-truc-vit-da-dia": SquareAsteriskIcon,
   "may-ep-bun-bang-tai": MoveHorizontalIcon,
-  "may-ep-bun-truc-vit": SquareAsteriskIcon,
-  "bon-pha-hoa-chat": FlaskConicalIcon,
-  "bom-bun": WavesIcon,
-  "vai-loc-tam-loc": ContainerIcon,
-  "phu-tung-thay-the": SettingsIcon,
+  "thiet-bi-tuyen-noi-sieu-nong": WavesIcon,
+  "thiet-bi-tuyen-noi-ap-luc-sau": ContainerIcon,
+  "thiet-bi-luoc-rac-tinh": TableIcon,
+  "thiet-bi-luoc-rac-chong-quay": FlaskConicalIcon,
+  "thiet-bi-phan-ung-sieu-toc": SettingsIcon,
 }
 
 /** design-spec §4 "CategoryTile": icon in a tint square, name + product count. */

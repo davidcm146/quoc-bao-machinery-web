@@ -1,62 +1,30 @@
 import Link from "next/link"
 import { ArrowRightIcon } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { CategoryTile } from "@/components/shared/category-tile"
-import { ImagePlaceholder } from "@/components/shared/image-placeholder"
+import { ProductCard } from "@/components/shared/product-card"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { productCategories } from "@/config/site"
+import { productCategoryDefinitions } from "@/features/products/categories"
 import type { ProductSummary } from "@/features/products/schema"
 import { revealDelay } from "@/lib/reveal"
 import { routes } from "@/lib/routes"
 
-/** TODO: replace with `HomePage.featuredProducts` (exactly 3, Payload relationship). */
-const featured: (ProductSummary & { specs: { label: string; value: string }[] })[] = [
-  {
-    slug: "model-2",
-    categorySlug: "may-ep-bun-khung-ban",
-    name: "Máy ép bùn khung bản [MODEL]",
-    price: null,
-    keySpec: null,
-    rentable: true,
-    specs: [
-      { label: "Lọc", value: "[xx] m²" },
-      { label: "Số tấm lọc", value: "[xx]" },
-      { label: "Động cơ", value: "[xx] kW" },
-    ],
-  },
-  {
-    slug: "model-2",
-    categorySlug: "may-ep-bun-bang-tai",
-    name: "Máy ép bùn băng tải [MODEL]",
-    price: null,
-    keySpec: null,
-    rentable: true,
-    specs: [
-      { label: "Khổ băng", value: "[xx] mm" },
-      { label: "Lưu lượng", value: "[xx] m³/h" },
-      { label: "Động cơ", value: "[xx] kW" },
-    ],
-  },
-  {
-    slug: "model-1",
-    categorySlug: "may-ep-bun-truc-vit",
-    name: "Máy ép bùn trục vít [MODEL]",
-    price: null,
-    keySpec: null,
-    rentable: false,
-    specs: [
-      { label: "Công suất", value: "[xx] kg DS/h" },
-      { label: "Lưu lượng", value: "[xx] m³/h" },
-      { label: "Động cơ", value: "[xx] kW" },
-    ],
-  },
-]
-
-function categoryTypeLabel(categorySlug: string) {
-  const category = productCategories.find((c) => c.slug === categorySlug)
-  return category?.name.replace("Máy ép bùn ", "").toUpperCase() ?? ""
-}
+/** Placeholder groups for the main product lines. TODO: replace with a DB query. */
+const groups: { categorySlug: string; label: string; products: ProductSummary[] }[] =
+  productCategoryDefinitions
+    .filter((category) => category.featured)
+    .map((category) => ({
+      categorySlug: category.slug.vi,
+      label: category.name.vi,
+      products: [1, 2, 3, 4].map((n) => ({
+        slug: `model-${n}`,
+        name: `${category.name.vi} [MODEL ${n}]`,
+        categorySlug: category.slug.vi,
+        image: null,
+      })),
+    }))
 
 export function FeaturedProducts() {
   return (
@@ -94,63 +62,44 @@ export function FeaturedProducts() {
           ))}
         </ul>
 
-        <ul className="no-scrollbar -mx-4 flex gap-4 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
-          {featured.map((product, index) => {
-            const href = routes.product(product.categorySlug, product.slug)
-            return (
-              <li
-                key={`${product.categorySlug}-${product.slug}`}
-                data-reveal
-                style={revealDelay(index, 120)}
-                className="w-72 shrink-0 sm:w-auto"
-              >
-                <article className="group relative flex h-full flex-col gap-4 rounded-2xl border bg-card p-4 shadow-[0_18px_44px_rgba(15,61,35,.08)] transition-shadow hover:shadow-[0_18px_44px_rgba(15,61,35,.14)]">
-                  <div className="relative overflow-hidden rounded-xl">
-                    {product.rentable && (
-                      <Badge className="absolute top-3 left-3 z-10 bg-gold text-gold-foreground">
-                        Có cho thuê
-                      </Badge>
-                    )}
-                    <ImagePlaceholder
-                      label="Ảnh sản phẩm"
-                      className="aspect-[5/4] w-full rounded-none transition-transform duration-500 group-hover:scale-[1.05]"
-                    />
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <span className="text-xs font-extrabold tracking-wide text-primary uppercase">
-                      {categoryTypeLabel(product.categorySlug)}
-                    </span>
-                    <h3 className="text-xl font-bold">
-                      <Link href={href} className="after:absolute after:inset-0">
-                        {product.name}
-                      </Link>
-                    </h3>
-                  </div>
-                  <dl className="grid grid-cols-3 gap-2 rounded-lg bg-surface p-3 text-center">
-                    {product.specs.map((spec) => (
-                      <div key={spec.label} className="flex flex-col gap-0.5">
-                        <dt className="text-[11px] text-muted-foreground">{spec.label}</dt>
-                        <dd className="text-sm font-bold text-brand-dark">{spec.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <div className="mt-auto flex items-center justify-between gap-3">
-                    <div className="flex flex-col leading-tight">
-                      <span className="text-xs text-muted-foreground">Giá</span>
-                      <span className="font-bold text-primary">Liên hệ</span>
-                    </div>
-                    <Button asChild className="relative z-10 rounded-full font-semibold">
-                      <Link href={`${href}#bao-gia`}>
-                        Báo giá
-                        <ArrowRightIcon data-icon="inline-end" />
-                      </Link>
-                    </Button>
-                  </div>
-                </article>
-              </li>
-            )
-          })}
-        </ul>
+        <Tabs defaultValue={groups[0].categorySlug} className="gap-6">
+          <div data-reveal className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <h3 className="text-xl font-bold md:text-2xl">Thiết bị được chọn nhiều nhất</h3>
+            <TabsList>
+              {groups.map((group) => (
+                <TabsTrigger key={group.categorySlug} value={group.categorySlug}>
+                  {group.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </div>
+
+          {groups.map((group) => (
+            // forceMount keeps every tab's links in the HTML for crawlers
+            <TabsContent
+              key={group.categorySlug}
+              value={group.categorySlug}
+              forceMount
+              className="data-[state=inactive]:hidden"
+            >
+              <ul className="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
+                {group.products.map((product, index) => (
+                  <li key={product.slug} data-reveal style={revealDelay(index)}>
+                    <ProductCard product={product} />
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 flex justify-center">
+                <Button asChild variant="outline" size="lg" className="h-10 px-5">
+                  <Link href={routes.category(group.categorySlug)}>
+                    Xem tất cả {group.label.toLowerCase()}
+                    <ArrowRightIcon data-icon="inline-end" />
+                  </Link>
+                </Button>
+              </div>
+            </TabsContent>
+          ))}
+        </Tabs>
       </div>
     </section>
   )

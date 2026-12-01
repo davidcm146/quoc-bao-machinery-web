@@ -11,7 +11,7 @@ import { mockArticles } from "@/features/articles/mock-data"
 import { routes } from "@/lib/routes"
 import { createMetadata, itemListJsonLd } from "@/lib/seo"
 
-const GROUPS: ArticleCategory[] = ["tin-san-pham", "tin-su-kien", "tin-du-an"]
+const GROUPS: ArticleCategory[] = ["PRODUCT", "EVENT", "PROJECT"]
 const [latest, ...rest] = mockArticles
 const latestSmall = rest.slice(0, 2)
 const hotArticles = [...mockArticles]

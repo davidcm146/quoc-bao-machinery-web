@@ -1,3 +1,4 @@
+import { productCategoryDefinitions } from "@/features/products/categories"
 import type { CategorySummary } from "@/features/products/schema"
 import { routes } from "@/lib/routes"
 import type { NavItem } from "@/types/nav"
@@ -14,19 +15,19 @@ export const siteConfig = {
   name: "Quốc Bảo",
   shortName: "Quốc Bảo",
   legalName: "Công ty TNHH Cơ khí Môi trường Quốc Bảo",
-  tagline: "Máy ép bùn khung bản, băng tải, trục vít",
+  tagline: "Máy ép bùn trục vít đa đĩa, tuyển nổi siêu nông",
   description:
-    "Cung cấp, cho thuê và lắp đặt máy ép bùn khung bản, băng tải, trục vít cho hệ thống xử lý nước thải công nghiệp và sinh hoạt. Khảo sát miễn phí, báo giá trong ngày, bảo hành rõ ràng.",
+    "Cung cấp, cho thuê, lắp đặt máy ép bùn trục vít đa đĩa, thiết bị tuyển nổi siêu nông và thiết bị xử lý nước thải. Khảo sát miễn phí, báo giá trong ngày.",
   keywords: [
     "máy ép bùn",
-    "máy ép bùn khung bản",
+    "máy ép bùn trục vít đa đĩa",
     "máy ép bùn băng tải",
-    "máy ép bùn trục vít",
+    "thiết bị tuyển nổi siêu nông",
+    "thiết bị tuyển nổi áp lực",
+    "thiết bị lược rác tinh",
+    "thiết bị phản ứng siêu tốc",
     "cho thuê máy ép bùn",
-    "bồn pha hóa chất",
-    "bơm bùn",
-    "vải lọc máy ép bùn",
-    "xử lý nước thải",
+    "thiết bị xử lý nước thải",
   ],
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "vi_VN",
@@ -62,54 +63,14 @@ export const mainNav: NavItem[] = [
 ]
 
 /**
- * Product categories (menus, homepage, sidebar, sitemap).
- * Typed as the entity's read model so this list can be swapped for a DB query
- * (TODO: Admin-managed categories) without touching the components.
+ * Product categories (menus, homepage, sidebar, sitemap): the Vietnamese view of
+ * the 7 machine types defined in features/products/categories.ts.
  */
-export const productCategories: CategorySummary[] = [
-  {
-    slug: "may-ep-bun-khung-ban",
-    name: "Máy ép bùn khung bản",
-    description: "Độ khô bùn cao, phù hợp bùn công nghiệp, vận hành theo mẻ.",
-    keySpecLabel: { label: "Diện tích lọc", unit: "m²" },
-  },
-  {
-    slug: "may-ep-bun-bang-tai",
-    name: "Máy ép bùn băng tải",
-    description: "Vận hành liên tục, công suất lớn cho trạm xử lý tập trung.",
-    keySpecLabel: { label: "Khổ băng", unit: "mm" },
-  },
-  {
-    slug: "may-ep-bun-truc-vit",
-    name: "Máy ép bùn trục vít",
-    description: "Nhỏ gọn, ít tiêu hao nước rửa, tự động hoàn toàn.",
-    keySpecLabel: { label: "Công suất", unit: "kg DS/h" },
-  },
-  {
-    slug: "bon-pha-hoa-chat",
-    name: "Bồn pha hóa chất",
-    description: "Pha polymer, PAC định lượng cho máy ép bùn.",
-    keySpecLabel: { label: "Dung tích", unit: "L" },
-  },
-  {
-    slug: "bom-bun",
-    name: "Bơm bùn",
-    description: "Bơm trục vít, bơm màng cấp bùn ổn định.",
-    keySpecLabel: { label: "Lưu lượng", unit: "m³/h" },
-  },
-  {
-    slug: "vai-loc-tam-loc",
-    name: "Vải lọc, tấm lọc",
-    description: "Vải lọc, tấm lọc thay thế đủ kích thước.",
-    keySpecLabel: { label: "Kích thước", unit: "mm" },
-  },
-  {
-    slug: "phu-tung-thay-the",
-    name: "Phụ tùng thay thế",
-    description: "Linh kiện chính hãng, có sẵn kho.",
-    keySpecLabel: { label: "Tương thích model" },
-  },
-]
+export const productCategories: CategorySummary[] = productCategoryDefinitions.map((category) => ({
+  slug: category.slug.vi,
+  name: category.name.vi,
+  description: category.description.vi,
+}))
 
 /** The same categories as nav links (header dropdown, mobile menu, footer, sidebar). */
 export const productCategoryNav: NavItem[] = productCategories.map((category) => ({
@@ -124,12 +85,7 @@ export function getProductCategory(slug: string) {
 
 export const footerNav = {
   /** Footer's "Sản phẩm" column only has room for 4 lines (design-spec v2). */
-  products: [
-    productCategoryNav[0],
-    productCategoryNav[1],
-    productCategoryNav[2],
-    { title: "Phụ tùng, vải lọc", href: routes.category("vai-loc-tam-loc") },
-  ],
+  products: productCategoryNav.slice(0, 4),
   support: [
     { title: "Cho thuê máy", href: routes.rental() },
     { title: "Tin tức", href: "/tin-tuc" },

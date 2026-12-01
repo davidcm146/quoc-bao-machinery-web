@@ -13,11 +13,26 @@ import { ProductCard } from "@/components/shared/product-card"
 import { QuoteForm } from "@/components/home/quote-form"
 import { getProductCategory, productCategories, productCategoryNav, siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
-import type { CategorySummary, ProductCategory, ProductSummary } from "@/features/products/schema"
+import type { CategorySummary, ProductSummary } from "@/features/products/schema"
 import { routes } from "@/lib/routes"
 import { createMetadata, faqJsonLd, itemListJsonLd } from "@/lib/seo"
+import type { FaqItem } from "@/types/common"
 
-type CategoryPageContent = Pick<ProductCategory, "intro" | "faqs" | "seo"> & {
+/*
+ * EXAMPLE: how a new page plugs into the SEO kit.
+ *   1. generateStaticParams  → prerendered HTML for every category
+ *   2. generateMetadata      → createMetadata() gives title, description, canonical, OG
+ *   3. <Breadcrumbs>         → visible breadcrumb + BreadcrumbList JSON-LD
+ *   4. <JsonLd>              → page-specific schema (ItemList, FAQPage)
+ *   5. sitemap.ts            → already lists these URLs (from productCategories)
+ */
+
+/** Category pages are static (categories are not stored in the database). */
+type CategoryPageContent = {
+  intro: string
+  faqs: FaqItem[]
+  /** Overrides the default `<title>`; falls back to the category name. */
+  title?: string
   products: ProductSummary[]
 }
 
@@ -25,35 +40,29 @@ type CategoryPageContent = Pick<ProductCategory, "intro" | "faqs" | "seo"> & {
 const PAGE_SIZE = 6
 
 /**
- * Placeholder content. TODO: replace with a DB query, e.g. getCategoryPage(slug),
- * returning the fields managed in Admin. Wrap it in React `cache()` so metadata
- * and page share one query.
+ * Placeholder content. TODO: intro/FAQs come from the business (static copy);
+ * products come from getProductsByCategory(category) in features/products/queries.ts.
  */
 function getCategoryContent(category: CategorySummary): CategoryPageContent {
   return {
     intro: "[Đoạn giới thiệu 2-3 câu có từ khóa chính.]",
     faqs: [
       { question: `${category.name} giá bao nhiêu?`, answer: "[Câu trả lời do doanh nghiệp cung cấp.]" },
-      { question: "Nên chọn khung bản hay băng tải?", answer: "[Câu trả lời do doanh nghiệp cung cấp.]" },
       {
-        question: "Bao lâu thì cần bảo trì, thay vải lọc?",
+        question: `${category.name} phù hợp với loại nước thải/bùn thải nào?`,
+        answer: "[Câu trả lời do doanh nghiệp cung cấp.]",
+      },
+      {
+        question: "Bao lâu thì cần bảo trì định kỳ?",
         answer: "[Câu trả lời do doanh nghiệp cung cấp.]",
       },
     ],
-    // Empty SEO fields fall back to name/description in generateMetadata
-    seo: { title: `${category.name} - Báo giá, thông số, lắp đặt toàn quốc` },
+    title: `${category.name} - Báo giá, thông số, lắp đặt toàn quốc`,
     products: Array.from({ length: 8 }, (_, i) => ({
       slug: `model-${i + 1}`,
-      categorySlug: category.slug,
       name: `${category.name} [MODEL ${i + 1}]`,
-      price: null,
-      keySpec: {
-        label: category.keySpecLabel.label,
-        value: "[xx]",
-        unit: category.keySpecLabel.unit,
-      },
-      keySpec2: { label: "Động cơ", value: "[xx]", unit: "kW" },
-      rentable: false,
+      categorySlug: category.slug,
+      image: null,
     })),
   }
 }
@@ -74,10 +83,10 @@ export async function generateMetadata({ params }: PageProps<"/san-pham/[categor
   const category = getProductCategory(slug)
   if (!category) return {}
 
-  const { seo } = getCategoryContent(category)
+  const { title } = getCategoryContent(category)
   return createMetadata({
-    title: seo.title ?? category.name,
-    description: seo.description ?? category.description,
+    title: title ?? category.name,
+    description: category.description,
     path: routes.category(category.slug),
   })
 }

@@ -16,15 +16,15 @@ type Slide = { tag: string; title: string; desc: string; primaryCta: Cta; second
 /** TODO: replace with `HomePage.slides` from Payload (3–5 slides). */
 const slides: Slide[] = [
   {
-    tag: "NHÀ SẢN XUẤT MÁY ÉP BÙN",
-    title: `${siteConfig.name} – giải pháp tách nước bùn trọn gói`,
-    desc: "Thiết kế, sản xuất, lắp đặt máy ép bùn cho hệ thống xử lý nước thải công nghiệp & sinh hoạt.",
+    tag: "GIẢI PHÁP XỬ LÝ BÙN THẢI TRỌN GÓI",
+    title: `${siteConfig.name} – máy ép bùn trục vít đa đĩa & thiết bị tuyển nổi siêu nông`,
+    desc: "Tư vấn, sản xuất, lắp đặt máy ép bùn trục vít đa đĩa, thiết bị tuyển nổi siêu nông và thiết bị xử lý nước thải công nghiệp, sinh hoạt.",
     primaryCta: { label: "Nhận báo giá", href: "#bao-gia" },
     secondaryCta: { label: "Về chúng tôi", href: "/gioi-thieu" },
   },
   {
     tag: "DỊCH VỤ",
-    title: "Cho thuê máy ép bùn theo dự án",
+    title: "Cho thuê thiết bị xử lý nước thải theo dự án",
     desc: "Giao máy, lắp đặt và hỗ trợ kỹ thuật tận nơi. Thời gian thuê linh hoạt.",
     primaryCta: { label: "Xem máy cho thuê", href: routes.rental() },
     secondaryCta: { label: "Nhận báo giá", href: "#bao-gia" },

@@ -7,24 +7,27 @@ import { ImagePlaceholder } from "@/components/shared/image-placeholder"
 import { PageHeader } from "@/components/shared/page-header"
 import { ProductCard } from "@/components/shared/product-card"
 import { productCategories, siteConfig } from "@/config/site"
+import { productCategoryDefinitions } from "@/features/products/categories"
 import type { ProductSummary } from "@/features/products/schema"
 import { routes } from "@/lib/routes"
 import { createMetadata, itemListJsonLd } from "@/lib/seo"
 
 const PRODUCT_COUNT = 8
 
-const mainCategories = productCategories.slice(0, 3)
-const accessoryCategories = productCategories.slice(3)
+const featuredSlugs = new Set<string>(
+  productCategoryDefinitions.filter((category) => category.featured).map((category) => category.slug.vi)
+)
+const mainCategories = productCategories.filter((category) => featuredSlugs.has(category.slug))
+const accessoryCategories = productCategories.filter((category) => !featuredSlugs.has(category.slug))
 
 const compareRows = [
-  { criterion: "Độ khô bùn sau ép", khungBan: "[Cao nhất]", bangTai: "[Trung bình]", trucVit: "[Khá]" },
-  { criterion: "Chế độ vận hành", khungBan: "Theo mẻ", bangTai: "Liên tục", trucVit: "Liên tục, tự động" },
-  { criterion: "Diện tích lắp đặt", khungBan: "[Lớn]", bangTai: "[Trung bình]", trucVit: "[Nhỏ gọn]" },
+  { criterion: "Độ khô bùn/hiệu suất tách", truc: "[Cao]", bangTai: "[Trung bình]" },
+  { criterion: "Chế độ vận hành", truc: "Liên tục, tự động", bangTai: "Liên tục" },
+  { criterion: "Diện tích lắp đặt", truc: "[Nhỏ gọn]", bangTai: "[Trung bình]" },
   {
     criterion: "Phù hợp với",
-    khungBan: "Bùn công nghiệp, hóa chất",
+    truc: "Trạm nhỏ, ít người vận hành",
     bangTai: "Lưu lượng lớn, bùn sinh học",
-    trucVit: "Trạm nhỏ, ít người vận hành",
   },
 ]
 
@@ -35,16 +38,14 @@ function categoryProducts(categorySlug: string): ProductSummary[] {
       slug: `model-${n}`,
       categorySlug,
       name: `${productCategories.find((c) => c.slug === categorySlug)?.name} [MODEL ${n}]`,
-      price: null,
-      keySpec: { label: "Diện tích lọc", value: "[xx]", unit: "m²" },
-      keySpec2: { label: "Động cơ", value: "[xx]", unit: "kW" },
-      rentable: n <= 2,
+      image: null,
     }))
 }
 
 export const metadata = createMetadata({
-  title: `Sản phẩm - Máy ép bùn, thiết bị và phụ tùng | ${siteConfig.name}`,
-  description: "Toàn bộ danh mục máy ép bùn khung bản, băng tải, trục vít cùng thiết bị và phụ tùng đi kèm.",
+  title: `Sản phẩm - Máy ép bùn, thiết bị tuyển nổi và xử lý nước thải | ${siteConfig.name}`,
+  description:
+    "Toàn bộ danh mục máy ép bùn trục vít đa đĩa, băng tải, thiết bị tuyển nổi và thiết bị xử lý nước thải đi kèm.",
   path: "/san-pham",
 })
 
@@ -58,7 +59,7 @@ export default function ProductCategoriesPage() {
         ]}
         eyebrow="Sản phẩm"
         title="Sản phẩm"
-        description={`Máy ép bùn khung bản, băng tải, trục vít và thiết bị phụ trợ do ${siteConfig.name} sản xuất, cung cấp và cho thuê.`}
+        description={`Máy ép bùn trục vít đa đĩa, băng tải, thiết bị tuyển nổi và xử lý nước thải do ${siteConfig.name} sản xuất, cung cấp và cho thuê.`}
       />
 
       <div className="container-page flex flex-col gap-16 py-16">
@@ -161,7 +162,7 @@ export default function ProductCategoriesPage() {
                 Nên chọn loại máy ép bùn nào?
               </h2>
               <p className="max-w-xl text-muted-foreground">
-                So sánh nhanh 3 dòng máy. Kỹ sư sẽ tư vấn chính xác theo lưu lượng và loại bùn thực tế.
+                So sánh nhanh 2 dòng máy ép bùn chính. Kỹ sư sẽ tư vấn chính xác theo lưu lượng và loại bùn thực tế.
               </p>
             </div>
             <a
@@ -173,13 +174,12 @@ export default function ProductCategoriesPage() {
           </div>
 
           <div className="overflow-x-auto rounded-lg border">
-            <table className="w-full min-w-[640px] border-collapse text-sm">
+            <table className="w-full min-w-[520px] border-collapse text-sm">
               <thead>
                 <tr className="bg-brand-dark text-brand-dark-foreground">
                   <th className="px-4 py-3 text-left font-semibold">Tiêu chí</th>
-                  <th className="px-4 py-3 text-left font-semibold">Khung bản</th>
+                  <th className="px-4 py-3 text-left font-semibold">Trục vít đa đĩa</th>
                   <th className="px-4 py-3 text-left font-semibold">Băng tải</th>
-                  <th className="px-4 py-3 text-left font-semibold">Trục vít</th>
                 </tr>
               </thead>
               <tbody>
@@ -191,9 +191,8 @@ export default function ProductCategoriesPage() {
                     >
                       {row.criterion}
                     </th>
-                    <td className="px-4 py-3 text-muted-foreground">{row.khungBan}</td>
+                    <td className="px-4 py-3 text-muted-foreground">{row.truc}</td>
                     <td className="px-4 py-3 text-muted-foreground">{row.bangTai}</td>
-                    <td className="px-4 py-3 text-muted-foreground">{row.trucVit}</td>
                   </tr>
                 ))}
               </tbody>

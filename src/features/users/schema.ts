@@ -2,23 +2,31 @@ import { z } from "zod"
 
 import { idSchema, timestampsSchema } from "@/types/common"
 
-/* Admin accounts and roles (proposal §3.1) */
-
-/** admin = full access; editor = content only (products, articles, projects). */
-export const userRoleSchema = z.enum(["admin", "editor"])
-export type UserRole = z.infer<typeof userRoleSchema>
-
-/**
- * Public shape of an admin user. The password hash is deliberately NOT part of
- * this type so it can never be sent to the browser by accident; it lives only
- * in the database layer.
+/*
+ * Mirrors the `users` table (admin accounts).
+ * `password_hash` is deliberately NOT part of the entity type, so it can never
+ * be sent to the browser by accident; only the auth code reads it.
  */
-export const adminUserSchema = z.object({
+
+export const userSchema = z.object({
   id: idSchema,
-  name: z.string().trim().min(1),
-  email: z.email(),
-  role: userRoleSchema,
-  active: z.boolean().default(true),
+  username: z.string().trim().min(3).max(50),
+  isActive: z.boolean(),
+  lastLoginAt: z.date().nullable(),
   ...timestampsSchema.shape,
 })
-export type AdminUser = z.infer<typeof adminUserSchema>
+export type User = z.infer<typeof userSchema>
+
+export const loginInputSchema = z.object({
+  username: z.string().trim().min(1, "Vui lòng nhập tên đăng nhập"),
+  password: z.string().min(1, "Vui lòng nhập mật khẩu"),
+})
+export type LoginInput = z.infer<typeof loginInputSchema>
+
+/** Admin create/update user form. The password is hashed before it is stored. */
+export const userInputSchema = z.object({
+  username: userSchema.shape.username,
+  password: z.string().min(8, "Mật khẩu tối thiểu 8 ký tự").max(128),
+  isActive: z.boolean().default(true),
+})
+export type UserInput = z.input<typeof userInputSchema>

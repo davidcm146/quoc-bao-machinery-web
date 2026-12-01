@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { SendIcon } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
+import { z } from "zod"
 
 import { Button } from "@/components/ui/button"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
@@ -12,8 +13,23 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { RENTAL_STATUS_LABEL } from "@/components/shared/rental-card"
 import { siteConfig } from "@/config/site"
-import { rentalFormSchema, type RentalFormInput } from "@/features/leads/schema"
+import { customerRequestFormSchema } from "@/features/customer-requests/schema"
 import { rentalMachines } from "@/features/products/rental-mock-data"
+
+/**
+ * Validates the browser form. `customer_requests` has no columns yet for a
+ * rental's start date / duration / location, so this extends the real schema
+ * with them for now — the future Server Action folds them into `message`
+ * until the table grows dedicated columns.
+ */
+const rentalFormClientSchema = customerRequestFormSchema.extend({
+  startDate: z.coerce.date({ error: "Vui lòng chọn ngày bắt đầu" }),
+  /** Free text, e.g. "2 tháng". */
+  duration: z.string().trim().min(1, "Vui lòng nhập thời gian thuê dự kiến"),
+  location: z.string().trim().min(1, "Vui lòng nhập địa điểm sử dụng"),
+  consent: z.literal(true, { error: "Vui lòng đồng ý để chúng tôi liên hệ lại" }),
+})
+type RentalFormInput = z.input<typeof rentalFormClientSchema>
 
 /**
  * Rental request form (design-spec "RentalForm", anchor #yeu-cau-thue).
@@ -26,7 +42,10 @@ export function RentalForm() {
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<RentalFormInput>({ resolver: zodResolver(rentalFormSchema) })
+  } = useForm<RentalFormInput>({
+    resolver: zodResolver(rentalFormClientSchema),
+    defaultValues: { type: "RENT" },
+  })
 
   const onSubmit = handleSubmit(async () => {
     toast.info("Biểu mẫu chưa được kết nối máy chủ", {
@@ -38,12 +57,17 @@ export function RentalForm() {
   return (
     <form onSubmit={onSubmit} noValidate aria-labelledby="rental-form-title">
       <FieldGroup className="grid gap-4 sm:grid-cols-2">
-        <Field data-invalid={!!errors.name || undefined}>
+        <Field data-invalid={!!errors.customerName || undefined}>
           <FieldLabel htmlFor="rental-name">
             Họ tên <span className="text-destructive">*</span>
           </FieldLabel>
-          <Input id="rental-name" autoComplete="name" aria-invalid={!!errors.name} {...register("name")} />
-          <FieldError errors={[errors.name]} />
+          <Input
+            id="rental-name"
+            autoComplete="name"
+            aria-invalid={!!errors.customerName}
+            {...register("customerName")}
+          />
+          <FieldError errors={[errors.customerName]} />
         </Field>
 
         <Field data-invalid={!!errors.phone || undefined}>
@@ -63,7 +87,7 @@ export function RentalForm() {
 
         <Field>
           <FieldLabel htmlFor="rental-company">Công ty</FieldLabel>
-          <Input id="rental-company" autoComplete="organization" {...register("company")} />
+          <Input id="rental-company" autoComplete="organization" {...register("companyName")} />
         </Field>
 
         <Field>
@@ -124,7 +148,7 @@ export function RentalForm() {
             id="rental-note"
             rows={3}
             placeholder="Loại bùn, lưu lượng, điều kiện lắp đặt…"
-            {...register("note")}
+            {...register("message")}
           />
         </Field>
 

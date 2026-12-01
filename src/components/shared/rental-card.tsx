@@ -2,9 +2,15 @@ import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
 import { ImagePlaceholder } from "@/components/shared/image-placeholder"
-import type { RentalStatus } from "@/features/products/schema"
 import { routes } from "@/lib/routes"
 import { cn } from "@/lib/utils"
+
+/**
+ * Not a real column yet: `customer_requests` only records a rent/buy request,
+ * not which specific machines are currently available to rent. Demo-only
+ * until the backend tracks rental inventory.
+ */
+export type RentalStatus = "available" | "rented" | "maintenance"
 
 export type RentalMachine = {
   slug: string

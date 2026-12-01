@@ -5,18 +5,30 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { SendIcon } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
+import { z } from "zod"
 
 import { Button } from "@/components/ui/button"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { quoteFormSchema, type QuoteFormInput } from "@/features/leads/schema"
 import { siteConfig } from "@/config/site"
+import { customerRequestFormSchema } from "@/features/customer-requests/schema"
 
 /**
- * Quick quote form (proposal §2.8). Validation rules live in features/leads/schema.ts
+ * Validates the browser form. Extends the real `customer_requests` schema
+ * with a `consent` checkbox: required by every public form here, but not a
+ * column in the database, so the future Server Action strips it before
+ * calling the shared schema/mutation.
+ */
+const quoteFormClientSchema = customerRequestFormSchema.extend({
+  consent: z.literal(true, { error: "Vui lòng đồng ý để chúng tôi liên hệ lại" }),
+})
+type QuoteFormInput = z.input<typeof quoteFormClientSchema>
+
+/**
+ * Quick quote form (proposal §2.8). Validation rules live in features/customer-requests/schema.ts
  * so the future server handler reuses exactly the same schema.
- * TODO(backend): POST to a Route Handler / Server Action that stores the lead
+ * TODO(backend): call a Server Action that stores the customer_requests row
  * and emails the person in charge; add anti-spam and the `submit_quote` event.
  */
 export function QuoteForm({
@@ -29,7 +41,10 @@ export function QuoteForm({
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<QuoteFormInput>({ resolver: zodResolver(quoteFormSchema), defaultValues: { productId } })
+  } = useForm<QuoteFormInput>({
+    resolver: zodResolver(quoteFormClientSchema),
+    defaultValues: { productId },
+  })
 
   const onSubmit = handleSubmit(async () => {
     toast.info("Biểu mẫu chưa được kết nối máy chủ", {
@@ -49,12 +64,17 @@ export function QuoteForm({
         )}
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field data-invalid={!!errors.name || undefined}>
+          <Field data-invalid={!!errors.customerName || undefined}>
             <FieldLabel htmlFor="quote-name">
               Họ tên <span className="text-destructive">*</span>
             </FieldLabel>
-            <Input id="quote-name" autoComplete="name" aria-invalid={!!errors.name} {...register("name")} />
-            <FieldError errors={[errors.name]} />
+            <Input
+              id="quote-name"
+              autoComplete="name"
+              aria-invalid={!!errors.customerName}
+              {...register("customerName")}
+            />
+            <FieldError errors={[errors.customerName]} />
           </Field>
 
           <Field data-invalid={!!errors.phone || undefined}>
@@ -76,7 +96,12 @@ export function QuoteForm({
         {!compact && (
           <Field>
             <FieldLabel htmlFor="quote-need">Nhu cầu</FieldLabel>
-            <Textarea id="quote-need" rows={3} placeholder="Loại máy, lưu lượng bùn…" {...register("need")} />
+            <Textarea
+              id="quote-need"
+              rows={3}
+              placeholder="Loại máy, lưu lượng bùn…"
+              {...register("message")}
+            />
           </Field>
         )}
 
