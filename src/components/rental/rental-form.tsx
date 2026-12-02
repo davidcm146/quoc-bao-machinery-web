@@ -100,7 +100,10 @@ export function RentalForm() {
           >
             <option value="">Chưa rõ, cần tư vấn</option>
             {rentalMachines.map((machine) => (
-              <option key={`${machine.categorySlug}/${machine.slug}`} value={`${machine.categorySlug}/${machine.slug}`}>
+              <option
+                key={`${machine.categorySlug}/${machine.slug}`}
+                value={`${machine.categorySlug}/${machine.slug}`}
+              >
                 {machine.name}
                 {machine.status !== "available" ? ` (${RENTAL_STATUS_LABEL[machine.status]})` : ""}
               </option>

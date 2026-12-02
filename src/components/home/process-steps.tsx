@@ -22,10 +22,7 @@ export function ProcessSteps() {
         </h2>
       </div>
       <ol className="relative flex flex-col gap-10 pl-9 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:pl-0 lg:grid-cols-5">
-        <span
-          aria-hidden
-          className="absolute top-0 bottom-0 left-6 w-0.5 bg-border sm:hidden"
-        />
+        <span aria-hidden className="absolute top-0 bottom-0 left-6 w-0.5 bg-border sm:hidden" />
         {steps.map((step, index) => (
           <li
             key={step.title}

@@ -48,7 +48,7 @@ export function CategoryTile({
         <Icon className="size-6" strokeWidth={1.9} aria-hidden />
       </span>
       {/* Fixed to 2 lines' worth of height so 1-line and 2-line names don't make tiles uneven */}
-      <span className="flex min-h-10 items-center text-sm font-bold line-clamp-2">{category.name}</span>
+      <span className="line-clamp-2 flex min-h-10 items-center text-sm font-bold">{category.name}</span>
       {count !== undefined && <span className="text-xs text-muted-foreground">{count} sản phẩm</span>}
     </Link>
   )

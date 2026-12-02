@@ -62,10 +62,7 @@ export function AdminHeader() {
         >
           <BellIcon className="size-4.5 text-brand-dark" aria-hidden />
           {hasNewLeads && (
-            <span
-              aria-hidden
-              className="absolute top-2 right-2.25 size-2 rounded-full bg-[#E4572E]"
-            />
+            <span aria-hidden className="absolute top-2 right-2.25 size-2 rounded-full bg-[#E4572E]" />
           )}
         </button>
       </div>

@@ -189,14 +189,16 @@ export default function RentalPage() {
               </div>
             </div>
 
-            <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 lg:hidden">
+            <div className="-mx-4 no-scrollbar flex gap-2 overflow-x-auto px-4 lg:hidden">
               {["Tất cả", ...filterGroups.flatMap((g) => g.options)].map((option, index) => (
                 <button
                   key={option}
                   type="button"
                   className={cn(
                     "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap",
-                    index === 0 ? "border-primary bg-primary text-primary-foreground" : "text-muted-foreground"
+                    index === 0
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "text-muted-foreground"
                   )}
                 >
                   {option}
@@ -227,7 +229,7 @@ export default function RentalPage() {
           <SpecTable rows={conditions} stackOnMobile />
         </section>
 
-        <section id="yeu-cau-thue" className="flex flex-col gap-5 scroll-mt-20">
+        <section id="yeu-cau-thue" className="flex scroll-mt-20 flex-col gap-5">
           <div className="flex flex-col gap-2">
             <span className="flex items-center gap-2.5 text-xs font-extrabold tracking-[0.1em] text-primary uppercase">
               <span aria-hidden className="h-0.75 w-7 rounded-full bg-primary" />

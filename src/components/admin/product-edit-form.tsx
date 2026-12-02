@@ -7,30 +7,20 @@ import { DashedAddButton, RichTextToolbar } from "@/components/admin/rich-text-t
 import { SeoCard } from "@/components/admin/seo-card"
 import { SegmentedControl } from "@/components/admin/segmented-control"
 import { EditHeader } from "@/components/admin/edit-header"
+import { ImageGalleryInput, type GalleryImage } from "@/components/admin/media/image-gallery-input"
+import { VideoInput, type VideoItem } from "@/components/admin/media/video-input"
 import { ToggleSwitch } from "@/components/admin/toggle-switch"
 import { ImagePlaceholder } from "@/components/shared/image-placeholder"
 import { productCategories } from "@/config/site"
 import type { AdminRentalStatus } from "@/features/admin/types"
 import { cn } from "@/lib/utils"
 
-const TABS = [
-  "Thông tin chung",
-  "Thông số kỹ thuật",
-  "Mô tả & Hỏi đáp",
-  "Cho thuê",
-  "SEO",
-] as const
+const TABS = ["Thông tin chung", "Thông số kỹ thuật", "Mô tả & Hỏi đáp", "Cho thuê", "SEO"] as const
 type Tab = (typeof TABS)[number]
 
 type SpecRow = { id: string; label: string; value: string }
 
-function SpecRows({
-  rows,
-  onChange,
-}: {
-  rows: SpecRow[]
-  onChange: (rows: SpecRow[]) => void
-}) {
+function SpecRows({ rows, onChange }: { rows: SpecRow[]; onChange: (rows: SpecRow[]) => void }) {
   function update(id: string, patch: Partial<SpecRow>) {
     onChange(rows.map((row) => (row.id === id ? { ...row, ...patch } : row)))
   }
@@ -84,11 +74,11 @@ export function ProductEditForm({
   const [isRentable, setIsRentable] = useState(mode === "edit")
   const [rentalStatus, setRentalStatus] = useState<Exclude<AdminRentalStatus, null>>("san-sang")
   const [featured, setFeatured] = useState(mode === "edit")
+  // TODO(save): send toStoredImages(images) / toStoredVideos(videos) with the product.
+  const [images, setImages] = useState<GalleryImage[]>([])
+  const [videos, setVideos] = useState<VideoItem[]>([])
   const [equipment, setEquipment] = useState(["Bơm cấp bùn", "Bồn pha polymer", "Tủ điện"])
-  const [relatedProducts, setRelatedProducts] = useState([
-    "Khung bản [MODEL 2]",
-    "Vải lọc PP [MODEL]",
-  ])
+  const [relatedProducts, setRelatedProducts] = useState(["Khung bản [MODEL 2]", "Vải lọc PP [MODEL]"])
   const [keySpecs, setKeySpecs] = useState<SpecRow[]>([
     { id: "k1", label: "Diện tích lọc", value: "[xx] m²" },
     { id: "k2", label: "Số tấm lọc", value: "[xx] tấm" },
@@ -111,7 +101,9 @@ export function ProductEditForm({
         backHref="/admin/products"
         title={mode === "new" ? "Thêm sản phẩm" : name || "Sửa sản phẩm"}
         meta={mode === "edit" ? `Mã ${code} · Danh mục: Máy ép bùn khung bản` : undefined}
-        statusLine={mode === "new" ? "● Nháp — chưa lưu lần nào" : "● Đã xuất bản · Cập nhật 10:42 · 30/11/2026"}
+        statusLine={
+          mode === "new" ? "● Nháp — chưa lưu lần nào" : "● Đã xuất bản · Cập nhật 10:42 · 30/11/2026"
+        }
       />
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -171,38 +163,20 @@ export function ProductEditForm({
 
                 <div className="flex flex-col gap-2">
                   <span className="text-[13px] font-bold text-brand-dark">
-                    Thư viện ảnh <span className="font-normal text-[#7A9384]">— kéo để sắp xếp, ảnh đầu là ảnh chính</span>
+                    Thư viện ảnh{" "}
+                    <span className="font-normal text-[#7A9384]">— kéo để sắp xếp, ảnh đầu là ảnh chính</span>
                   </span>
-                  <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5">
-                    {[0, 1, 2, 3].map((i) => (
-                      <div key={i} className={cn("relative", i === 0 && "outline-2 outline-offset-2 outline-primary rounded-md")}>
-                        <ImagePlaceholder label={`Ảnh ${i + 1}`} className="h-24 w-full" />
-                        {i === 0 && (
-                          <span className="absolute top-1.5 left-1.5 rounded bg-primary px-1.5 py-0.5 text-[10px] font-extrabold text-white">
-                            ẢNH CHÍNH
-                          </span>
-                        )}
-                      </div>
-                    ))}
-                    <button
-                      type="button"
-                      className="flex h-24 flex-col items-center justify-center gap-1 rounded-md border-1.5 border-dashed border-primary bg-[#F4FAF6] text-xs font-bold text-primary"
-                    >
-                      Tải ảnh lên
-                    </button>
-                  </div>
+                  <ImageGalleryInput folder="products" value={images} onChange={setImages} />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <span className="text-[13px] font-bold text-brand-dark">
+                    Video <span className="font-normal text-[#7A9384]">— link YouTube hoặc tải tệp lên</span>
+                  </span>
+                  <VideoInput value={videos} onChange={setVideos} />
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <label className="flex flex-col gap-1.5">
-                    <span className="text-[13px] font-bold text-brand-dark">Video (MP4)</span>
-                    <button
-                      type="button"
-                      className="flex h-11.5 items-center justify-center rounded-[10px] border border-dashed border-primary bg-[#F4FAF6] text-sm font-semibold text-primary"
-                    >
-                      Chọn video · tối đa [xx] MB
-                    </button>
-                  </label>
                   <label className="flex flex-col gap-1.5">
                     <span className="text-[13px] font-bold text-brand-dark">Catalog PDF</span>
                     <div className="flex h-11.5 items-center gap-2 rounded-[10px] border border-[#D3E6D9] px-3 text-sm text-brand-dark">
@@ -217,23 +191,30 @@ export function ProductEditForm({
               <div className="flex flex-col gap-5">
                 <div className="flex flex-col gap-2.5">
                   <span className="text-[13px] font-bold text-brand-dark">
-                    Thông số chính <span className="font-normal text-[#7A9384]">— tối đa 3, hiện trên thẻ sản phẩm</span>
+                    Thông số chính{" "}
+                    <span className="font-normal text-[#7A9384]">— tối đa 3, hiện trên thẻ sản phẩm</span>
                   </span>
                   <SpecRows rows={keySpecs} onChange={setKeySpecs} />
                   {keySpecs.length < 3 && (
                     <DashedAddButton
                       label="Thêm dòng"
-                      onClick={() => setKeySpecs((r) => [...r, { id: `${formId}-${r.length}`, label: "", value: "" }])}
+                      onClick={() =>
+                        setKeySpecs((r) => [...r, { id: `${formId}-${r.length}`, label: "", value: "" }])
+                      }
                     />
                   )}
                 </div>
                 <div className="border-t border-[#EEF4F0] pt-5">
-                  <span className="mb-2.5 block text-[13px] font-bold text-brand-dark">Bảng thông số đầy đủ</span>
+                  <span className="mb-2.5 block text-[13px] font-bold text-brand-dark">
+                    Bảng thông số đầy đủ
+                  </span>
                   <SpecRows rows={fullSpecs} onChange={setFullSpecs} />
                   <div className="mt-2.5">
                     <DashedAddButton
                       label="Thêm dòng"
-                      onClick={() => setFullSpecs((r) => [...r, { id: `${formId}-f${r.length}`, label: "", value: "" }])}
+                      onClick={() =>
+                        setFullSpecs((r) => [...r, { id: `${formId}-f${r.length}`, label: "", value: "" }])
+                      }
                     />
                   </div>
                 </div>
@@ -256,7 +237,11 @@ export function ProductEditForm({
                     Hỏi đáp <span className="font-normal text-[#7A9384]">— tạo dữ liệu FAQ cho Google</span>
                   </span>
                   {faqs.map((faq, index) => (
-                    <details key={faq.id} open={index === 0} className="rounded-[10px] border border-[#D3E6D9] p-3.5">
+                    <details
+                      key={faq.id}
+                      open={index === 0}
+                      className="rounded-[10px] border border-[#D3E6D9] p-3.5"
+                    >
                       <summary className="cursor-pointer text-sm font-bold text-brand-dark">
                         {faq.question}
                       </summary>
@@ -270,7 +255,10 @@ export function ProductEditForm({
                   <DashedAddButton
                     label="Thêm câu hỏi"
                     onClick={() =>
-                      setFaqs((f) => [...f, { id: `${formId}-q${f.length}`, question: "Câu hỏi mới", answer: "" }])
+                      setFaqs((f) => [
+                        ...f,
+                        { id: `${formId}-q${f.length}`, question: "Câu hỏi mới", answer: "" },
+                      ])
                     }
                   />
                 </div>
@@ -283,8 +271,8 @@ export function ProductEditForm({
                   <div>
                     <p className="text-sm font-bold text-[#713F12]">Sản phẩm này có cho thuê</p>
                     <p className="text-xs text-[#713F12]/80">
-                      Hiện nhãn &quot;CÓ CHO THUÊ&quot;, nút &quot;Hỏi thuê máy này&quot; và có mặt trên
-                      trang Cho thuê
+                      Hiện nhãn &quot;CÓ CHO THUÊ&quot;, nút &quot;Hỏi thuê máy này&quot; và có mặt trên trang
+                      Cho thuê
                     </p>
                   </div>
                   <ToggleSwitch checked={isRentable} onChange={setIsRentable} label="Có cho thuê" />
@@ -299,7 +287,11 @@ export function ProductEditForm({
                         onChange={setRentalStatus}
                         options={[
                           { value: "san-sang", label: "Sẵn sàng", activeTextClassName: "text-[#166534]" },
-                          { value: "dang-cho-thue", label: "Đang cho thuê", activeTextClassName: "text-[#7A4B00]" },
+                          {
+                            value: "dang-cho-thue",
+                            label: "Đang cho thuê",
+                            activeTextClassName: "text-[#7A4B00]",
+                          },
                           { value: "bao-tri", label: "Bảo trì", activeTextClassName: "text-[#55625A]" },
                         ]}
                       />

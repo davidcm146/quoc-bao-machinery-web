@@ -1,4 +1,3 @@
-
 import type { Prisma, Article as ArticleRow } from "@/generated/prisma/client"
 
 import { parseImages } from "@/lib/media"

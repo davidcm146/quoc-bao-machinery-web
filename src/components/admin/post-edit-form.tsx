@@ -36,11 +36,7 @@ export function PostEditForm({
       <EditHeader
         backHref="/admin/posts"
         title={mode === "new" ? "Đăng tin mới" : "Sửa tin"}
-        statusLine={
-          mode === "new"
-            ? "● Nháp — chưa lưu lần nào"
-            : "● Nháp · Tự động lưu lúc 10:42"
-        }
+        statusLine={mode === "new" ? "● Nháp — chưa lưu lần nào" : "● Nháp · Tự động lưu lúc 10:42"}
       />
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
@@ -58,7 +54,9 @@ export function PostEditForm({
             <label className="flex flex-col gap-1.5">
               <span className="text-[13px] font-bold text-brand-dark">Đường dẫn</span>
               <div className="flex overflow-hidden rounded-[10px] border border-[#D3E6D9]">
-                <span className="flex items-center bg-[#F8FBF9] px-3.5 text-sm text-[#7A9384]">/tin-tuc/</span>
+                <span className="flex items-center bg-[#F8FBF9] px-3.5 text-sm text-[#7A9384]">
+                  /tin-tuc/
+                </span>
                 <input
                   value={slug}
                   onChange={(e) => setSlug(e.target.value)}
@@ -86,9 +84,7 @@ export function PostEditForm({
               <RichTextToolbar />
             </div>
             <div className="flex min-h-65 flex-col gap-3 p-5.5 text-[15px] leading-relaxed text-[#3D5446]">
-              <h2 className="text-xl font-bold text-brand-dark">
-                Máy ép bùn khung bản [MODEL] có gì mới?
-              </h2>
+              <h2 className="text-xl font-bold text-brand-dark">Máy ép bùn khung bản [MODEL] có gì mới?</h2>
               <p>[Nội dung bài viết nằm sẵn trong HTML để tốt cho SEO.]</p>
               <figure className="flex flex-col gap-1.5">
                 <ImagePlaceholder label="Ảnh minh họa" className="h-44 w-full" />
@@ -101,9 +97,7 @@ export function PostEditForm({
                   <strong className="font-bold text-brand-dark">
                     Khối sản phẩm: Máy ép bùn khung bản [MODEL]
                   </strong>
-                  <span className="text-xs text-[#4B6354]">
-                    Hiện thẻ sản phẩm kèm nút Báo giá trong bài
-                  </span>
+                  <span className="text-xs text-[#4B6354]">Hiện thẻ sản phẩm kèm nút Báo giá trong bài</span>
                 </div>
               </div>
             </div>

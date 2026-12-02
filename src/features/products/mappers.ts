@@ -8,7 +8,7 @@
 import { z } from "zod"
 
 import type { Prisma, Product as ProductRow } from "@/generated/prisma/client"
-import { mainImageView, parseImages, parseVideos, toImageView } from "@/lib/media"
+import { mainImageView, parseImages, parseVideos, toImageView, toVideoView } from "@/lib/media"
 import { faqItemSchema } from "@/types/common"
 import { pickLocale, type Locale } from "@/types/i18n"
 
@@ -151,7 +151,7 @@ export function toProductDetail(row: ProductRow, locale: Locale): ProductDetail 
     specifications: pickLocale(locale, { vi: row.specificationsVi, en: row.specificationsEn }),
     faqs: faqsSchema.parse(pickLocale(locale, { vi: row.faqsVi, en: row.faqsEn })),
     images: parseImages(row.images).map((image) => toImageView(image, locale)),
-    videos: parseVideos(row.videos),
+    videos: parseVideos(row.videos).map(toVideoView),
     categorySlug: category.slug[locale],
     categoryName: category.name[locale],
     slugs: { vi: row.slugVi, en: hasEnglishPage(row) ? row.slugEn : null },

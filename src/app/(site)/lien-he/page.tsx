@@ -167,39 +167,39 @@ export default function ContactPage() {
             </div>
 
             <div className="flex flex-col gap-5 self-start rounded-2xl bg-brand-dark p-6 text-brand-dark-foreground md:p-8">
-            <h2 className="text-xl font-bold text-brand-dark-foreground">Gọi thẳng bộ phận phụ trách</h2>
-            <p className="text-sm text-brand-dark-foreground/70">
-              Không cần chờ chuyển máy, gặp đúng người xử lý.
-            </p>
-            <ul className="flex flex-col gap-4">
-              {departments.map(({ icon: Icon, name, desc }) => (
-                <li key={name} className="flex items-center gap-3 rounded-xl bg-white/5 p-3.5">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                    <Icon className="size-5" aria-hidden />
-                  </span>
-                  <div className="flex-1">
-                    <strong className="block text-sm">{name}</strong>
-                    <span className="hidden text-xs text-brand-dark-foreground/70 sm:block">{desc}</span>
-                  </div>
-                  <a
-                    href={siteConfig.contact.hotlineHref}
-                    aria-label={`Gọi ${name}`}
-                    className="flex size-9 shrink-0 items-center justify-center rounded-full bg-gold text-gold-foreground"
-                  >
-                    <PhoneIcon className="size-4" aria-hidden />
-                  </a>
-                  <a
-                    href={siteConfig.contact.zaloHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Chat Zalo ${name}`}
-                    className="flex size-9 shrink-0 items-center justify-center rounded-full bg-zalo text-xs font-bold text-zalo-foreground"
-                  >
-                    <HeadsetIcon className="size-4" aria-hidden />
-                  </a>
-                </li>
-              ))}
-            </ul>
+              <h2 className="text-xl font-bold text-brand-dark-foreground">Gọi thẳng bộ phận phụ trách</h2>
+              <p className="text-sm text-brand-dark-foreground/70">
+                Không cần chờ chuyển máy, gặp đúng người xử lý.
+              </p>
+              <ul className="flex flex-col gap-4">
+                {departments.map(({ icon: Icon, name, desc }) => (
+                  <li key={name} className="flex items-center gap-3 rounded-xl bg-white/5 p-3.5">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                      <Icon className="size-5" aria-hidden />
+                    </span>
+                    <div className="flex-1">
+                      <strong className="block text-sm">{name}</strong>
+                      <span className="hidden text-xs text-brand-dark-foreground/70 sm:block">{desc}</span>
+                    </div>
+                    <a
+                      href={siteConfig.contact.hotlineHref}
+                      aria-label={`Gọi ${name}`}
+                      className="flex size-9 shrink-0 items-center justify-center rounded-full bg-gold text-gold-foreground"
+                    >
+                      <PhoneIcon className="size-4" aria-hidden />
+                    </a>
+                    <a
+                      href={siteConfig.contact.zaloHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Chat Zalo ${name}`}
+                      className="flex size-9 shrink-0 items-center justify-center rounded-full bg-zalo text-xs font-bold text-zalo-foreground"
+                    >
+                      <HeadsetIcon className="size-4" aria-hidden />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>

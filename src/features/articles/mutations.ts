@@ -1,4 +1,3 @@
-
 import "server-only"
 
 import { recordAuditLog } from "@/features/audit-logs/mutations"
@@ -16,15 +15,12 @@ type ArticleMutationResult = ActionResult<{ id: string }>
 async function findDuplicates(
   tx: Prisma.TransactionClient,
   data: ArticleInputData,
-  excludeId?: bigint,
+  excludeId?: bigint
 ): Promise<boolean> {
   const duplicate = await tx.article.findFirst({
     where: {
       ...(excludeId ? { id: { not: excludeId } } : {}),
-      OR: [
-        { slugVi: data.slugVi },
-        ...(data.slugEn ? [{ slugEn: data.slugEn }] : []),
-      ],
+      OR: [{ slugVi: data.slugVi }, ...(data.slugEn ? [{ slugEn: data.slugEn }] : [])],
     },
     select: { id: true },
   })
@@ -33,9 +29,7 @@ async function findDuplicates(
 }
 
 /** Create an article. */
-export async function createArticle(
-  data: ArticleInputData,
-): Promise<ArticleMutationResult> {
+export async function createArticle(data: ArticleInputData): Promise<ArticleMutationResult> {
   const actor = await requireAdmin()
 
   try {
@@ -56,9 +50,9 @@ export async function createArticle(
         entityType: "ARTICLE",
         entityId: row.id,
         action: "CREATE",
-        changes: { 
-          after: snapshot(article)
-        }
+        changes: {
+          after: snapshot(article),
+        },
       })
 
       return ok({ id: row.id.toString() })
@@ -70,10 +64,7 @@ export async function createArticle(
 }
 
 /** Update an existing article. */
-export async function updateArticle(
-  id: bigint,
-  data: ArticleInputData,
-): Promise<ArticleMutationResult> {
+export async function updateArticle(id: bigint, data: ArticleInputData): Promise<ArticleMutationResult> {
   const actor = await requireAdmin()
 
   try {
@@ -135,7 +126,7 @@ export async function deleteArticle(id: bigint): Promise<ActionResult> {
         where: { id },
       })
 
-      await recordAuditLog(tx,{
+      await recordAuditLog(tx, {
         actorType: "ADMIN",
         userId: actor.id,
         entityType: "ARTICLE",

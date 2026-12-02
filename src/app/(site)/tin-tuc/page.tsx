@@ -93,10 +93,7 @@ export default function NewsPage() {
               {hotArticles.map((article, index) => (
                 <li key={article.slug} className="group relative flex items-center gap-3 py-3.5">
                   <span className="w-6 shrink-0 text-xl font-extrabold text-hot">{index + 1}</span>
-                  <ImagePlaceholder
-                    label="Ảnh"
-                    className="h-17 w-24 shrink-0 rounded-md [&>span]:hidden"
-                  />
+                  <ImagePlaceholder label="Ảnh" className="h-17 w-24 shrink-0 rounded-md [&>span]:hidden" />
                   <div className="flex flex-col gap-1">
                     <div className="flex items-center gap-2">
                       <NewsCategoryBadge category={article.category} />
@@ -123,7 +120,10 @@ export default function NewsPage() {
           return (
             <section key={category} aria-labelledby={`group-${category}`} className="flex flex-col gap-5">
               <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-primary pb-2.5">
-                <h2 id={`group-${category}`} className="flex items-center gap-2.5 text-xl font-bold md:text-2xl">
+                <h2
+                  id={`group-${category}`}
+                  className="flex items-center gap-2.5 text-xl font-bold md:text-2xl"
+                >
                   <span aria-hidden className="h-5.5 w-1 rounded-full bg-primary" />
                   {ARTICLE_CATEGORY_LABEL[category]}
                 </h2>
@@ -138,10 +138,7 @@ export default function NewsPage() {
               <ul className="flex flex-col divide-y">
                 {items.map((article) => (
                   <li key={article.slug} className="group relative flex items-center gap-3.5 py-3.5">
-                    <ImagePlaceholder
-                      label="Ảnh"
-                      className="h-20 w-28 shrink-0 rounded-md [&>span]:hidden"
-                    />
+                    <ImagePlaceholder label="Ảnh" className="h-20 w-28 shrink-0 rounded-md [&>span]:hidden" />
                     <div className="flex flex-col gap-1.5">
                       <NewsCategoryBadge category={article.category} />
                       <h3 className="line-clamp-2 text-base font-bold">

@@ -5,7 +5,11 @@ import { BoldIcon, ItalicIcon, LinkIcon, ListIcon, QuoteIcon } from "lucide-reac
  * §4/§5 "Nội dung" / "Mô tả sản phẩm"). Buttons are visual only — wiring a
  * real rich-text editor is a later, separate task.
  */
-export function RichTextToolbar({ blocks = ["Ảnh", "Video", "Bảng", "Sản phẩm", "Hỏi đáp"] }: { blocks?: string[] }) {
+export function RichTextToolbar({
+  blocks = ["Ảnh", "Video", "Bảng", "Sản phẩm", "Hỏi đáp"],
+}: {
+  blocks?: string[]
+}) {
   return (
     <div className="flex flex-wrap items-center gap-1 border-b border-[#E1ECE4] bg-[#F8FBF9] p-2">
       {["H2", "H3"].map((label) => (

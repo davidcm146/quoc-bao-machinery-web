@@ -13,7 +13,7 @@ export function ContactCta() {
             <span aria-hidden className="h-0.75 w-7 rounded-full bg-gold" />
             Liên hệ
           </span>
-          <h2 className="text-2xl text-white font-bold md:text-[2rem]">Cần tư vấn chọn máy ép bùn?</h2>
+          <h2 className="text-2xl font-bold text-white md:text-[2rem]">Cần tư vấn chọn máy ép bùn?</h2>
           <p className="max-w-md text-primary-foreground/85">
             Để lại thông tin, kỹ sư sẽ gọi lại tư vấn và gửi báo giá phù hợp với nhu cầu của bạn.
           </p>

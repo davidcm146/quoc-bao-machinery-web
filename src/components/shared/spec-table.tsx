@@ -29,9 +29,7 @@ export function SpecTable({
           ))}
         </dl>
       )}
-      <div
-        className={cn("overflow-x-auto rounded-lg border", stackOnMobile && "hidden sm:block", className)}
-      >
+      <div className={cn("overflow-x-auto rounded-lg border", stackOnMobile && "hidden sm:block", className)}>
         <table className="w-full border-collapse text-sm">
           {header && (
             <thead>
@@ -44,7 +42,10 @@ export function SpecTable({
           <tbody>
             {rows.map((row) => (
               <tr key={row.label} className="border-t">
-                <th scope="row" className="w-2/5 bg-surface px-4 py-3 text-left font-semibold text-brand-dark">
+                <th
+                  scope="row"
+                  className="w-2/5 bg-surface px-4 py-3 text-left font-semibold text-brand-dark"
+                >
                   {row.label}
                 </th>
                 <td className="px-4 py-3 text-muted-foreground">{row.value}</td>

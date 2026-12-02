@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function AdminLoginPage() {
   return (
     <div className="flex min-h-screen flex-wrap">
-      <div className="page-header-dots relative flex min-h-[320px] flex-1 basis-130 flex-col justify-between overflow-hidden bg-brand-dark p-12 text-white">
+      <div className="relative flex min-h-[320px] flex-1 basis-130 flex-col justify-between overflow-hidden bg-brand-dark page-header-dots p-12 text-white">
         <svg
           aria-hidden
           viewBox="0 0 600 600"

@@ -13,9 +13,7 @@ export function generateStaticParams() {
   return mockAdminPosts.map((post) => ({ id: post.id }))
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/admin/posts/[id]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/admin/posts/[id]">): Promise<Metadata> {
   const { id } = await params
   const post = mockAdminPosts.find((p) => p.id === id)
   return {

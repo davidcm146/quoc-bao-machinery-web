@@ -24,7 +24,7 @@ export function RentalPromo() {
             <span aria-hidden className="h-0.75 w-7 rounded-full bg-gold" />
             Dịch vụ
           </span>
-          <h2 id="rental-title" className="text-2xl text-white font-bold md:text-[2rem]">
+          <h2 id="rental-title" className="text-2xl font-bold text-white md:text-[2rem]">
             Cho thuê máy ép bùn
           </h2>
           <p className="max-w-md text-brand-dark-foreground/80">

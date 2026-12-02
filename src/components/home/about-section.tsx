@@ -62,9 +62,9 @@ export function AboutSection() {
           Đơn vị sản xuất và cung cấp máy ép bùn
         </h2>
         <p className="text-muted-foreground">
-          {siteConfig.name} thành lập năm 2017 tại TP. Hồ Chí Minh, có nhà xưởng riêng và đã thực hiện 216
-          hợp đồng cho hơn 120 khách hàng doanh nghiệp trên hơn 25 tỉnh, thành. Chúng tôi thiết kế, sản xuất
-          và lắp đặt máy ép bùn trục vít đa đĩa, thiết bị tuyển nổi DAF cùng thiết bị cơ khí môi trường khác.
+          {siteConfig.name} thành lập năm 2017 tại TP. Hồ Chí Minh, có nhà xưởng riêng và đã thực hiện 216 hợp
+          đồng cho hơn 120 khách hàng doanh nghiệp trên hơn 25 tỉnh, thành. Chúng tôi thiết kế, sản xuất và
+          lắp đặt máy ép bùn trục vít đa đĩa, thiết bị tuyển nổi DAF cùng thiết bị cơ khí môi trường khác.
         </p>
 
         <ul className="grid gap-4 sm:grid-cols-2">

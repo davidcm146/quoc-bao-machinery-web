@@ -345,7 +345,7 @@ export default async function ProductPage({ params }: PageProps<"/san-pham/[cate
               Xem tất cả →
             </Link>
           </div>
-          <ul className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-5">
+          <ul className="-mx-4 no-scrollbar flex gap-3 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-5">
             {related.map((product) => (
               <li key={`${product.categorySlug}-${product.slug}`} className="w-40 shrink-0 sm:w-auto">
                 <ProductCard product={product} />

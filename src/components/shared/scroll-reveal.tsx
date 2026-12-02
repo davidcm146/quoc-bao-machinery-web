@@ -40,7 +40,9 @@ export function ScrollReveal() {
     )
 
     const observeNew = (root: ParentNode) => {
-      root.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-revealed)").forEach((el) => observer.observe(el))
+      root
+        .querySelectorAll<HTMLElement>("[data-reveal]:not(.is-revealed)")
+        .forEach((el) => observer.observe(el))
     }
 
     observeNew(document)

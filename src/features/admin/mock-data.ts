@@ -15,7 +15,8 @@ export const mockLeads: AdminLead[] = [
     source: "google",
     utm: "google / cpc / may-ep-bun-khung-ban",
     createdAtLabel: "10:42 hôm nay",
-    message: "Chào shop, mình cần báo giá máy ép bùn khung bản cho xưởng nhuộm, lưu lượng khoảng [xx] m3/ngày.",
+    message:
+      "Chào shop, mình cần báo giá máy ép bùn khung bản cho xưởng nhuộm, lưu lượng khoảng [xx] m3/ngày.",
     sourceUrl: "/san-pham/may-ep-bun-khung-ban/model-1",
     consentAtLabel: "10:42 · 30/11/2026",
   },

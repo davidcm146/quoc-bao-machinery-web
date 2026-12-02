@@ -49,7 +49,9 @@ export function EditHeader({
         </button>
         <button
           type="button"
-          onClick={() => toast.success("Đã xuất bản", { description: "Giao diện demo – chưa kết nối máy chủ." })}
+          onClick={() =>
+            toast.success("Đã xuất bản", { description: "Giao diện demo – chưa kết nối máy chủ." })
+          }
           className="flex h-10.5 items-center gap-1.5 rounded-[10px] bg-primary px-3.5 text-sm font-bold text-white"
         >
           <CheckIcon className="size-4" aria-hidden />

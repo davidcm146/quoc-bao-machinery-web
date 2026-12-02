@@ -8,11 +8,7 @@ import { StarToggle } from "@/components/admin/star-toggle"
 import { PostCategoryPill, PostStatusPill } from "@/components/admin/pill"
 import { ImagePlaceholder } from "@/components/shared/image-placeholder"
 import { mockAdminPosts } from "@/features/admin/mock-data"
-import {
-  POST_CATEGORY_LABEL,
-  type AdminPostCategory,
-  type AdminPostStatus,
-} from "@/features/admin/types"
+import { POST_CATEGORY_LABEL, type AdminPostCategory, type AdminPostStatus } from "@/features/admin/types"
 import { cn } from "@/lib/utils"
 
 const STATUS_TABS: { value: AdminPostStatus | "all"; label: string; count: number }[] = [
@@ -79,11 +75,13 @@ export function PostsList() {
               className="h-9.5 rounded-[10px] border border-[#D3E6D9] px-2.5 text-sm text-brand-dark"
             >
               <option value="all">Chuyên mục: Tất cả</option>
-              {(Object.entries(POST_CATEGORY_LABEL) as [AdminPostCategory, string][]).map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
+              {(Object.entries(POST_CATEGORY_LABEL) as [AdminPostCategory, string][]).map(
+                ([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                )
+              )}
             </select>
             <select className="h-9.5 rounded-[10px] border border-[#D3E6D9] px-2.5 text-sm text-brand-dark">
               <option>Mới nhất</option>

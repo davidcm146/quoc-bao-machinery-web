@@ -175,9 +175,9 @@ export default function AboutPage() {
               phối thiết bị nhập khẩu.
             </p>
             <p className="text-muted-foreground">
-              Sau hơn 9 năm, công ty tập trung vào máy ép bùn trục vít đa đĩa, thiết bị tuyển nổi DAF, lược rác
-              và máy tách phân, phục vụ các nhà máy thủy sản, thực phẩm, sữa, dược phẩm, chăn nuôi và trạm xử
-              lý nước thải tập trung tại khu công nghiệp trên cả nước.
+              Sau hơn 9 năm, công ty tập trung vào máy ép bùn trục vít đa đĩa, thiết bị tuyển nổi DAF, lược
+              rác và máy tách phân, phục vụ các nhà máy thủy sản, thực phẩm, sữa, dược phẩm, chăn nuôi và trạm
+              xử lý nước thải tập trung tại khu công nghiệp trên cả nước.
             </p>
             <ul className="grid gap-2.5 sm:grid-cols-2">
               {storyPoints.map((point) => (
@@ -294,10 +294,7 @@ export default function AboutPage() {
           aria-label="Thông điệp giám đốc"
           className="grid gap-8 rounded-2xl bg-surface p-8 md:grid-cols-[280px_1fr] md:p-12"
         >
-          <ImagePlaceholder
-            label="Ảnh chân dung giám đốc"
-            className="hidden aspect-[4/5] w-full md:block"
-          />
+          <ImagePlaceholder label="Ảnh chân dung giám đốc" className="hidden aspect-[4/5] w-full md:block" />
           <figure className="flex flex-col justify-center gap-4">
             <span aria-hidden className="font-serif text-6xl leading-none text-gold">
               “
@@ -305,7 +302,7 @@ export default function AboutPage() {
             <div className="flex items-start gap-3 md:block">
               <ImagePlaceholder
                 label="Ảnh chân dung giám đốc"
-                className="size-14 shrink-0 rounded-full [&>span]:hidden md:hidden"
+                className="size-14 shrink-0 rounded-full md:hidden [&>span]:hidden"
               />
               <blockquote className="-mt-4 text-xl leading-relaxed font-semibold text-brand-dark md:mt-0 md:text-2xl">
                 Mỗi thiết bị mang tên {siteConfig.name} là một cam kết: bền bỉ, vận hành đơn giản và luôn có
@@ -329,7 +326,7 @@ export default function AboutPage() {
               Ban lãnh đạo
             </h2>
           </div>
-          <ul className="no-scrollbar -mx-4 flex gap-4 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
+          <ul className="-mx-4 no-scrollbar flex gap-4 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
             {leaders.map((leader) => (
               <li
                 key={leader.role}

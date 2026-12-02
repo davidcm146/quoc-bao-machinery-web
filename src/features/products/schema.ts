@@ -9,7 +9,7 @@ import {
   videoSchema,
   type FaqItem,
   type ImageView,
-  type StoredVideo,
+  type VideoView,
 } from "@/types/common"
 import type { Locale } from "@/types/i18n"
 
@@ -147,7 +147,7 @@ export type ProductDetail = Pick<Product, "id" | "category" | "createdAt" | "upd
   specifications: string | null
   faqs: FaqItem[]
   images: ImageView[]
-  videos: StoredVideo[]
+  videos: VideoView[]
   categorySlug: string
   categoryName: string
   /** This product's slug in each locale (null = no page in that locale): hreflang, language switcher. */

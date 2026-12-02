@@ -37,7 +37,9 @@ export function SeoCard({
         <span className="flex items-center justify-between text-[13px] font-bold text-brand-dark">
           Mô tả SEO
           <span
-            className={description.length <= 160 ? "font-normal text-[#15803D]" : "font-normal text-[#C2410C]"}
+            className={
+              description.length <= 160 ? "font-normal text-[#15803D]" : "font-normal text-[#C2410C]"
+            }
           >
             {description.length}/160 ký tự
           </span>

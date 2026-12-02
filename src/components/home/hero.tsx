@@ -109,7 +109,11 @@ export function Hero() {
                 )}
                 <p className="max-w-md text-base text-brand-dark-foreground/80 md:text-lg">{slide.desc}</p>
                 <div className="flex flex-wrap gap-3 pt-1">
-                  <Button asChild size="lg" className="h-12 bg-gold px-6 text-base text-gold-foreground hover:bg-gold/85">
+                  <Button
+                    asChild
+                    size="lg"
+                    className="h-12 bg-gold px-6 text-base text-gold-foreground hover:bg-gold/85"
+                  >
                     <Link href={slide.primaryCta.href}>
                       {slide.primaryCta.label}
                       <ArrowRightIcon data-icon="inline-end" />

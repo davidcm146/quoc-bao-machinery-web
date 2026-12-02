@@ -162,7 +162,8 @@ export default function ProductCategoriesPage() {
                 Nên chọn loại máy ép bùn nào?
               </h2>
               <p className="max-w-xl text-muted-foreground">
-                So sánh nhanh 2 dòng máy ép bùn chính. Kỹ sư sẽ tư vấn chính xác theo lưu lượng và loại bùn thực tế.
+                So sánh nhanh 2 dòng máy ép bùn chính. Kỹ sư sẽ tư vấn chính xác theo lưu lượng và loại bùn
+                thực tế.
               </p>
             </div>
             <a

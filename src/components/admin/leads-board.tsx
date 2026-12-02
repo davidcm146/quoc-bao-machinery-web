@@ -163,9 +163,7 @@ export function LeadsBoard() {
                       onClick={() => setSelectedId(lead.id)}
                       className={cn(
                         "cursor-pointer border-b border-[#EEF4F0] last:border-0",
-                        isSelected
-                          ? "bg-[#EAF6EE] shadow-[inset_3px_0_0_#15803D]"
-                          : "hover:bg-[#F4FAF6]"
+                        isSelected ? "bg-[#EAF6EE] shadow-[inset_3px_0_0_#15803D]" : "hover:bg-[#F4FAF6]"
                       )}
                     >
                       <td className="px-4 py-3">

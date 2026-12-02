@@ -57,10 +57,15 @@ export default function AdminDashboardPage() {
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {stats.map(({ label, value, note, icon: Icon, badgeClass }) => (
-          <div key={label} className="flex flex-col gap-3 rounded-[14px] border border-[#E1ECE4] bg-white p-4.5">
+          <div
+            key={label}
+            className="flex flex-col gap-3 rounded-[14px] border border-[#E1ECE4] bg-white p-4.5"
+          >
             <div className="flex items-center justify-between">
               <span className="text-[13px] font-semibold text-[#4B6354]">{label}</span>
-              <span className={`flex size-9.5 shrink-0 items-center justify-center rounded-[10px] ${badgeClass}`}>
+              <span
+                className={`flex size-9.5 shrink-0 items-center justify-center rounded-[10px] ${badgeClass}`}
+              >
                 <Icon className="size-4.5" aria-hidden />
               </span>
             </div>

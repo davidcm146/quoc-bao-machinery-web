@@ -30,7 +30,10 @@ export function LoginForm() {
       <label className="flex flex-col gap-1.5 text-[13px] font-bold text-brand-dark">
         Email
         <span className="relative">
-          <MailIcon className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[#7A9384]" aria-hidden />
+          <MailIcon
+            className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[#7A9384]"
+            aria-hidden
+          />
           <input
             type="email"
             required
@@ -43,7 +46,10 @@ export function LoginForm() {
       <label className="flex flex-col gap-1.5 text-[13px] font-bold text-brand-dark">
         Mật khẩu
         <span className="relative">
-          <LockIcon className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[#7A9384]" aria-hidden />
+          <LockIcon
+            className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[#7A9384]"
+            aria-hidden
+          />
           <input
             type={showPassword ? "text" : "password"}
             required

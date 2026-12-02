@@ -45,7 +45,9 @@ export function OfficeCard() {
               aria-pressed={index === active}
               className={cn(
                 "rounded-full border px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap",
-                index === active ? "border-primary bg-primary text-primary-foreground" : "hover:border-primary"
+                index === active
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "hover:border-primary"
               )}
             >
               {o.tab}

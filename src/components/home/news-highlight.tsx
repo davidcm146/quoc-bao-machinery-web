@@ -34,7 +34,7 @@ export function NewsHighlight() {
           </Link>
         </div>
 
-        <ul className="no-scrollbar -mx-4 flex gap-4 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
+        <ul className="-mx-4 no-scrollbar flex gap-4 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
           {articles.map((article, index) => (
             <li
               key={article.slug}

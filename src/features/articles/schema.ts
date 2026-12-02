@@ -1,4 +1,3 @@
-
 import { z } from "zod"
 
 import {
@@ -75,23 +74,23 @@ export const articleInputSchema = z
     images: z.array(imageSchema).default([]),
   })
   .superRefine(
-  (
-    article: {
-      titleEn: string | null
-      slugEn: string | null
-    },
-    ctx: z.RefinementCtx
-  ) => {
-    // The English page exists only when it has both a title and a slug.
-    if ((article.titleEn === null) !== (article.slugEn === null)) {
-      ctx.addIssue({
-        code: "custom",
-        path: [article.titleEn === null ? "titleEn" : "slugEn"],
-        message: "Nhập cả tiêu đề và slug tiếng Anh, hoặc để trống cả hai",
-      })
+    (
+      article: {
+        titleEn: string | null
+        slugEn: string | null
+      },
+      ctx: z.RefinementCtx
+    ) => {
+      // The English page exists only when it has both a title and a slug.
+      if ((article.titleEn === null) !== (article.slugEn === null)) {
+        ctx.addIssue({
+          code: "custom",
+          path: [article.titleEn === null ? "titleEn" : "slugEn"],
+          message: "Nhập cả tiêu đề và slug tiếng Anh, hoặc để trống cả hai",
+        })
+      }
     }
-  }
-)
+  )
 
 /** What the form sends. */
 export type ArticleInput = z.input<typeof articleInputSchema>

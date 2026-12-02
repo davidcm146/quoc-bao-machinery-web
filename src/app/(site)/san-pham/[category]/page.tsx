@@ -126,7 +126,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
         }
       />
 
-      <div className="no-scrollbar -mt-px flex gap-2 overflow-x-auto border-b bg-card px-4 py-3 lg:hidden">
+      <div className="-mt-px no-scrollbar flex gap-2 overflow-x-auto border-b bg-card px-4 py-3 lg:hidden">
         {productCategoryNav.map((item) => (
           <Link
             key={item.href}
