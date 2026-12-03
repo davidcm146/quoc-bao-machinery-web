@@ -29,7 +29,7 @@ export const siteConfig = {
     "cho thuê máy ép bùn",
     "thiết bị xử lý nước thải",
   ],
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000",
   locale: "vi_VN",
   language: "vi",
 
