@@ -1,5 +1,6 @@
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { ChevronRightIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 import { cn } from "@/lib/utils"
 
@@ -16,13 +17,14 @@ export function Pagination({
   totalPages: number
   currentPage?: number
 }) {
+  const t = useTranslations("Pagination")
   if (totalPages <= 1) return null
 
   const pageHref = (page: number) =>
     page === 1 ? basePath : `${basePath}${basePath.includes("?") ? "&" : "?"}page=${page}`
 
   return (
-    <nav aria-label="Phân trang" className="flex justify-center gap-2">
+    <nav aria-label={t("ariaLabel")} className="flex justify-center gap-2">
       {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
         <Link
           key={page}
@@ -41,7 +43,7 @@ export function Pagination({
       {currentPage < totalPages && (
         <Link
           href={pageHref(currentPage + 1)}
-          aria-label="Trang sau"
+          aria-label={t("nextPage")}
           className="flex size-10 items-center justify-center rounded-lg border hover:border-primary"
         >
           <ChevronRightIcon className="size-4" aria-hidden />

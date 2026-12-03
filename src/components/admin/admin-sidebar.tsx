@@ -1,11 +1,12 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { InboxIcon, LayoutDashboardIcon, LogOutIcon, NewspaperIcon, PackageIcon } from "lucide-react"
+import { toast } from "sonner"
 
-import { mockLeads } from "@/features/admin/mock-data"
 import { siteConfig } from "@/config/site"
+import { logoutAction } from "@/features/auth/actions"
 import { cn } from "@/lib/utils"
 
 type NavItem = {
@@ -58,9 +59,16 @@ function NavLink({
   )
 }
 
-export function AdminSidebar() {
+export function AdminSidebar({ username, newLeadsCount }: { username: string; newLeadsCount: number }) {
   const pathname = usePathname()
-  const newLeadsCount = mockLeads.filter((lead) => lead.status === "moi").length
+  const router = useRouter()
+
+  async function handleLogout() {
+    await logoutAction()
+    toast.success("Đã đăng xuất")
+    router.push("/admin/login")
+    router.refresh()
+  }
 
   return (
     <aside className="flex w-62 shrink-0 flex-col bg-brand-dark p-3.5 text-white">
@@ -105,16 +113,17 @@ export function AdminSidebar() {
           AD
         </span>
         <div className="flex flex-1 flex-col leading-tight">
-          <strong className="text-[13px]">[Tên quản trị]</strong>
+          <strong className="text-[13px]">{username}</strong>
           <span className="text-[11px] text-[#9CC4AA]">Quản trị viên</span>
         </div>
-        <Link
-          href="/admin/login"
+        <button
+          type="button"
+          onClick={handleLogout}
           aria-label="Đăng xuất"
           className="flex size-9 shrink-0 items-center justify-center rounded-lg text-[#C9E2D1] hover:bg-white/8 hover:text-white"
         >
           <LogOutIcon className="size-4.5" aria-hidden />
-        </Link>
+        </button>
       </div>
     </aside>
   )

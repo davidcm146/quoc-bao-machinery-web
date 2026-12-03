@@ -1,14 +1,23 @@
+import { redirect } from "next/navigation"
 import type { Metadata } from "next"
 
 import { LoginForm } from "@/components/admin/login-form"
 import { siteConfig } from "@/config/site"
+import { getSessionUser } from "@/lib/auth/session"
 
 export const metadata: Metadata = {
   title: `Đăng nhập – Quản trị ${siteConfig.name}`,
   robots: { index: false, follow: false },
 }
 
-export default function AdminLoginPage() {
+/** Reads the session cookie to redirect signed-in admins; no static shell, so it
+ * blocks instead of streaming a placeholder (https://nextjs.org/docs/messages/instant-shell-url-data). */
+export const instant = false
+
+export default async function AdminLoginPage() {
+  const user = await getSessionUser()
+  if (user) redirect("/admin")
+
   return (
     <div className="flex min-h-screen flex-wrap">
       <div className="relative flex min-h-[320px] flex-1 basis-130 flex-col justify-between overflow-hidden bg-brand-dark page-header-dots p-12 text-white">
@@ -50,7 +59,7 @@ export default function AdminLoginPage() {
           </p>
         </div>
 
-        <p className="relative text-sm text-[#9CC4AA]">© [NĂM] {siteConfig.legalName}</p>
+        <p className="relative text-sm text-[#9CC4AA]">© {new Date().getFullYear()} {siteConfig.legalName}</p>
       </div>
 
       <div className="flex flex-1 basis-120 items-center justify-center bg-[#F4F7F5] p-8">

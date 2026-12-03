@@ -34,6 +34,11 @@ export type UploadOptions = {
 }
 
 const UPLOAD_FAILED = "Tải lên thất bại, vui lòng thử lại"
+// A CORS-rejected (or otherwise network-level-blocked) request also fires `onerror`
+// with no status/body the browser will expose — this is the best we can tell the
+// admin apart from a plain dropped connection, so they know where to look next.
+const UPLOAD_FAILED_BLOCKED =
+  "Tải lên thất bại: trình duyệt bị chặn khi gửi tệp lên máy chủ lưu trữ (có thể do cấu hình CORS của bucket). Báo cho quản trị viên kỹ thuật."
 
 async function imageSize(file: File): Promise<{ width: number | null; height: number | null }> {
   try {
@@ -51,7 +56,7 @@ function putFile(
   file: File,
   headers: Record<string, string>,
   { onProgress, signal }: Pick<UploadOptions, "onProgress" | "signal">
-): Promise<boolean> {
+): Promise<{ ok: true } | { ok: false; blocked: boolean }> {
   // XMLHttpRequest rather than fetch: only it reports upload progress (large videos).
   return new Promise((resolve) => {
     const request = new XMLHttpRequest()
@@ -60,9 +65,18 @@ function putFile(
     request.upload.onprogress = (event) => {
       if (event.lengthComputable) onProgress?.(event.loaded / event.total)
     }
-    request.onload = () => resolve(request.status >= 200 && request.status < 300)
-    request.onerror = () => resolve(false)
-    request.onabort = () => resolve(false)
+    request.onload = () => {
+      if (request.status >= 200 && request.status < 300) return resolve({ ok: true })
+      console.error("[uploadFile] bucket PUT failed", { status: request.status, url })
+      resolve({ ok: false, blocked: false })
+    }
+    request.onerror = () => {
+      // The browser hides the real cause (CORS, DNS, TLS…) from script; status 0
+      // here is the one hint that this wasn't a plain HTTP error response.
+      console.error("[uploadFile] bucket PUT blocked before a response (CORS?)", { url })
+      resolve({ ok: false, blocked: true })
+    }
+    request.onabort = () => resolve({ ok: false, blocked: false })
     signal?.addEventListener("abort", () => request.abort(), { once: true })
     request.send(file)
   })
@@ -86,7 +100,10 @@ export async function uploadFile(file: File, options: UploadOptions): Promise<Up
 
   options.onProgress?.(0)
   const sent = await putFile(ticket.data.uploadUrl, file, ticket.data.headers, options)
-  if (!sent) return { ok: false, error: options.signal?.aborted ? "Đã hủy tải lên" : UPLOAD_FAILED }
+  if (!sent.ok) {
+    if (options.signal?.aborted) return { ok: false, error: "Đã hủy tải lên" }
+    return { ok: false, error: sent.blocked ? UPLOAD_FAILED_BLOCKED : UPLOAD_FAILED }
+  }
 
   return { ok: true, file: { key: ticket.data.key, url: ticket.data.url, ...size } }
 }

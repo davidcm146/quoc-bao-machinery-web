@@ -1,9 +1,10 @@
 "use client"
 
-import Link from "next/link"
-import { usePathname } from "next/navigation"
 import { useState } from "react"
 import { ChevronRightIcon, MenuIcon, PhoneIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
+
+import { Link, usePathname } from "@/i18n/navigation"
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
@@ -16,14 +17,20 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
+import { LanguageSwitcher } from "@/components/layout/language-switcher"
 import { isActivePath } from "@/components/layout/main-nav"
-import { mainNav, productCategoryNav, siteConfig } from "@/config/site"
+import { getProductCategoryNav, mainNav, siteConfig } from "@/config/site"
+import { useTypedLocale } from "@/i18n/get-locale"
 import { routes } from "@/lib/routes"
 import { cn } from "@/lib/utils"
 
 /** Hamburger menu for < lg screens (design-spec "Drawer" / `MMenuC`). */
 export function MobileNav() {
   const pathname = usePathname()
+  const t = useTranslations("Nav")
+  const tCommon = useTranslations("Common")
+  const locale = useTypedLocale()
+  const productCategoryNav = getProductCategoryNav(locale)
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
 
@@ -35,7 +42,7 @@ export function MobileNav() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="outline" size="icon-lg" className="bg-accent lg:hidden" aria-label="Mở menu">
+        <Button variant="outline" size="icon-lg" className="bg-accent lg:hidden" aria-label={t("openMenu")}>
           <MenuIcon />
         </Button>
       </SheetTrigger>
@@ -45,7 +52,7 @@ export function MobileNav() {
           <SheetDescription>{siteConfig.tagline}</SheetDescription>
         </SheetHeader>
 
-        <nav aria-label="Menu di động" className="flex flex-col p-2">
+        <nav aria-label={t("mobileMenuLabel")} className="flex flex-col p-2">
           <Link
             href="/"
             onClick={close}
@@ -55,7 +62,7 @@ export function MobileNav() {
               isActivePath(pathname, "/") && "bg-accent text-primary"
             )}
           >
-            Trang chủ
+            {t("home")}
           </Link>
           {otherItems
             .filter((item) => item.href === "/gioi-thieu")
@@ -70,7 +77,7 @@ export function MobileNav() {
                   isActivePath(pathname, item.href) && "bg-accent text-primary"
                 )}
               >
-                {item.title}
+                {t(item.title)}
               </Link>
             ))}
 
@@ -81,7 +88,7 @@ export function MobileNav() {
           >
             <AccordionItem value="san-pham" className="border-b-0">
               <AccordionTrigger className="rounded-md px-3 py-3 text-sm font-semibold text-brand-dark hover:bg-accent hover:no-underline">
-                Sản phẩm
+                {t("products")}
               </AccordionTrigger>
               <AccordionContent className="flex flex-col gap-0.5 pt-0 pb-1 pl-3">
                 <Link
@@ -89,7 +96,7 @@ export function MobileNav() {
                   onClick={close}
                   className="rounded-md px-3 py-2 text-sm font-semibold text-primary hover:bg-accent"
                 >
-                  Tất cả sản phẩm
+                  {t("allProducts")}
                 </Link>
                 {productCategoryNav.map((category) => (
                   <Link
@@ -116,8 +123,8 @@ export function MobileNav() {
                 isActivePath(pathname, rentalItem.href) && "bg-accent text-primary"
               )}
             >
-              {rentalItem.title}
-              <Badge className="bg-gold text-gold-foreground">Dịch vụ</Badge>
+              {t(rentalItem.title)}
+              <Badge className="bg-gold text-gold-foreground">{t("serviceBadge")}</Badge>
             </Link>
           )}
 
@@ -134,21 +141,22 @@ export function MobileNav() {
                   isActivePath(pathname, item.href) && "bg-accent text-primary"
                 )}
               >
-                {item.title}
+                {t(item.title)}
               </Link>
             ))}
         </nav>
 
         <div className="mt-auto flex flex-col gap-2 p-4">
+          <LanguageSwitcher variant="light" className="mb-1 justify-center gap-3" />
           <Button asChild size="lg" className="h-11">
             <a href={siteConfig.contact.hotlineHref}>
               <PhoneIcon data-icon="inline-start" />
-              Gọi {siteConfig.contact.hotline}
+              {tCommon("callLabel", { phone: siteConfig.contact.hotline })}
             </a>
           </Button>
           <Button asChild size="lg" className="h-11 bg-zalo text-zalo-foreground hover:bg-zalo/85">
             <a href={siteConfig.contact.zaloHref} target="_blank" rel="noopener noreferrer">
-              Chat Zalo
+              {tCommon("zaloChat")}
             </a>
           </Button>
         </div>

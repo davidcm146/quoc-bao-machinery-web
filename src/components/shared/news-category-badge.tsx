@@ -1,4 +1,6 @@
-import { ARTICLE_CATEGORY_LABEL, type ArticleCategory } from "@/features/articles/schema"
+import { getArticleCategoryByCode } from "@/features/articles/categories"
+import type { ArticleCategory } from "@/features/articles/schema"
+import { useTypedLocale } from "@/i18n/get-locale"
 import { cn } from "@/lib/utils"
 
 /** design-spec §1 "Nhãn tin": one background/text pair per news category. */
@@ -9,6 +11,9 @@ const STYLE_BY_CATEGORY: Record<ArticleCategory, string> = {
 }
 
 export function NewsCategoryBadge({ category }: { category: ArticleCategory }) {
+  const locale = useTypedLocale()
+  const label = getArticleCategoryByCode(category)?.name[locale] ?? category
+
   return (
     <span
       className={cn(
@@ -16,7 +21,7 @@ export function NewsCategoryBadge({ category }: { category: ArticleCategory }) {
         STYLE_BY_CATEGORY[category]
       )}
     >
-      {ARTICLE_CATEGORY_LABEL[category]}
+      {label}
     </span>
   )
 }

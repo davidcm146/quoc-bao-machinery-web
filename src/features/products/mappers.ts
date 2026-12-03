@@ -20,6 +20,7 @@ import type {
   ProductListItem,
   ProductPath,
   ProductSummary,
+  RentalMachine,
 } from "./schema"
 
 /** Bad JSON in the database must not break a page: fall back to no FAQs. */
@@ -62,6 +63,8 @@ export function toProduct(row: ProductRow): Product {
     faqsEn: faqsSchema.parse(row.faqsEn),
     images: parseImages(row.images),
     videos: parseVideos(row.videos),
+    rentable: row.rentable,
+    rentalStatus: row.rentalStatus as Product["rentalStatus"],
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
   }
@@ -75,6 +78,9 @@ export const productListItemSelect = {
   slugVi: true,
   slugEn: true,
   images: true,
+  rentable: true,
+  rentalStatus: true,
+  published: true,
   createdAt: true,
   updatedAt: true,
 } satisfies Prisma.ProductSelect
@@ -91,6 +97,9 @@ export function toProductListItem(row: ProductListItemRow): ProductListItem {
     slugEn: row.slugEn,
     hasEnglishPage: hasEnglishPage(row),
     image: mainImageView(row.images, "vi"),
+    rentable: row.rentable,
+    rentalStatus: row.rentalStatus as Product["rentalStatus"],
+    published: row.published,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
   }
@@ -112,6 +121,8 @@ export function toProductWriteData(data: ProductInputData) {
     faqsEn: data.faqsEn,
     images: data.images,
     videos: data.videos,
+    rentable: data.rentable,
+    rentalStatus: data.rentalStatus,
   } satisfies Prisma.ProductCreateInput
 }
 
@@ -155,6 +166,32 @@ export function toProductDetail(row: ProductRow, locale: Locale): ProductDetail 
     categorySlug: category.slug[locale],
     categoryName: category.name[locale],
     slugs: { vi: row.slugVi, en: hasEnglishPage(row) ? row.slugEn : null },
+  }
+}
+
+export const rentalMachineSelect = {
+  id: true,
+  category: true,
+  nameVi: true,
+  nameEn: true,
+  slugVi: true,
+  slugEn: true,
+  images: true,
+  rentalStatus: true,
+} satisfies Prisma.ProductSelect
+type RentalMachineRow = Prisma.ProductGetPayload<{ select: typeof rentalMachineSelect }>
+
+export function toRentalMachine(row: RentalMachineRow, locale: Locale): RentalMachine | null {
+  const category = getProductCategoryByCode(row.category)
+  const page = pageIn(row, locale)
+  if (!category || !page || !row.rentalStatus || row.rentalStatus === "MAINTENANCE") return null
+
+  return {
+    id: row.id.toString(),
+    ...page,
+    categorySlug: category.slug[locale],
+    image: mainImageView(row.images, locale),
+    rentalStatus: row.rentalStatus as RentalMachine["rentalStatus"],
   }
 }
 

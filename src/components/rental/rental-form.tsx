@@ -1,8 +1,9 @@
 "use client"
 
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { SendIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { z } from "zod"
@@ -11,10 +12,26 @@ import { Button } from "@/components/ui/button"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { RENTAL_STATUS_LABEL } from "@/components/shared/rental-card"
 import { siteConfig } from "@/config/site"
+import { submitCustomerRequestAction } from "@/features/customer-requests/actions"
 import { customerRequestFormSchema } from "@/features/customer-requests/schema"
-import { rentalMachines } from "@/features/products/rental-mock-data"
+import type { RentalMachine } from "@/features/products/schema"
+
+/** Midnight today, local time, so "today" itself still passes the past-date check. */
+function startOfToday(): Date {
+  const date = new Date()
+  date.setHours(0, 0, 0, 0)
+  return date
+}
+
+/** `startOfToday()` as a `YYYY-MM-DD` string in local time, for the date input's `min` (`toISOString` would shift to UTC and could be off by a day). */
+function todayDateInputValue(): string {
+  const date = startOfToday()
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, "0")
+  const day = String(date.getDate()).padStart(2, "0")
+  return `${year}-${month}-${day}`
+}
 
 /**
  * Validates the browser form. `customer_requests` has no columns yet for a
@@ -23,7 +40,9 @@ import { rentalMachines } from "@/features/products/rental-mock-data"
  * until the table grows dedicated columns.
  */
 const rentalFormClientSchema = customerRequestFormSchema.extend({
-  startDate: z.coerce.date({ error: "Vui lòng chọn ngày bắt đầu" }),
+  startDate: z.coerce
+    .date({ error: "Vui lòng chọn ngày bắt đầu" })
+    .refine((date) => date >= startOfToday(), "Ngày bắt đầu không được ở trong quá khứ"),
   /** Free text, e.g. "2 tháng". */
   duration: z.string().trim().min(1, "Vui lòng nhập thời gian thuê dự kiến"),
   location: z.string().trim().min(1, "Vui lòng nhập địa điểm sử dụng"),
@@ -33,10 +52,13 @@ type RentalFormInput = z.input<typeof rentalFormClientSchema>
 
 /**
  * Rental request form (design-spec "RentalForm", anchor #yeu-cau-thue).
- * TODO(backend): Server Action `submitRental` — Zod-validate, Turnstile, email
- * SiteSettings.notificationEmails, store consent + UTM (tech-spec §4).
+ * TODO(backend): Turnstile anti-spam, store consent + UTM (tech-spec §4).
  */
-export function RentalForm() {
+export function RentalForm({ rentalMachines }: { rentalMachines: RentalMachine[] }) {
+  const t = useTranslations("RentalForm")
+  const tStatus = useTranslations("RentalCard")
+  const tQuote = useTranslations("QuoteForm")
+  const tCommon = useTranslations("Common")
   const {
     register,
     handleSubmit,
@@ -47,19 +69,33 @@ export function RentalForm() {
     defaultValues: { type: "RENT" },
   })
 
-  const onSubmit = handleSubmit(async () => {
-    toast.info("Biểu mẫu chưa được kết nối máy chủ", {
-      description: "Giao diện demo – chức năng gửi sẽ được bổ sung ở giai đoạn backend.",
+  const onSubmit = handleSubmit(async ({ startDate, duration, location, ...rest }) => {
+    // `consent` isn't a column; customerRequestFormSchema strips unknown keys on parse.
+    const details = t("messageDetails", {
+      // `zodResolver` already coerced this to a real Date; the input type is
+      // `unknown` because `z.coerce.date()` accepts any pre-coercion input.
+      startDate: (startDate as Date).toLocaleDateString("vi-VN"),
+      duration,
+      location,
     })
+    const result = await submitCustomerRequestAction({
+      ...rest,
+      message: `${details}${rest.message ? `\n${rest.message}` : ""}`,
+    })
+    if (!result.ok) {
+      toast.error(result.error)
+      return
+    }
+    toast.success(tQuote("successTitle"), { description: tQuote("successDescription") })
     reset()
-  })
+  }, () => toast.error(tCommon("formInvalid")))
 
   return (
     <form onSubmit={onSubmit} noValidate aria-labelledby="rental-form-title">
       <FieldGroup className="grid gap-4 sm:grid-cols-2">
         <Field data-invalid={!!errors.customerName || undefined}>
           <FieldLabel htmlFor="rental-name">
-            Họ tên <span className="text-destructive">*</span>
+            {tQuote("nameLabel")} <span className="text-destructive">*</span>
           </FieldLabel>
           <Input
             id="rental-name"
@@ -72,7 +108,7 @@ export function RentalForm() {
 
         <Field data-invalid={!!errors.phone || undefined}>
           <FieldLabel htmlFor="rental-phone">
-            Số điện thoại <span className="text-destructive">*</span>
+            {tQuote("phoneLabel")} <span className="text-destructive">*</span>
           </FieldLabel>
           <Input
             id="rental-phone"
@@ -86,26 +122,23 @@ export function RentalForm() {
         </Field>
 
         <Field>
-          <FieldLabel htmlFor="rental-company">Công ty</FieldLabel>
+          <FieldLabel htmlFor="rental-company">{t("companyLabel")}</FieldLabel>
           <Input id="rental-company" autoComplete="organization" {...register("companyName")} />
         </Field>
 
         <Field>
-          <FieldLabel htmlFor="rental-product">Máy cần thuê</FieldLabel>
+          <FieldLabel htmlFor="rental-product">{t("productLabel")}</FieldLabel>
           <select
             id="rental-product"
             defaultValue=""
             className="h-11.5 w-full rounded-lg border border-input bg-transparent px-2.5 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:h-11 md:text-sm"
             {...register("productId")}
           >
-            <option value="">Chưa rõ, cần tư vấn</option>
+            <option value="">{t("productUnknown")}</option>
             {rentalMachines.map((machine) => (
-              <option
-                key={`${machine.categorySlug}/${machine.slug}`}
-                value={`${machine.categorySlug}/${machine.slug}`}
-              >
+              <option key={machine.id} value={machine.id}>
                 {machine.name}
-                {machine.status !== "available" ? ` (${RENTAL_STATUS_LABEL[machine.status]})` : ""}
+                {machine.rentalStatus !== "AVAILABLE" ? ` (${tStatus(`status.${machine.rentalStatus}`)})` : ""}
               </option>
             ))}
           </select>
@@ -113,19 +146,25 @@ export function RentalForm() {
 
         <Field data-invalid={!!errors.startDate || undefined}>
           <FieldLabel htmlFor="rental-start">
-            Ngày bắt đầu <span className="text-destructive">*</span>
+            {t("startDateLabel")} <span className="text-destructive">*</span>
           </FieldLabel>
-          <Input id="rental-start" type="date" aria-invalid={!!errors.startDate} {...register("startDate")} />
+          <Input
+            id="rental-start"
+            type="date"
+            min={todayDateInputValue()}
+            aria-invalid={!!errors.startDate}
+            {...register("startDate")}
+          />
           <FieldError errors={[errors.startDate]} />
         </Field>
 
         <Field data-invalid={!!errors.duration || undefined}>
           <FieldLabel htmlFor="rental-duration">
-            Thời gian thuê dự kiến <span className="text-destructive">*</span>
+            {t("durationLabel")} <span className="text-destructive">*</span>
           </FieldLabel>
           <Input
             id="rental-duration"
-            placeholder="Ví dụ: 2 tuần, 3 tháng"
+            placeholder={t("durationPlaceholder")}
             aria-invalid={!!errors.duration}
             {...register("duration")}
           />
@@ -134,25 +173,28 @@ export function RentalForm() {
 
         <Field className="sm:col-span-2" data-invalid={!!errors.location || undefined}>
           <FieldLabel htmlFor="rental-location">
-            Địa điểm sử dụng <span className="text-destructive">*</span>
+            {t("locationLabel")} <span className="text-destructive">*</span>
           </FieldLabel>
           <Input
             id="rental-location"
-            placeholder="Tỉnh/thành, khu công nghiệp…"
+            placeholder={t("locationPlaceholder")}
             aria-invalid={!!errors.location}
             {...register("location")}
           />
           <FieldError errors={[errors.location]} />
         </Field>
 
-        <Field className="sm:col-span-2">
-          <FieldLabel htmlFor="rental-note">Ghi chú</FieldLabel>
+        <Field className="sm:col-span-2" data-invalid={!!errors.message || undefined}>
+          <FieldLabel htmlFor="rental-note">{t("noteLabel")}</FieldLabel>
           <Textarea
             id="rental-note"
             rows={3}
-            placeholder="Loại bùn, lưu lượng, điều kiện lắp đặt…"
+            maxLength={900}
+            placeholder={t("notePlaceholder")}
+            aria-invalid={!!errors.message}
             {...register("message")}
           />
+          <FieldError errors={[errors.message]} />
         </Field>
 
         <Field
@@ -171,12 +213,12 @@ export function RentalForm() {
             htmlFor="rental-consent"
             className="text-xs leading-snug font-normal text-muted-foreground"
           >
-            Tôi đồng ý để {siteConfig.name} liên hệ và xử lý thông tin theo{" "}
+            {tQuote("consentPrefix", { name: siteConfig.name })}{" "}
             <Link
               href="/chinh-sach-bao-mat"
               className="font-medium text-primary underline underline-offset-2"
             >
-              Chính sách bảo mật
+              {tQuote("privacyPolicyLink")}
             </Link>
             .
           </FieldLabel>
@@ -190,7 +232,7 @@ export function RentalForm() {
           disabled={isSubmitting}
         >
           <SendIcon data-icon="inline-start" />
-          Gửi yêu cầu thuê
+          {t("submit")}
         </Button>
       </FieldGroup>
     </form>

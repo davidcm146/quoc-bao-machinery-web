@@ -1,7 +1,7 @@
-import { productCategoryDefinitions } from "@/features/products/categories"
-import type { CategorySummary } from "@/features/products/schema"
+import { getProductCategories, getProductCategoryBySlug } from "@/features/products/categories"
 import { routes } from "@/lib/routes"
 import type { NavItem } from "@/types/nav"
+import type { Locale } from "@/types/i18n"
 
 /**
  * Global site configuration.
@@ -40,6 +40,7 @@ export const siteConfig = {
     zalo: "097 261 6093",
     zaloHref: "https://zalo.me/0972616093",
     address: "122/2 Đường TL41, Khu phố 1, Phường An Phú Đông, TP. Hồ Chí Minh",
+    mapsDirectionsHref: "https://maps.app.goo.gl/cNMDykUDJngMEyEo8",
     taxId: "0314228598",
     workingHours: "Thứ 2 - Thứ 7: 7:30 - 17:30",
   },
@@ -52,46 +53,48 @@ export const siteConfig = {
   },
 } as const
 
-/** Main navigation (design-spec v2 §3 "Shell") */
+/**
+ * Main navigation (design-spec v2 §3 "Shell"). `title` here is a key into the
+ * `Nav` message namespace (messages/{locale}.json), not display text — the two
+ * consumers (MainNav, MobileNav) translate it with `useTranslations("Nav")`.
+ */
 export const mainNav: NavItem[] = [
-  { title: "Trang chủ", href: "/" },
-  { title: "Giới thiệu", href: "/gioi-thieu" },
-  { title: "Sản phẩm", href: "/san-pham" },
-  { title: "Cho thuê máy", href: routes.rental() },
-  { title: "Tin tức", href: "/tin-tuc" },
-  { title: "Liên hệ", href: "/lien-he" },
+  { title: "home", href: "/" },
+  { title: "about", href: "/gioi-thieu" },
+  { title: "products", href: "/san-pham" },
+  { title: "rental", href: routes.rental() },
+  { title: "news", href: "/tin-tuc" },
+  { title: "contact", href: "/lien-he" },
 ]
 
-/**
- * Product categories (menus, homepage, sidebar, sitemap): the Vietnamese view of
- * the 7 machine types defined in features/products/categories.ts.
- */
-export const productCategories: CategorySummary[] = productCategoryDefinitions.map((category) => ({
-  slug: category.slug.vi,
-  name: category.name.vi,
-  description: category.description.vi,
-}))
-
-/** The same categories as nav links (header dropdown, mobile menu, footer, sidebar). */
-export const productCategoryNav: NavItem[] = productCategories.map((category) => ({
-  title: category.name,
-  href: routes.category(category.slug),
-  description: category.description,
-}))
-
-export function getProductCategory(slug: string) {
-  return productCategories.find((category) => category.slug === slug)
+/** Product categories as nav links (header dropdown, mobile menu, footer, sidebar), in `locale`. */
+export function getProductCategoryNav(locale: Locale): NavItem[] {
+  return getProductCategories(locale).map((category) => ({
+    title: category.name,
+    href: routes.category(category.slug),
+    description: category.description,
+  }))
 }
 
-export const footerNav = {
-  /** Footer's "Sản phẩm" column only has room for 4 lines (design-spec v2). */
-  products: productCategoryNav.slice(0, 4),
-  support: [
-    { title: "Cho thuê máy", href: routes.rental() },
-    { title: "Tin tức", href: "/tin-tuc" },
-  ],
-  policies: [
-    { title: "Chính sách bảo hành", href: "/chinh-sach-bao-hanh" },
-    { title: "Chính sách bảo mật", href: "/chinh-sach-bao-mat" },
-  ],
-} satisfies Record<string, NavItem[]>
+export function getProductCategory(slug: string, locale: Locale) {
+  return getProductCategoryBySlug(slug, locale)
+}
+
+/**
+ * Footer link groups, in `locale`. `support`/`policies` titles are keys into the
+ * `Nav`/`Footer` message namespaces (same convention as `mainNav`), not display text.
+ */
+export function getFooterNav(locale: Locale) {
+  return {
+    /** Footer's "Sản phẩm" column only has room for 4 lines (design-spec v2). */
+    products: getProductCategoryNav(locale).slice(0, 4),
+    support: [
+      { title: "rental", href: routes.rental() },
+      { title: "news", href: "/tin-tuc" },
+    ],
+    policies: [
+      { title: "policyWarranty", href: "/chinh-sach-bao-hanh" },
+      { title: "policyPrivacy", href: "/chinh-sach-bao-mat" },
+    ],
+  } satisfies Record<string, NavItem[]>
+}

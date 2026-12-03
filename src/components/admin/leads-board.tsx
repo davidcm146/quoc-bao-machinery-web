@@ -1,62 +1,76 @@
 "use client"
 
-import { useMemo, useState } from "react"
-import { DownloadIcon, MessageCircleIcon, PhoneIcon } from "lucide-react"
+import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { useState, useTransition } from "react"
+import { PhoneIcon } from "lucide-react"
 import { toast } from "sonner"
 
-import { LeadStatusPill, LeadTypePill, leadStatusButtonClass } from "@/components/admin/pill"
-import { mockLeads } from "@/features/admin/mock-data"
-import { LEAD_STATUS_LABEL, type LeadStatus, type LeadType } from "@/features/admin/types"
+import { LEAD_STATUS_LABEL, LEAD_TYPE_LABEL, LeadStatusPill, LeadTypePill, leadStatusButtonClass } from "@/components/admin/pill"
+import { updateCustomerRequestStatusAction } from "@/features/customer-requests/actions"
+import type {
+  CustomerRequestListItem,
+  CustomerRequestStatus,
+  CustomerRequestType,
+} from "@/features/customer-requests/schema"
 import { cn } from "@/lib/utils"
 
-const TABS: { value: LeadType | "all"; label: string; count: number }[] = [
-  { value: "all", label: "Tất cả", count: 128 },
-  { value: "bao-gia", label: "Báo giá", count: 74 },
-  { value: "thue-may", label: "Thuê máy", count: 31 },
-  { value: "lien-he", label: "Liên hệ", count: 23 },
-]
+type Props = {
+  items: CustomerRequestListItem[]
+  total: number
+  page: number
+  pageSize: number
+  typeCounts: Record<string, number>
+  currentType?: CustomerRequestType
+  currentStatus?: CustomerRequestStatus
+  currentSearch: string
+}
 
-const STATUS_OPTIONS: { value: LeadStatus | "all"; label: string }[] = [
-  { value: "all", label: "Tất cả" },
-  ...(Object.entries(LEAD_STATUS_LABEL) as [LeadStatus, string][]).map(([value, label]) => ({
-    value,
-    label,
-  })),
-]
+const TYPE_TABS: CustomerRequestType[] = ["BUY", "RENT"]
+const STATUS_OPTIONS: CustomerRequestStatus[] = ["NEW", "CONTACTED", "COMPLETED", "CANCELLED"]
 
-export function LeadsBoard() {
-  const [tab, setTab] = useState<LeadType | "all">("all")
-  const [search, setSearch] = useState("")
-  const [statusFilter, setStatusFilter] = useState<LeadStatus | "all">("all")
-  const [selectedId, setSelectedId] = useState(mockLeads[0].id)
-  const [note, setNote] = useState("")
-  const [statusById, setStatusById] = useState<Record<string, LeadStatus>>({})
+function buildHref(params: {
+  type?: string
+  status?: string
+  search?: string
+  page?: number
+}) {
+  const qs = new URLSearchParams()
+  if (params.type) qs.set("type", params.type)
+  if (params.status) qs.set("status", params.status)
+  if (params.search) qs.set("search", params.search)
+  if (params.page && params.page > 1) qs.set("page", String(params.page))
+  const query = qs.toString()
+  return query ? `/admin/leads?${query}` : "/admin/leads"
+}
 
-  const filtered = useMemo(() => {
-    return mockLeads.filter((lead) => {
-      if (tab !== "all" && lead.type !== tab) return false
-      const status = statusById[lead.id] ?? lead.status
-      if (statusFilter !== "all" && status !== statusFilter) return false
-      if (search.trim()) {
-        const q = search.trim().toLowerCase()
-        const haystack = `${lead.name} ${lead.phone} ${lead.company ?? ""}`.toLowerCase()
-        if (!haystack.includes(q)) return false
+export function LeadsBoard({
+  items,
+  total,
+  page,
+  pageSize,
+  typeCounts,
+  currentType,
+  currentStatus,
+  currentSearch,
+}: Props) {
+  const router = useRouter()
+  const [isPending, startTransition] = useTransition()
+  const [selectedId, setSelectedId] = useState(items[0]?.id)
+  const selected = items.find((item) => item.id === selectedId) ?? items[0]
+  const allCount = Object.values(typeCounts).reduce((sum, n) => sum + n, 0)
+  const totalPages = Math.max(1, Math.ceil(total / pageSize))
+
+  function changeStatus(id: string, status: CustomerRequestStatus) {
+    startTransition(async () => {
+      const result = await updateCustomerRequestStatusAction(id, status)
+      if (result.ok) {
+        toast.success("Đã cập nhật trạng thái")
+        router.refresh()
+      } else {
+        toast.error(result.error)
       }
-      return true
     })
-  }, [tab, statusFilter, search, statusById])
-
-  const selected = mockLeads.find((lead) => lead.id === selectedId) ?? filtered[0] ?? mockLeads[0]
-  const selectedStatus = statusById[selected.id] ?? selected.status
-
-  function exportCsv() {
-    toast.info("Đang xuất CSV", {
-      description: "Giao diện demo – endpoint /api/leads/export sẽ xuất theo bộ lọc đang chọn.",
-    })
-  }
-
-  function saveNote() {
-    toast.success("Đã lưu thay đổi", { description: "Giao diện demo – chưa kết nối máy chủ." })
   }
 
   return (
@@ -64,82 +78,79 @@ export function LeadsBoard() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-bold text-brand-dark">Yêu cầu khách hàng</h1>
-          <p className="text-sm text-[#4B6354]">
-            Báo giá, thuê máy và liên hệ gửi từ website. Có email thông báo cho mỗi yêu cầu mới.
-          </p>
+          <p className="text-sm text-[#4B6354]">Báo giá và thuê máy gửi từ website.</p>
         </div>
-        <button
-          type="button"
-          onClick={exportCsv}
-          className="flex h-10.5 items-center gap-1.5 rounded-[10px] border border-[#D3E6D9] bg-white px-3.5 text-sm font-semibold text-brand-dark"
-        >
-          <DownloadIcon className="size-4" aria-hidden />
-          Xuất CSV
-        </button>
       </div>
 
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
         <section className="min-w-0 flex-[999_1_560px] rounded-[14px] border border-[#E1ECE4] bg-white">
           <div role="tablist" className="flex gap-1 overflow-x-auto border-b border-[#E1ECE4] px-4.5">
-            {TABS.map((t) => (
-              <button
-                key={t.value}
-                type="button"
-                role="tab"
-                aria-selected={tab === t.value}
-                onClick={() => setTab(t.value)}
+            <Link
+              href={buildHref({ status: currentStatus, search: currentSearch })}
+              role="tab"
+              aria-selected={!currentType}
+              className={cn(
+                "flex items-center gap-1.5 border-b-[3px] px-3 py-3.5 text-sm font-bold whitespace-nowrap",
+                !currentType ? "border-primary text-primary" : "border-transparent text-[#4B6354]"
+              )}
+            >
+              Tất cả
+              <span
                 className={cn(
-                  "flex items-center gap-1.5 border-b-[3px] px-3 py-3.5 text-sm font-bold whitespace-nowrap",
-                  tab === t.value ? "border-primary text-primary" : "border-transparent text-[#4B6354]"
+                  "rounded-full px-2 py-0.5 text-[11px] font-extrabold",
+                  !currentType ? "bg-primary text-white" : "bg-[#EEF4F0] text-[#4B6354]"
                 )}
               >
-                {t.label}
+                {allCount}
+              </span>
+            </Link>
+            {TYPE_TABS.map((type) => (
+              <Link
+                key={type}
+                href={buildHref({ type, status: currentStatus, search: currentSearch })}
+                role="tab"
+                aria-selected={currentType === type}
+                className={cn(
+                  "flex items-center gap-1.5 border-b-[3px] px-3 py-3.5 text-sm font-bold whitespace-nowrap",
+                  currentType === type ? "border-primary text-primary" : "border-transparent text-[#4B6354]"
+                )}
+              >
+                {LEAD_TYPE_LABEL[type]}
                 <span
                   className={cn(
                     "rounded-full px-2 py-0.5 text-[11px] font-extrabold",
-                    tab === t.value ? "bg-primary text-white" : "bg-[#EEF4F0] text-[#4B6354]"
+                    currentType === type ? "bg-primary text-white" : "bg-[#EEF4F0] text-[#4B6354]"
                   )}
                 >
-                  {t.count}
+                  {typeCounts[type] ?? 0}
                 </span>
-              </button>
+              </Link>
             ))}
           </div>
 
-          <div className="flex flex-wrap gap-2.5 p-3.5">
+          <form action="/admin/leads" method="GET" className="flex flex-wrap gap-2.5 p-3.5">
+            {currentType && <input type="hidden" name="type" value={currentType} />}
             <input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              name="search"
+              defaultValue={currentSearch}
               type="search"
               placeholder="Tên, số điện thoại, công ty…"
               className="h-10 min-w-60 flex-1 rounded-[10px] border border-[#D3E6D9] px-3 text-sm outline-none focus-visible:border-primary"
             />
             <select
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value as LeadStatus | "all")}
+              name="status"
+              defaultValue={currentStatus ?? ""}
+              onChange={(e) => router.push(buildHref({ type: currentType, search: currentSearch, status: e.target.value }))}
               className="h-10 rounded-[10px] border border-[#D3E6D9] px-2.5 text-sm text-brand-dark"
             >
-              {STATUS_OPTIONS.map((o) => (
-                <option key={o.value} value={o.value}>
-                  {o.label === "Tất cả" ? "Trạng thái: Tất cả" : o.label}
+              <option value="">Trạng thái: Tất cả</option>
+              {STATUS_OPTIONS.map((status) => (
+                <option key={status} value={status}>
+                  {LEAD_STATUS_LABEL[status]}
                 </option>
               ))}
             </select>
-            <select className="h-10 rounded-[10px] border border-[#D3E6D9] px-2.5 text-sm text-brand-dark">
-              <option>7 ngày qua</option>
-              <option>30 ngày qua</option>
-              <option>Tháng này</option>
-              <option>Tùy chọn…</option>
-            </select>
-            <select className="h-10 rounded-[10px] border border-[#D3E6D9] px-2.5 text-sm text-brand-dark">
-              <option>Nguồn: Tất cả</option>
-              <option>Google Ads</option>
-              <option>Tự nhiên</option>
-              <option>Zalo</option>
-              <option>Facebook</option>
-              <option>Trực tiếp</option>
-            </select>
-          </div>
+          </form>
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse text-left">
@@ -149,14 +160,12 @@ export function LeadsBoard() {
                   <th className="px-4 py-3 whitespace-nowrap">Loại</th>
                   <th className="px-4 py-3 whitespace-nowrap">Nhu cầu</th>
                   <th className="px-4 py-3 whitespace-nowrap">Trạng thái</th>
-                  <th className="px-4 py-3 whitespace-nowrap">Nguồn</th>
                   <th className="px-4 py-3 whitespace-nowrap">Thời gian</th>
                 </tr>
               </thead>
               <tbody>
-                {filtered.map((lead) => {
-                  const status = statusById[lead.id] ?? lead.status
-                  const isSelected = lead.id === selected.id
+                {items.map((lead) => {
+                  const isSelected = lead.id === selected?.id
                   return (
                     <tr
                       key={lead.id}
@@ -168,7 +177,7 @@ export function LeadsBoard() {
                     >
                       <td className="px-4 py-3">
                         <strong className="block text-sm font-bold whitespace-nowrap text-brand-dark">
-                          {lead.name}
+                          {lead.customerName}
                         </strong>
                         <span className="text-xs whitespace-nowrap text-[#4B6354]">{lead.phone}</span>
                       </td>
@@ -176,133 +185,112 @@ export function LeadsBoard() {
                         <LeadTypePill type={lead.type} />
                       </td>
                       <td className="max-w-55 truncate px-4 py-3 text-sm text-[#3D5446]">
-                        {lead.productOfInterest ?? lead.topic ?? "—"}
+                        {lead.productName ?? "—"}
                       </td>
                       <td className="px-4 py-3">
-                        <LeadStatusPill status={status} />
+                        <LeadStatusPill status={lead.status} />
                       </td>
-                      <td className="px-4 py-3 text-xs text-[#4B6354]">{lead.source}</td>
-                      <td className="px-4 py-3 text-xs text-[#4B6354]">{lead.createdAtLabel}</td>
+                      <td className="px-4 py-3 text-xs text-[#4B6354]">
+                        {lead.requestedAt.toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" })}
+                      </td>
                     </tr>
                   )
                 })}
+                {items.length === 0 && (
+                  <tr>
+                    <td colSpan={5} className="px-4 py-10 text-center text-sm text-[#7A9384]">
+                      Không có yêu cầu nào.
+                    </td>
+                  </tr>
+                )}
               </tbody>
             </table>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E1ECE4] p-4.5 text-sm text-[#4B6354]">
-            <span>Hiển thị 1–{filtered.length} / 128</span>
-            <div className="flex gap-1.5">
-              <button className="flex size-8.5 items-center justify-center rounded-lg border border-[#D3E6D9]">
-                ‹
-              </button>
-              <button className="flex size-8.5 items-center justify-center rounded-lg bg-primary font-bold text-white">
-                1
-              </button>
-              <button className="flex size-8.5 items-center justify-center rounded-lg border border-[#D3E6D9]">
-                2
-              </button>
-              <button className="flex size-8.5 items-center justify-center rounded-lg border border-[#D3E6D9]">
-                ›
-              </button>
-            </div>
+            <span>
+              {total === 0 ? 0 : (page - 1) * pageSize + 1}–{Math.min(page * pageSize, total)} / {total}
+            </span>
+            {totalPages > 1 && (
+              <div className="flex gap-1.5">
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+                  <Link
+                    key={p}
+                    href={buildHref({ type: currentType, status: currentStatus, search: currentSearch, page: p })}
+                    className={cn(
+                      "flex size-8.5 items-center justify-center rounded-lg border text-sm font-semibold",
+                      p === page ? "border-primary bg-primary text-white" : "border-[#D3E6D9] text-brand-dark"
+                    )}
+                  >
+                    {p}
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 
-        <aside className="flex w-full shrink-0 flex-col gap-4 rounded-[14px] border border-[#E1ECE4] bg-white p-5 lg:w-100">
-          <div className="flex items-start justify-between gap-2">
-            <LeadTypePill type={selected.type} />
-            <span className="text-xs text-[#4B6354]">{selected.createdAtLabel}</span>
-          </div>
-          <h2 className="text-xl font-bold text-brand-dark">{selected.name}</h2>
-          <div className="flex gap-2.5">
+        {selected && (
+          <aside className="flex w-full shrink-0 flex-col gap-4 rounded-[14px] border border-[#E1ECE4] bg-white p-5 lg:w-100">
+            <div className="flex items-start justify-between gap-2">
+              <LeadTypePill type={selected.type} />
+              <span className="text-xs text-[#4B6354]">
+                {selected.requestedAt.toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" })}
+              </span>
+            </div>
+            <h2 className="text-xl font-bold text-brand-dark">{selected.customerName}</h2>
             <a
               href={`tel:${selected.phone.replace(/\s/g, "")}`}
-              className="flex h-10.5 flex-1 items-center justify-center gap-1.5 rounded-[10px] bg-primary text-sm font-bold text-white"
+              className="flex h-10.5 items-center justify-center gap-1.5 rounded-[10px] bg-primary text-sm font-bold text-white"
             >
               <PhoneIcon className="size-4" aria-hidden />
               {selected.phone}
             </a>
-            <a
-              href="#"
-              className="flex h-10.5 w-21 shrink-0 items-center justify-center rounded-[10px] bg-[#0068FF] text-white"
-              aria-label="Chat Zalo"
-            >
-              <MessageCircleIcon className="size-4" aria-hidden />
-            </a>
-          </div>
 
-          <div className="grid grid-cols-2 gap-3.5 text-sm">
-            <InfoField label="Email" value={selected.email ?? "—"} />
-            <InfoField label="Công ty" value={selected.company ?? "—"} />
-            <InfoField label="Chủ đề" value={selected.topic ?? "—"} />
-            <InfoField label="Sản phẩm quan tâm" value={selected.productOfInterest ?? "—"} />
-            {selected.rental && (
-              <>
-                <InfoField label="Loại máy thuê" value={selected.rental.machineType} />
-                <InfoField label="Ngày bắt đầu" value={selected.rental.startDate} />
-                <InfoField label="Thời gian thuê" value={selected.rental.duration} />
-                <InfoField label="Địa điểm" value={selected.rental.location} />
-              </>
-            )}
-          </div>
-
-          <div className="flex flex-col gap-1.5">
-            <span className="text-xs font-semibold text-[#4B6354]">Nội dung</span>
-            <p className="rounded-[10px] bg-[#F8FBF9] p-3 text-sm text-[#3D5446]">{selected.message}</p>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <span className="text-xs font-semibold text-[#4B6354]">Trạng thái xử lý</span>
-            <div role="radiogroup" className="flex flex-wrap gap-2">
-              {(Object.entries(LEAD_STATUS_LABEL) as [LeadStatus, string][]).map(([value, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  role="radio"
-                  aria-checked={selectedStatus === value}
-                  onClick={() => setStatusById((prev) => ({ ...prev, [selected.id]: value }))}
-                  className={cn(
-                    "h-8.5 rounded-full px-3 text-sm font-bold",
-                    leadStatusButtonClass(value, selectedStatus === value)
-                  )}
-                >
-                  {label}
-                </button>
-              ))}
+            <div className="grid grid-cols-2 gap-3.5 text-sm">
+              <InfoField label="Email" value={selected.email ?? "—"} />
+              <InfoField label="Công ty" value={selected.companyName ?? "—"} />
+              <InfoField label="Sản phẩm quan tâm" value={selected.productName ?? "—"} />
+              <InfoField
+                label="Xử lý lúc"
+                value={
+                  selected.handledAt
+                    ? selected.handledAt.toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" })
+                    : "Chưa xử lý"
+                }
+              />
             </div>
-          </div>
 
-          <label className="flex flex-col gap-1.5">
-            <span className="text-xs font-semibold text-[#4B6354]">Ghi chú nội bộ</span>
-            <textarea
-              rows={3}
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-              placeholder="VD: đã gọi, hẹn gửi báo giá thứ Hai…"
-              className="rounded-[10px] border border-[#D3E6D9] p-2.5 text-sm outline-none focus-visible:border-primary"
-            />
-          </label>
-          <button
-            type="button"
-            onClick={saveNote}
-            className="h-10.5 rounded-[10px] bg-primary text-sm font-bold text-white"
-          >
-            Lưu thay đổi
-          </button>
+            <div className="flex flex-col gap-1.5">
+              <span className="text-xs font-semibold text-[#4B6354]">Nội dung</span>
+              <p className="rounded-[10px] bg-[#F8FBF9] p-3 text-sm whitespace-pre-line text-[#3D5446]">
+                {selected.message ?? "—"}
+              </p>
+            </div>
 
-          <div className="flex flex-col gap-1 rounded-[10px] bg-[#F8FBF9] p-3.5 text-xs text-[#4B6354]">
-            <p>
-              <strong className="font-bold text-brand-dark">Trang gửi:</strong> {selected.sourceUrl}
-            </p>
-            <p>
-              <strong className="font-bold text-brand-dark">Nguồn (UTM):</strong> {selected.utm}
-            </p>
-            <p className="flex items-center gap-1.5 text-[#166534]">
-              ✓ Đã đồng ý xử lý dữ liệu lúc {selected.consentAtLabel}
-            </p>
-          </div>
-        </aside>
+            <div className="flex flex-col gap-2">
+              <span className="text-xs font-semibold text-[#4B6354]">Trạng thái xử lý</span>
+              <div role="radiogroup" className="flex flex-wrap gap-2">
+                {STATUS_OPTIONS.map((status) => (
+                  <button
+                    key={status}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected.status === status}
+                    disabled={isPending}
+                    onClick={() => changeStatus(selected.id, status)}
+                    className={cn(
+                      "h-8.5 rounded-full px-3 text-sm font-bold disabled:opacity-60",
+                      leadStatusButtonClass(status, selected.status === status)
+                    )}
+                  >
+                    {LEAD_STATUS_LABEL[status]}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </aside>
+        )}
       </div>
     </>
   )

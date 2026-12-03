@@ -1,4 +1,5 @@
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
+import { useTranslations } from "next-intl"
 
 import { Button } from "@/components/ui/button"
 import { ImagePlaceholder } from "@/components/shared/image-placeholder"
@@ -6,13 +7,14 @@ import type { ProductSummary } from "@/features/products/schema"
 import { routes } from "@/lib/routes"
 
 export function ProductCard({ product }: { product: ProductSummary }) {
+  const t = useTranslations("Common")
   const { name, image } = product
   const href = routes.product(product.categorySlug, product.slug)
 
   return (
     <article className="group relative flex h-full flex-col gap-2 rounded-lg border bg-card p-3 transition-shadow hover:shadow-md">
       <ImagePlaceholder
-        label={image?.alt ?? "Ảnh sản phẩm"}
+        label={image?.alt ?? t("productImageLabel")}
         src={image?.url}
         className="aspect-[4/3] w-full"
       />
@@ -23,9 +25,9 @@ export function ProductCard({ product }: { product: ProductSummary }) {
         </Link>
       </h3>
       <div className="mt-auto flex items-center justify-between gap-2 pt-1">
-        <span className="text-sm font-bold text-primary">Liên hệ</span>
+        <span className="text-sm font-bold text-primary">{t("priceOnRequest")}</span>
         <Button asChild size="sm" variant="secondary" className="relative z-10 font-semibold">
-          <Link href={`${href}#bao-gia`}>Báo giá</Link>
+          <Link href={`${href}#bao-gia`}>{t("getQuote")}</Link>
         </Button>
       </div>
     </article>

@@ -1,4 +1,5 @@
 import { PhoneIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 import { HeaderSearch } from "@/components/layout/header-search"
 import { Logo } from "@/components/layout/logo"
@@ -8,6 +9,7 @@ import { TopBar } from "@/components/layout/top-bar"
 import { siteConfig } from "@/config/site"
 
 export function SiteHeader() {
+  const t = useTranslations("Common")
   const { contact } = siteConfig
 
   return (
@@ -25,7 +27,7 @@ export function SiteHeader() {
         <Logo className="mr-auto" />
         <a
           href={contact.hotlineHref}
-          aria-label={`Gọi hotline ${contact.hotline}`}
+          aria-label={t("callHotlineLabel", { phone: contact.hotline })}
           className="relative flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"
         >
           <span className="absolute inset-0 animate-ping rounded-full bg-primary/40 motion-reduce:hidden" />

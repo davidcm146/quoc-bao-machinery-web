@@ -26,6 +26,9 @@ const serverEnvSchema = z.object({
 
   // Shared secret for scheduled jobs (/api/cron/*). Jobs are refused while it is unset.
   CRON_SECRET: optional(z.string().min(32, "CRON_SECRET must be at least 32 characters")),
+
+  /** Signs the Admin session cookie (src/lib/auth/session-cookie.ts). Generate with `openssl rand -hex 32`. */
+  SESSION_SECRET: z.string().min(32, "SESSION_SECRET must be at least 32 characters"),
 })
 
 const parsed = serverEnvSchema.safeParse(process.env)

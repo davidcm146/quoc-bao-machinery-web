@@ -19,6 +19,9 @@ import { productCategoryCodes, type ProductCategoryCode } from "./categories"
 
 export const productCategorySchema = z.enum(productCategoryCodes)
 
+export const rentalStatusSchema = z.enum(["AVAILABLE", "RENTED", "MAINTENANCE"])
+export type RentalStatus = z.infer<typeof rentalStatusSchema>
+
 export const productSchema = z.object({
   id: idSchema,
   category: productCategorySchema,
@@ -35,6 +38,9 @@ export const productSchema = z.object({
   /** First image is the main image (cards, share image). */
   images: z.array(imageSchema),
   videos: z.array(videoSchema),
+  rentable: z.boolean(),
+  /** Always set when `rentable`, always null otherwise. */
+  rentalStatus: rentalStatusSchema.nullable(),
   ...timestampsSchema.shape,
 })
 export type Product = z.infer<typeof productSchema>
@@ -65,7 +71,14 @@ export const productInputSchema = z
     faqsEn: z.array(faqItemSchema).default([]),
     images: z.array(imageSchema).max(30, "Tối đa 30 ảnh").default([]),
     videos: z.array(videoSchema).max(10, "Tối đa 10 video").default([]),
+    rentable: z.boolean().default(false),
+    rentalStatus: rentalStatusSchema.nullable().default(null),
   })
+  .transform((product) => ({
+    ...product,
+    // A product that isn't rentable never has a rental status.
+    rentalStatus: product.rentable ? (product.rentalStatus ?? "AVAILABLE") : null,
+  }))
   .superRefine((product, ctx) => {
     // The English page exists only when it has both a name and a slug.
     if ((product.nameEn === null) !== (product.slugEn === null)) {
@@ -86,6 +99,10 @@ export const productListFilterSchema = z.object({
   category: productCategorySchema.optional(),
   /** Matches the Vietnamese or English name, case-insensitive. */
   search: z.string().trim().max(100).optional(),
+  /** Admin "Có cho thuê" tab: only rentable products. */
+  rentable: z.coerce.boolean().optional(),
+  /** The article editor's product picker passes `true` so it can't embed a hidden product. */
+  published: z.coerce.boolean().optional(),
   page: z.coerce.number().int().min(1).default(1),
   pageSize: z.coerce.number().int().min(1).max(100).default(20),
 })
@@ -94,13 +111,18 @@ export type ProductListFilter = z.input<typeof productListFilterSchema>
 /** One row of the Admin product table: no long text, so the list stays light. */
 export type ProductListItem = Pick<
   Product,
-  "id" | "category" | "nameVi" | "nameEn" | "slugVi" | "slugEn" | "createdAt" | "updatedAt"
+  "id" | "category" | "nameVi" | "nameEn" | "slugVi" | "slugEn" | "rentable" | "rentalStatus" | "createdAt" | "updatedAt"
 > & {
   categoryName: string
   /** False when name_en / slug_en are empty (the product has no English page). */
   hasEnglishPage: boolean
   /** Main image (Vietnamese alt), or null. */
   image: ImageView | null
+  /**
+   * False hides the product from the whole public site. Set only via its own
+   * Admin toggle (not the edit form, so saving the form can never flip it back).
+   */
+  published: boolean
 }
 
 export type ProductList = {
@@ -114,9 +136,13 @@ export type ProductList = {
 
 /** Category as shown in menus, cards and the sidebar (from ./categories, not the database). */
 export type CategorySummary = {
+  /** Stable across locales (unlike `slug`); use this to key icon maps etc. */
+  code: ProductCategoryCode
   slug: string
   name: string
   description: string
+  /** Main product line: shown first and highlighted on the homepage. */
+  featured: boolean
 }
 
 /** Options for public product lists (category page, homepage, related products). */
@@ -127,6 +153,9 @@ export type ProductSummaryQuery = {
   limit?: number
   /** Leave this product out, e.g. the current one under "related products". */
   excludeId?: string
+  /** 1-based; paginates instead of `limit` when given (category page). */
+  page?: number
+  pageSize?: number
 }
 
 /** Product as shown on a card. */
@@ -137,6 +166,10 @@ export type ProductSummary = {
   /** Main image, or null to show a placeholder. */
   image: ImageView | null
 }
+
+/** Rentable product as shown on /cho-thue-may-ep-bun. A machine under
+ * maintenance is hidden from this page entirely (see getRentalMachines). */
+export type RentalMachine = ProductSummary & { id: string; rentalStatus: Exclude<RentalStatus, "MAINTENANCE"> }
 
 /** Product page in one locale. */
 export type ProductDetail = Pick<Product, "id" | "category" | "createdAt" | "updatedAt"> & {

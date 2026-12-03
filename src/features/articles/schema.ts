@@ -15,6 +15,13 @@ import { articleCategoryDefinitions, articleCategoryCodes } from "./categories"
 
 /* Mirrors the `articles` table. `_vi` fields are required, `_en` fields are optional. */
 
+/** TipTap's "empty" state still saves as `<p></p>`, which `.min(1)` alone treats as content. */
+const nonEmptyHtml = (message: string) =>
+  z
+    .string()
+    .trim()
+    .refine((html) => html.replace(/<[^>]*>/g, "").trim().length > 0, message)
+
 export const articleCategorySchema = z.enum(articleCategoryCodes)
 export type ArticleCategory = z.infer<typeof articleCategorySchema>
 
@@ -33,7 +40,7 @@ export const articleSchema = z.object({
   excerptVi: z.string().trim().max(300).nullable(),
   excerptEn: z.string().trim().max(300),
   /** Rich text HTML; H2/H3 headings feed the table of contents. */
-  contentVi: z.string().min(1, "Vui lòng nhập nội dung bài viết"),
+  contentVi: nonEmptyHtml("Vui lòng nhập nội dung bài viết"),
   contentEn: z.string(),
   faqsVi: z.array(faqItemSchema),
   faqsEn: z.array(faqItemSchema),
@@ -67,7 +74,7 @@ export const articleInputSchema = z
     slugEn: optionalSlug,
     excerptVi: optionalText(300),
     excerptEn: optionalText(300),
-    contentVi: z.string().trim().min(1, "Vui lòng nhập nội dung bài viết"),
+    contentVi: nonEmptyHtml("Vui lòng nhập nội dung bài viết"),
     contentEn: optionalText(),
     faqsVi: z.array(faqItemSchema).default([]),
     faqsEn: z.array(faqItemSchema).default([]),
@@ -118,6 +125,19 @@ export type ArticleList = {
 }
 
 /* ---- Read models: one locale, only the fields a list or card renders ---- */
+
+/** Options for public article lists (news page, category page, related articles). */
+export type ArticleSummaryQuery = {
+  locale: Locale
+  category?: ArticleCategory
+  /** Newest first; omit for all. */
+  limit?: number
+  /** Leave this article out, e.g. the current one under "other articles". */
+  excludeId?: string
+  /** 1-based; paginates instead of `limit` when given (category page). */
+  page?: number
+  pageSize?: number
+}
 
 /** Article as shown in lists ("Tin tức & kiến thức", projects, related posts). */
 export type ArticleSummary = Pick<Article, "category" | "createdAt"> & {

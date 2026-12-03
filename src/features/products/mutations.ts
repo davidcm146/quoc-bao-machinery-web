@@ -177,6 +177,28 @@ export async function updateProduct(
 }
 
 /**
+ * Shows or hides a product on the whole public site. Separate from
+ * `updateProduct` (the edit form never sends `published`) so saving the form
+ * can never silently undo a hide.
+ */
+export async function setProductPublished(id: bigint, published: boolean): Promise<ActionResult<{ id: string }>> {
+  const actor = await requireAdmin()
+
+  return db.$transaction(async (tx) => {
+    const existing = await tx.product.findUnique({ where: { id } })
+    if (!existing) return fail(NOT_FOUND)
+    if (existing.published === published) return ok({ id: id.toString() })
+
+    await tx.product.update({ where: { id }, data: { published } })
+    await recordChange(tx, actor, id, "UPDATE", {
+      before: { published: existing.published },
+      after: { published },
+    })
+    return ok({ id: id.toString() })
+  })
+}
+
+/**
  * Deletes the product and, after the response, its images and video files.
  * Its customer requests are kept: Prisma Client sets their product_id to NULL
  * (onDelete: SetNull, emulated because relationMode = "prisma").

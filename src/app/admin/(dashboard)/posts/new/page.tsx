@@ -8,6 +8,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
+/** Session-gated Admin page with no static shell, so it blocks instead of
+ * streaming a placeholder (https://nextjs.org/docs/messages/instant-shell-url-data). */
+export const instant = false
+
 export default function AdminNewPostPage() {
   return <PostEditForm mode="new" />
 }

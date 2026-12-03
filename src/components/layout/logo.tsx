@@ -1,22 +1,19 @@
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
+import { useTranslations } from "next-intl"
 
 import { siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
 
-/** Text logo placeholder — replace the mark with the client's SVG logo. */
 export function Logo({ className }: { className?: string }) {
+  const t = useTranslations("Nav")
   return (
     <Link
       href="/"
-      aria-label={`${siteConfig.name} – Trang chủ`}
+      aria-label={`${siteConfig.name} – ${t("home")}`}
       className={cn("flex shrink-0 items-center gap-2", className)}
     >
-      <span
-        aria-hidden
-        className="flex size-9 items-center justify-center rounded-md bg-primary text-[10px] font-bold text-primary-foreground"
-      >
-        LOGO
-      </span>
+      {/* TODO(images): swap for next/image once real photos are served from a known-size source. */}
+      <img src="/brand/logo.jpg" alt="" aria-hidden className="size-9 shrink-0 rounded-full" />
       <span className="text-lg leading-tight font-bold text-brand-dark md:text-xl">{siteConfig.name}</span>
     </Link>
   )

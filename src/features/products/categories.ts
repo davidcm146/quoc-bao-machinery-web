@@ -1,4 +1,6 @@
-import type { LocalizedText } from "@/types/i18n"
+import type { Locale, LocalizedText } from "@/types/i18n"
+
+import type { CategorySummary } from "./schema"
 
 /**
  * The 7 machine types the business sells. There is no categories table:
@@ -48,7 +50,7 @@ export const productCategoryDefinitions = [
   },
   {
     code: "DEEP_PRESSURE_DAF",
-    featured: false,
+    featured: true,
     slug: { vi: "thiet-bi-tuyen-noi-ap-luc-sau", en: "deep-pressurized-flotation" },
     name: { vi: "Thiết bị tuyển nổi áp lực sâu", en: "Deep Pressurized Flotation Unit" },
     description: {
@@ -67,23 +69,25 @@ export const productCategoryDefinitions = [
     },
   },
   {
+    // Rotating mesh drum (not "anti-rotation" — the code predates this fix, kept as-is
+    // so it never has to change again if products already reference it).
     code: "ANTI_ROTATION_SCREEN",
     featured: false,
-    slug: { vi: "thiet-bi-luoc-rac-chong-quay", en: "anti-rotation-screen" },
-    name: { vi: "Thiết bị lược rác chống quay", en: "Anti-Rotation Screen" },
+    slug: { vi: "thiet-bi-luoc-rac-trong-quay", en: "rotary-drum-screen" },
+    name: { vi: "Thiết bị lược rác trống quay", en: "Rotary Drum Screen" },
     description: {
-      vi: "Lược rác tự động ở đầu vào hệ thống xử lý nước thải.",
-      en: "Automatic debris screening at the wastewater treatment inlet.",
+      vi: "Trống lưới quay liên tục, tách rác tinh lưu lượng lớn, tự làm sạch khi vận hành.",
+      en: "A continuously rotating mesh drum that screens fine debris at high flow and self-cleans in operation.",
     },
   },
   {
-    code: "HIGH_SPEED_REACTOR",
+    code: "MANURE_SEPARATOR",
     featured: false,
-    slug: { vi: "thiet-bi-phan-ung-sieu-toc", en: "high-speed-reactor" },
-    name: { vi: "Thiết bị phản ứng siêu tốc", en: "High-Speed Reactor" },
+    slug: { vi: "may-tach-phan", en: "manure-separator" },
+    name: { vi: "Máy tách phân", en: "Manure Separator" },
     description: {
-      vi: "Keo tụ, tạo bông nhanh trước công đoạn lắng hoặc tuyển nổi.",
-      en: "Rapid coagulation and flocculation ahead of settling or flotation.",
+      vi: "Tách phân rắn khỏi nước thải chăn nuôi bằng trục vít ép kết hợp sàng rung.",
+      en: "Separates solid manure from livestock wastewater using a screw press and vibrating screen.",
     },
   },
 ] as const satisfies readonly ProductCategoryDefinition[]
@@ -98,4 +102,28 @@ export const productCategoryCodes = productCategoryDefinitions.map((category) =>
 
 export function getProductCategoryByCode(code: string) {
   return productCategoryDefinitions.find((category) => category.code === code)
+}
+
+/** Categories as shown in menus/cards/sidebars, in the page's own locale. */
+export function getProductCategories(locale: Locale): CategorySummary[] {
+  return productCategoryDefinitions.map((category) => ({
+    code: category.code,
+    slug: category.slug[locale],
+    name: category.name[locale],
+    description: category.description[locale],
+    featured: category.featured,
+  }))
+}
+
+/** The category page at `slug` in `locale` (each locale has its own slug). */
+export function getProductCategoryBySlug(slug: string, locale: Locale): CategorySummary | undefined {
+  const category = productCategoryDefinitions.find((c) => c.slug[locale] === slug)
+  if (!category) return undefined
+  return {
+    code: category.code,
+    slug: category.slug[locale],
+    name: category.name[locale],
+    description: category.description[locale],
+    featured: category.featured,
+  }
 }

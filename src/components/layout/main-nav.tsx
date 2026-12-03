@@ -1,8 +1,8 @@
 "use client"
 
-import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { useTranslations } from "next-intl"
 
+import { Link, usePathname } from "@/i18n/navigation"
 import { mainNav } from "@/config/site"
 import { cn } from "@/lib/utils"
 
@@ -13,10 +13,11 @@ export function isActivePath(pathname: string, href: string) {
 /** Inline header menu — flat links, no dropdown (categories live on the /san-pham page instead). */
 export function MainNav() {
   const pathname = usePathname()
+  const t = useTranslations("Nav")
 
   return (
     <nav
-      aria-label="Menu chính"
+      aria-label={t("mainMenuLabel")}
       className="hidden min-w-0 flex-1 flex-wrap gap-x-1 text-[15px] font-semibold lg:flex"
     >
       {mainNav.map((item) => {
@@ -31,7 +32,7 @@ export function MainNav() {
               active && "text-primary shadow-[inset_0_-3px_0_var(--primary)]"
             )}
           >
-            {item.title}
+            {t(item.title)}
           </Link>
         )
       })}

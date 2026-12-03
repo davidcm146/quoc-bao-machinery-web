@@ -1,5 +1,6 @@
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { Fragment, type ReactNode } from "react"
+import { useTranslations } from "next-intl"
 
 import { JsonLd } from "@/components/seo/json-ld"
 import { breadcrumbJsonLd } from "@/lib/seo"
@@ -26,8 +27,9 @@ export function PageHeader({
   actions?: ReactNode
   chips?: ReactNode
 }) {
+  const t = useTranslations("PageHeader")
   return (
-    <section aria-label="Tiêu đề trang" className="relative overflow-hidden bg-primary-deep page-header-dots">
+    <section aria-label={t("pageTitleLabel")} className="relative overflow-hidden bg-primary-deep page-header-dots">
       <svg
         aria-hidden
         viewBox="0 0 560 560"
@@ -54,7 +56,7 @@ export function PageHeader({
       </svg>
 
       <div className="relative container-page flex flex-col gap-5 py-6 pb-12">
-        <nav aria-label="Breadcrumb" className="text-sm text-on-dark-muted">
+        <nav aria-label={t("breadcrumbLabel")} className="text-sm text-on-dark-muted">
           <ol className="m-0 flex flex-wrap gap-2 p-0">
             {breadcrumb.map((item, index) => {
               const isLast = index === breadcrumb.length - 1

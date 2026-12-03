@@ -2,30 +2,29 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 
 import { ProductEditForm } from "@/components/admin/product-edit-form"
-import { mockAdminProducts } from "@/features/admin/mock-data"
+import { getProductById } from "@/features/products/queries"
 import { siteConfig } from "@/config/site"
 
-/** Every id is pre-rendered via `generateStaticParams`; block instead of
+/** `id` comes from the database and isn't enumerable at build time; this is an
+ * authenticated Admin page with no static shell, so it blocks instead of
  * streaming a placeholder (https://nextjs.org/docs/messages/instant-shell-url-data). */
 export const instant = false
 
-export function generateStaticParams() {
-  return mockAdminProducts.map((product) => ({ id: product.id }))
-}
-
-export async function generateMetadata({ params }: PageProps<"/admin/products/[id]">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/admin/products/[id]">): Promise<Metadata> {
   const { id } = await params
-  const product = mockAdminProducts.find((p) => p.id === id)
+  const product = await getProductById(id)
   return {
-    title: `${product?.name ?? "Sửa sản phẩm"} – Quản trị ${siteConfig.name}`,
+    title: `${product?.nameVi ?? "Sửa sản phẩm"} – Quản trị ${siteConfig.name}`,
     robots: { index: false, follow: false },
   }
 }
 
 export default async function AdminEditProductPage({ params }: PageProps<"/admin/products/[id]">) {
   const { id } = await params
-  const product = mockAdminProducts.find((p) => p.id === id)
+  const product = await getProductById(id)
   if (!product) notFound()
 
-  return <ProductEditForm mode="edit" name={product.name} code={product.code} />
+  return <ProductEditForm mode="edit" product={product} />
 }

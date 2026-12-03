@@ -1,4 +1,5 @@
 import { SearchIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -9,6 +10,7 @@ import { cn } from "@/lib/utils"
  * matches the SearchAction declared in the WebSite JSON-LD.
  */
 export function HeaderSearch({ className, id = "site-search" }: { className?: string; id?: string }) {
+  const t = useTranslations("HeaderSearch")
   return (
     <form
       action="/tim-kiem"
@@ -20,16 +22,16 @@ export function HeaderSearch({ className, id = "site-search" }: { className?: st
       )}
     >
       <label htmlFor={id} className="sr-only">
-        Tìm kiếm sản phẩm
+        {t("label")}
       </label>
       <Input
         id={id}
         name="q"
         type="search"
-        placeholder="Tìm máy ép bùn…"
+        placeholder={t("placeholder")}
         className="h-full flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0"
       />
-      <Button type="submit" size="icon" className="size-8.5 shrink-0 rounded-full" aria-label="Tìm kiếm">
+      <Button type="submit" size="icon" className="size-8.5 shrink-0 rounded-full" aria-label={t("submit")}>
         <SearchIcon className="size-4" />
       </Button>
     </form>

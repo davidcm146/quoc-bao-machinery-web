@@ -1,7 +1,8 @@
 "use client"
 
-import { usePathname } from "next/navigation"
+import { usePathname } from "@/i18n/navigation"
 import { MessageCircleIcon, PencilIcon, PhoneIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 import { siteConfig } from "@/config/site"
 import { routes } from "@/lib/routes"
@@ -12,16 +13,18 @@ import { routes } from "@/lib/routes"
  * button is "Thuê máy" on the rental page, "Báo giá" everywhere else.
  */
 export function MobileBottomBar() {
+  const t = useTranslations("MobileBottomBar")
+  const tCommon = useTranslations("Common")
   const pathname = usePathname()
   const onRentalPage = pathname === routes.rental()
 
   const thirdAction = onRentalPage
-    ? { href: "#yeu-cau-thue", label: "Thuê máy" }
-    : { href: "#bao-gia", label: "Báo giá" }
+    ? { href: "#yeu-cau-thue", label: t("rentThisMachine") }
+    : { href: "#bao-gia", label: tCommon("getQuote") }
 
   return (
     <nav
-      aria-label="Liên hệ nhanh"
+      aria-label={t("ariaLabel")}
       className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 gap-2 border-t bg-background p-2.5 shadow-[0_-4px_14px_rgba(15,61,35,.08)] md:hidden"
     >
       <a
@@ -31,7 +34,7 @@ export function MobileBottomBar() {
         className="flex h-13 flex-col items-center justify-center gap-0.5 rounded-lg bg-accent text-xs font-bold text-brand-dark"
       >
         <PhoneIcon className="size-5" aria-hidden />
-        Gọi ngay
+        {t("callNow")}
       </a>
       <a
         href={siteConfig.contact.zaloHref}

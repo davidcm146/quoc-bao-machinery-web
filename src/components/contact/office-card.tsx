@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { ClockIcon, MapPinIcon, NavigationIcon, PhoneIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 import { Button } from "@/components/ui/button"
 import { siteConfig } from "@/config/site"
@@ -12,20 +13,22 @@ type Office = {
   address: string
   hours: string
   phone: string
+  directionsHref: string
 }
-
-/** TODO: replace with `SiteSettings.offices[]` from Payload. Single real location from the company profile. */
-const offices: Office[] = [
-  {
-    tab: "Trụ sở & xưởng cơ khí",
-    address: siteConfig.contact.address,
-    hours: siteConfig.contact.workingHours,
-    phone: siteConfig.contact.hotline,
-  },
-]
 
 /** White floating card over the map (design-spec "Liên hệ" §5): office tabs. */
 export function OfficeCard() {
+  const t = useTranslations("OfficeCard")
+  /** TODO: replace with `SiteSettings.offices[]` from Payload. Single real location from the company profile. */
+  const offices: Office[] = [
+    {
+      tab: t("mainOfficeTab"),
+      address: siteConfig.contact.address,
+      hours: siteConfig.contact.workingHours,
+      phone: siteConfig.contact.hotline,
+      directionsHref: siteConfig.contact.mapsDirectionsHref,
+    },
+  ]
   const [active, setActive] = useState(0)
   const office = offices[active]
 
@@ -33,7 +36,7 @@ export function OfficeCard() {
     <div className="flex w-full max-w-md flex-col gap-4 rounded-2xl border bg-card p-6 shadow-[0_18px_44px_rgba(15,61,35,.14)]">
       <h2 className="flex items-center gap-2.5 text-lg font-bold">
         <span aria-hidden className="h-5.5 w-1 rounded-full bg-primary" />
-        Văn phòng &amp; nhà xưởng
+        {t("title")}
       </h2>
       {offices.length > 1 && (
         <div className="flex gap-2">
@@ -72,15 +75,9 @@ export function OfficeCard() {
       </ul>
       <div className="flex gap-2.5">
         <Button asChild className="h-11 flex-1">
-          <a href="#">
+          <a href={office.directionsHref} target="_blank" rel="noopener noreferrer">
             <NavigationIcon data-icon="inline-start" />
-            Chỉ đường
-          </a>
-        </Button>
-        <Button asChild variant="outline" className="h-11 flex-1">
-          <a href={siteConfig.contact.hotlineHref}>
-            <PhoneIcon data-icon="inline-start" />
-            Gọi ngay
+            {t("directions")}
           </a>
         </Button>
       </div>

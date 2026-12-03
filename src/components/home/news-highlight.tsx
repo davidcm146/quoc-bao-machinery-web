@@ -1,13 +1,20 @@
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { ArrowRightIcon } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 
 import { ArticleCard } from "@/components/shared/article-card"
-import { mockArticles } from "@/features/articles/mock-data"
+import { getArticleSummaries } from "@/features/articles/queries"
+import { getTypedLocale } from "@/i18n/get-locale"
 import { revealDelay } from "@/lib/reveal"
 import { routes } from "@/lib/routes"
 
-export function NewsHighlight() {
-  const articles = mockArticles.slice(0, 3)
+export async function NewsHighlight() {
+  const t = await getTranslations("NewsHighlight")
+  const tCommon = await getTranslations("Common")
+  const locale = await getTypedLocale()
+  const articles = await getArticleSummaries({ locale, limit: 3 })
+
+  if (articles.length === 0) return null
 
   return (
     <section aria-labelledby="news-title" className="bg-surface py-14 md:py-20">
@@ -19,17 +26,17 @@ export function NewsHighlight() {
           <div className="flex flex-col gap-2">
             <span className="flex items-center gap-2.5 text-xs font-extrabold tracking-[0.1em] text-primary uppercase">
               <span aria-hidden className="h-0.75 w-7 rounded-full bg-primary" />
-              Tin tức
+              {t("eyebrow")}
             </span>
             <h2 id="news-title" className="text-2xl font-bold md:text-[2rem]">
-              Tin tức nổi bật
+              {t("title")}
             </h2>
           </div>
           <Link
             href={routes.news()}
             className="flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
           >
-            Xem tất cả
+            {tCommon("viewAll")}
             <ArrowRightIcon className="size-4" aria-hidden />
           </Link>
         </div>

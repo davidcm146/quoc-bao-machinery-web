@@ -1,31 +1,33 @@
+import { useTranslations } from "next-intl"
+
 import { revealDelay } from "@/lib/reveal"
 
-const steps = [
-  { title: "Tiếp nhận nhu cầu", text: "Lưu lượng, loại bùn, mặt bằng." },
-  { title: "Khảo sát hiện trường", text: "Kỹ sư đến tận nơi, miễn phí." },
-  { title: "Tư vấn & báo giá", text: "Đề xuất máy phù hợp và báo giá trong ngày." },
-  { title: "Sản xuất, lắp đặt", text: "Lắp đặt, căn chỉnh hóa chất, chạy thử, hướng dẫn." },
-  { title: "Bảo hành, bảo trì", text: "Hỗ trợ kỹ thuật định kỳ và cung cấp phụ tùng." },
-]
+const STEP_COUNT = 5
 
 /** design-spec "Trang chủ" §5 "Quy trình 5 bước" — simplified without the draw-on-scroll line. */
 export function ProcessSteps() {
+  const t = useTranslations("ProcessSteps")
+  const steps = Array.from({ length: STEP_COUNT }, (_, i) => ({
+    title: t(`steps.${i}.title`),
+    text: t(`steps.${i}.text`),
+  }))
+
   return (
     <section aria-labelledby="process-title" className="container-page py-14 md:py-20">
       <div data-reveal className="mb-10 flex max-w-2xl flex-col gap-2">
         <span className="flex items-center gap-2.5 text-xs font-extrabold tracking-[0.1em] text-primary uppercase">
           <span aria-hidden className="h-0.75 w-7 rounded-full bg-primary" />
-          Quy trình
+          {t("eyebrow")}
         </span>
         <h2 id="process-title" className="text-2xl font-bold md:text-[2rem]">
-          Từ khảo sát đến vận hành
+          {t("title")}
         </h2>
       </div>
       <ol className="relative flex flex-col gap-10 pl-9 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:pl-0 lg:grid-cols-5">
         <span aria-hidden className="absolute top-0 bottom-0 left-6 w-0.5 bg-border sm:hidden" />
         {steps.map((step, index) => (
           <li
-            key={step.title}
+            key={index}
             data-reveal
             style={revealDelay(index, 100)}
             className="relative flex items-start gap-3 sm:flex-col sm:items-center sm:gap-3 sm:text-center"

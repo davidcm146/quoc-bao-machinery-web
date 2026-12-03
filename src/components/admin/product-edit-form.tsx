@@ -1,112 +1,145 @@
 "use client"
 
-import { useId, useState } from "react"
-import { ExternalLinkIcon, GripVerticalIcon, XIcon } from "lucide-react"
+import { useState } from "react"
+import { useRouter } from "next/navigation"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { Controller, useForm, useWatch, type SubmitHandler } from "react-hook-form"
+import { toast } from "sonner"
 
-import { DashedAddButton, RichTextToolbar } from "@/components/admin/rich-text-toolbar"
-import { SeoCard } from "@/components/admin/seo-card"
-import { SegmentedControl } from "@/components/admin/segmented-control"
 import { EditHeader } from "@/components/admin/edit-header"
-import { ImageGalleryInput, type GalleryImage } from "@/components/admin/media/image-gallery-input"
-import { VideoInput, type VideoItem } from "@/components/admin/media/video-input"
+import { FaqListEditor, SpecListEditor } from "@/components/admin/content-list-editors"
+import { ImageGalleryInput, toGalleryImages, toStoredImages } from "@/components/admin/media/image-gallery-input"
+import { VideoInput, toStoredVideos, toVideoItems } from "@/components/admin/media/video-input"
+import { SegmentedControl } from "@/components/admin/segmented-control"
 import { ToggleSwitch } from "@/components/admin/toggle-switch"
-import { ImagePlaceholder } from "@/components/shared/image-placeholder"
-import { productCategories } from "@/config/site"
-import type { AdminRentalStatus } from "@/features/admin/types"
+import { createProductAction, deleteProductAction, updateProductAction } from "@/features/products/actions"
+import { getProductCategoryByCode, productCategoryDefinitions } from "@/features/products/categories"
+import { productInputSchema, type Product, type ProductInput } from "@/features/products/schema"
+import { routes } from "@/lib/routes"
 import { cn } from "@/lib/utils"
+import type { StoredImage } from "@/types/common"
 
-const TABS = ["Thông tin chung", "Thông số kỹ thuật", "Mô tả & Hỏi đáp", "Cho thuê", "SEO"] as const
+const TABS = ["Thông tin chung", "Mô tả & thông số", "Hỏi đáp"] as const
 type Tab = (typeof TABS)[number]
 
-type SpecRow = { id: string; label: string; value: string }
-
-function SpecRows({ rows, onChange }: { rows: SpecRow[]; onChange: (rows: SpecRow[]) => void }) {
-  function update(id: string, patch: Partial<SpecRow>) {
-    onChange(rows.map((row) => (row.id === id ? { ...row, ...patch } : row)))
+function emptyValues(): ProductInput {
+  return {
+    category: productCategoryDefinitions[0].code,
+    nameVi: "",
+    nameEn: "",
+    slugVi: "",
+    slugEn: "",
+    descriptionVi: "",
+    descriptionEn: "",
+    specificationsVi: "",
+    specificationsEn: "",
+    faqsVi: [],
+    faqsEn: [],
+    images: [],
+    videos: [],
+    rentable: false,
+    rentalStatus: null,
   }
-  function remove(id: string) {
-    onChange(rows.filter((row) => row.id !== id))
-  }
-  return (
-    <div className="flex flex-col gap-2.5">
-      {rows.map((row) => (
-        <div key={row.id} className="flex items-center gap-2">
-          <GripVerticalIcon className="size-4 shrink-0 cursor-grab text-[#9AB0A2]" aria-hidden />
-          <input
-            value={row.label}
-            onChange={(e) => update(row.id, { label: e.target.value })}
-            placeholder="Tên thông số"
-            className="h-10 flex-1 rounded-[10px] border border-[#D3E6D9] px-3 text-sm outline-none focus-visible:border-primary"
-          />
-          <input
-            value={row.value}
-            onChange={(e) => update(row.id, { value: e.target.value })}
-            placeholder="Giá trị"
-            className="h-10 flex-1 rounded-[10px] border border-[#D3E6D9] px-3 text-sm outline-none focus-visible:border-primary"
-          />
-          <button
-            type="button"
-            aria-label="Xóa dòng"
-            onClick={() => remove(row.id)}
-            className="flex size-9 shrink-0 items-center justify-center rounded-[10px] border border-[#D3E6D9]"
-          >
-            <XIcon className="size-4 text-[#4B6354]" aria-hidden />
-          </button>
-        </div>
-      ))}
-    </div>
-  )
 }
 
-export function ProductEditForm({
-  mode,
-  name: initialName,
-  code: initialCode,
-}: {
-  mode: "new" | "edit"
-  name?: string
-  code?: string
-}) {
-  const formId = useId()
+function valuesFromProduct(product: Product): ProductInput {
+  return {
+    category: product.category,
+    nameVi: product.nameVi,
+    nameEn: product.nameEn ?? "",
+    slugVi: product.slugVi,
+    slugEn: product.slugEn ?? "",
+    descriptionVi: product.descriptionVi ?? "",
+    descriptionEn: product.descriptionEn ?? "",
+    specificationsVi: product.specificationsVi ?? "",
+    specificationsEn: product.specificationsEn ?? "",
+    faqsVi: product.faqsVi,
+    faqsEn: product.faqsEn,
+    images: product.images,
+    videos: product.videos,
+    rentable: product.rentable,
+    rentalStatus: product.rentalStatus,
+  }
+}
+
+export function ProductEditForm({ mode, product }: { mode: "new" | "edit"; product?: Product }) {
+  const router = useRouter()
   const [tab, setTab] = useState<Tab>("Thông tin chung")
-  const [name, setName] = useState(initialName ?? "")
-  const [code] = useState(initialCode ?? "")
-  const [isRentable, setIsRentable] = useState(mode === "edit")
-  const [rentalStatus, setRentalStatus] = useState<Exclude<AdminRentalStatus, null>>("san-sang")
-  const [featured, setFeatured] = useState(mode === "edit")
-  // TODO(save): send toStoredImages(images) / toStoredVideos(videos) with the product.
-  const [images, setImages] = useState<GalleryImage[]>([])
-  const [videos, setVideos] = useState<VideoItem[]>([])
-  const [equipment, setEquipment] = useState(["Bơm cấp bùn", "Bồn pha polymer", "Tủ điện"])
-  const [relatedProducts, setRelatedProducts] = useState(["Khung bản [MODEL 2]", "Vải lọc PP [MODEL]"])
-  const [keySpecs, setKeySpecs] = useState<SpecRow[]>([
-    { id: "k1", label: "Diện tích lọc", value: "[xx] m²" },
-    { id: "k2", label: "Số tấm lọc", value: "[xx] tấm" },
-    { id: "k3", label: "Động cơ", value: "[xx] kW" },
-  ])
-  const [fullSpecs, setFullSpecs] = useState<SpecRow[]>([
-    { id: "s1", label: "Kích thước tấm lọc", value: "[xx]×[xx] mm" },
-    { id: "s2", label: "Áp lực ép", value: "[xx] MPa" },
-    { id: "s3", label: "Kích thước máy (D×R×C)", value: "[xx] mm" },
-    { id: "s4", label: "Trọng lượng", value: "[xx] kg" },
-  ])
-  const [faqs, setFaqs] = useState([
-    { id: "f1", question: "Máy phù hợp loại bùn nào?", answer: "" },
-    { id: "f2", question: "Thời gian giao hàng bao lâu?", answer: "" },
-  ])
+  const [isDeleting, setIsDeleting] = useState(false)
+
+  const {
+    register,
+    control,
+    handleSubmit,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm<ProductInput>({
+    resolver: zodResolver(productInputSchema),
+    defaultValues: product ? valuesFromProduct(product) : emptyValues(),
+  })
+
+  const category = useWatch({ control, name: "category" })
+  const categoryDefinition = getProductCategoryByCode(category)
+  const rentable = useWatch({ control, name: "rentable" })
+
+  const onSubmit: SubmitHandler<ProductInput> = async (data) => {
+    const result = mode === "new" ? await createProductAction(data) : await updateProductAction(product!.id, data)
+
+    if (!result.ok) {
+      toast.error(result.error)
+      for (const [field, messages] of Object.entries(result.fieldErrors ?? {})) {
+        if (messages?.[0]) setError(field as keyof ProductInput, { message: messages[0] })
+      }
+      return
+    }
+
+    if (mode === "new") {
+      toast.success("Đã tạo sản phẩm")
+      router.push("/admin/products")
+    } else {
+      toast.success("Đã lưu thay đổi")
+      router.push(`/admin/products/${result.data.id}`)
+    }
+    router.refresh()
+  }
+
+  async function handleDelete() {
+    if (!product) return
+    if (!window.confirm(`Xóa sản phẩm "${product.nameVi}"? Không thể hoàn tác.`)) return
+
+    setIsDeleting(true)
+    const result = await deleteProductAction(product.id)
+    if (!result.ok) {
+      toast.error(result.error)
+      setIsDeleting(false)
+      return
+    }
+    toast.success("Đã xóa sản phẩm")
+    router.push("/admin/products")
+    router.refresh()
+  }
 
   return (
-    <>
+    <form onSubmit={handleSubmit(onSubmit)}>
       <EditHeader
         backHref="/admin/products"
-        title={mode === "new" ? "Thêm sản phẩm" : name || "Sửa sản phẩm"}
-        meta={mode === "edit" ? `Mã ${code} · Danh mục: Máy ép bùn khung bản` : undefined}
+        title={mode === "new" ? "Thêm sản phẩm" : product?.nameVi || "Sửa sản phẩm"}
+        meta={mode === "edit" && categoryDefinition ? `Mã ${product!.id} · Danh mục: ${categoryDefinition.name.vi}` : undefined}
         statusLine={
-          mode === "new" ? "● Nháp — chưa lưu lần nào" : "● Đã xuất bản · Cập nhật 10:42 · 30/11/2026"
+          mode === "new"
+            ? "● Chưa lưu lần nào"
+            : `● Cập nhật ${product!.updatedAt.toLocaleString("vi-VN")}`
         }
+        previewHref={
+          mode === "edit" && categoryDefinition ? routes.product(categoryDefinition.slug.vi, product!.slugVi) : undefined
+        }
+        saving={isSubmitting}
+        saveLabel={mode === "new" ? "Tạo sản phẩm" : "Lưu thay đổi"}
+        onDelete={mode === "edit" ? handleDelete : undefined}
+        deleting={isDeleting}
       />
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="rounded-[14px] border border-[#E1ECE4] bg-white">
           <div role="tablist" className="flex gap-1 overflow-x-auto border-b border-[#E1ECE4] px-4.5">
             {TABS.map((t) => (
@@ -130,307 +163,259 @@ export function ProductEditForm({
             {tab === "Thông tin chung" && (
               <div className="flex flex-col gap-5">
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <label className="flex flex-col gap-1.5 sm:col-span-2">
-                    <span className="text-[13px] font-bold text-brand-dark">Tên sản phẩm</span>
-                    <input
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="VD: Máy ép bùn khung bản [MODEL 1]"
-                      className="h-12.5 rounded-[10px] border border-[#D3E6D9] px-3.5 text-lg font-bold text-brand-dark outline-none focus-visible:border-primary"
-                    />
-                  </label>
-                  <Field label="Đường dẫn" defaultValue="may-ep-bun-khung-ban/model-1" />
-                  <Field label="Mã sản phẩm" defaultValue={code || "KB-01"} />
+                  <TextField
+                    label="Tên sản phẩm (Tiếng Việt)"
+                    required
+                    className="sm:col-span-2 text-lg font-bold"
+                    placeholder="VD: Máy ép bùn trục vít đa đĩa MDSP-500"
+                    error={errors.nameVi?.message}
+                    {...register("nameVi")}
+                  />
+                  <TextField
+                    label="Đường dẫn (Tiếng Việt)"
+                    required
+                    placeholder="may-ep-bun-truc-vit-da-dia-mdsp-500"
+                    error={errors.slugVi?.message}
+                    {...register("slugVi")}
+                  />
                   <label className="flex flex-col gap-1.5">
                     <span className="text-[13px] font-bold text-brand-dark">Danh mục</span>
-                    <select className="h-10.5 rounded-[10px] border border-[#D3E6D9] px-3 text-sm text-brand-dark">
-                      {productCategories.map((c) => (
-                        <option key={c.slug}>{c.name}</option>
+                    <select
+                      {...register("category")}
+                      className="h-10.5 rounded-[10px] border border-[#D3E6D9] px-3 text-sm text-brand-dark"
+                    >
+                      {productCategoryDefinitions.map((c) => (
+                        <option key={c.code} value={c.code}>
+                          {c.name.vi}
+                        </option>
                       ))}
                     </select>
                   </label>
-                  <Field label="Xuất xứ" defaultValue="[XUẤT XỨ]" />
-                  <label className="flex flex-col gap-1.5">
-                    <span className="text-[13px] font-bold text-brand-dark">Tình trạng</span>
-                    <select className="h-10.5 rounded-[10px] border border-[#D3E6D9] px-3 text-sm text-brand-dark">
-                      <option>Còn hàng</option>
-                      <option>Đặt hàng</option>
-                      <option>Ngừng</option>
-                    </select>
-                  </label>
-                  <Field label="Giá hiển thị" defaultValue="Liên hệ" />
+                  <TextField
+                    label="Tên sản phẩm (English)"
+                    hint="để trống nếu chưa có trang tiếng Anh"
+                    error={errors.nameEn?.message}
+                    {...register("nameEn")}
+                  />
+                  <TextField
+                    label="Đường dẫn (English)"
+                    hint="để trống nếu chưa có trang tiếng Anh"
+                    error={errors.slugEn?.message}
+                    {...register("slugEn")}
+                  />
                 </div>
 
                 <div className="flex flex-col gap-2">
                   <span className="text-[13px] font-bold text-brand-dark">
-                    Thư viện ảnh{" "}
-                    <span className="font-normal text-[#7A9384]">— kéo để sắp xếp, ảnh đầu là ảnh chính</span>
+                    Thư viện ảnh <span className="font-normal text-[#7A9384]">— ảnh đầu là ảnh chính</span>
                   </span>
-                  <ImageGalleryInput folder="products" value={images} onChange={setImages} />
+                  <Controller
+                    control={control}
+                    name="images"
+                    render={({ field }) => {
+                      // RHF types this from the zod *input*; the form always holds already-validated
+                      // (output-shaped) images, never a raw unparsed one.
+                      const images = (field.value ?? []) as StoredImage[]
+                      return (
+                        <ImageGalleryInput
+                          folder="products"
+                          value={toGalleryImages(images)}
+                          onChange={(update) => field.onChange(toStoredImages(update(toGalleryImages(images))))}
+                        />
+                      )
+                    }}
+                  />
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <span className="text-[13px] font-bold text-brand-dark">
-                    Video <span className="font-normal text-[#7A9384]">— link YouTube hoặc tải tệp lên</span>
-                  </span>
-                  <VideoInput value={videos} onChange={setVideos} />
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <label className="flex flex-col gap-1.5">
-                    <span className="text-[13px] font-bold text-brand-dark">Catalog PDF</span>
-                    <div className="flex h-11.5 items-center gap-2 rounded-[10px] border border-[#D3E6D9] px-3 text-sm text-brand-dark">
-                      catalog-kb-01.pdf · 2,4 MB
-                    </div>
-                  </label>
-                </div>
-              </div>
-            )}
-
-            {tab === "Thông số kỹ thuật" && (
-              <div className="flex flex-col gap-5">
-                <div className="flex flex-col gap-2.5">
-                  <span className="text-[13px] font-bold text-brand-dark">
-                    Thông số chính{" "}
-                    <span className="font-normal text-[#7A9384]">— tối đa 3, hiện trên thẻ sản phẩm</span>
-                  </span>
-                  <SpecRows rows={keySpecs} onChange={setKeySpecs} />
-                  {keySpecs.length < 3 && (
-                    <DashedAddButton
-                      label="Thêm dòng"
-                      onClick={() =>
-                        setKeySpecs((r) => [...r, { id: `${formId}-${r.length}`, label: "", value: "" }])
-                      }
-                    />
-                  )}
-                </div>
-                <div className="border-t border-[#EEF4F0] pt-5">
-                  <span className="mb-2.5 block text-[13px] font-bold text-brand-dark">
-                    Bảng thông số đầy đủ
-                  </span>
-                  <SpecRows rows={fullSpecs} onChange={setFullSpecs} />
-                  <div className="mt-2.5">
-                    <DashedAddButton
-                      label="Thêm dòng"
-                      onClick={() =>
-                        setFullSpecs((r) => [...r, { id: `${formId}-f${r.length}`, label: "", value: "" }])
-                      }
-                    />
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {tab === "Mô tả & Hỏi đáp" && (
-              <div className="flex flex-col gap-6">
-                <div className="flex flex-col gap-0 overflow-hidden rounded-[10px] border border-[#E1ECE4]">
-                  <RichTextToolbar />
-                  <div className="flex min-h-45 flex-col gap-3 p-5 text-[15px] leading-relaxed text-[#3D5446]">
-                    <h2 className="text-xl font-bold text-brand-dark">Ưu điểm</h2>
-                    <p>[Cấu tạo, nguyên lý, ứng dụng. Nội dung nằm sẵn trong HTML.]</p>
-                    <ImagePlaceholder label="Ảnh minh họa" className="h-35 w-full" />
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-2.5">
-                  <span className="text-[13px] font-bold text-brand-dark">
-                    Hỏi đáp <span className="font-normal text-[#7A9384]">— tạo dữ liệu FAQ cho Google</span>
-                  </span>
-                  {faqs.map((faq, index) => (
-                    <details
-                      key={faq.id}
-                      open={index === 0}
-                      className="rounded-[10px] border border-[#D3E6D9] p-3.5"
-                    >
-                      <summary className="cursor-pointer text-sm font-bold text-brand-dark">
-                        {faq.question}
-                      </summary>
-                      <textarea
-                        rows={2}
-                        placeholder="Câu trả lời…"
-                        className="mt-2.5 w-full rounded-[10px] border border-[#D3E6D9] p-2.5 text-sm outline-none focus-visible:border-primary"
+                  <span className="text-[13px] font-bold text-brand-dark">Video</span>
+                  <Controller
+                    control={control}
+                    name="videos"
+                    render={({ field }) => (
+                      <VideoInput
+                        value={toVideoItems(field.value ?? [])}
+                        onChange={(update) => field.onChange(toStoredVideos(update(toVideoItems(field.value ?? []))))}
                       />
-                    </details>
-                  ))}
-                  <DashedAddButton
-                    label="Thêm câu hỏi"
-                    onClick={() =>
-                      setFaqs((f) => [
-                        ...f,
-                        { id: `${formId}-q${f.length}`, question: "Câu hỏi mới", answer: "" },
-                      ])
-                    }
+                    )}
                   />
                 </div>
               </div>
             )}
 
-            {tab === "Cho thuê" && (
+            {tab === "Mô tả & thông số" && (
               <div className="flex flex-col gap-5">
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-gold bg-[#FEF9C3] p-3.5">
-                  <div>
-                    <p className="text-sm font-bold text-[#713F12]">Sản phẩm này có cho thuê</p>
-                    <p className="text-xs text-[#713F12]/80">
-                      Hiện nhãn &quot;CÓ CHO THUÊ&quot;, nút &quot;Hỏi thuê máy này&quot; và có mặt trên trang
-                      Cho thuê
-                    </p>
-                  </div>
-                  <ToggleSwitch checked={isRentable} onChange={setIsRentable} label="Có cho thuê" />
+                <TextareaField
+                  label="Mô tả (Tiếng Việt)"
+                  rows={5}
+                  placeholder="Cấu tạo, nguyên lý, ứng dụng…"
+                  error={errors.descriptionVi?.message}
+                  {...register("descriptionVi")}
+                />
+                <TextareaField
+                  label="Mô tả (English)"
+                  rows={5}
+                  error={errors.descriptionEn?.message}
+                  {...register("descriptionEn")}
+                />
+                <div className="flex flex-col gap-1.5">
+                  <span className="text-[13px] font-bold text-brand-dark">Thông số kỹ thuật (Tiếng Việt)</span>
+                  <Controller
+                    control={control}
+                    name="specificationsVi"
+                    render={({ field }) => (
+                      <SpecListEditor value={field.value ?? null} onChange={field.onChange} />
+                    )}
+                  />
+                  {errors.specificationsVi && (
+                    <span className="text-xs text-destructive">{errors.specificationsVi.message}</span>
+                  )}
                 </div>
-
-                {isRentable && (
-                  <>
-                    <div className="flex flex-col gap-2">
-                      <span className="text-[13px] font-bold text-brand-dark">Trạng thái cho thuê</span>
-                      <SegmentedControl
-                        value={rentalStatus}
-                        onChange={setRentalStatus}
-                        options={[
-                          { value: "san-sang", label: "Sẵn sàng", activeTextClassName: "text-[#166534]" },
-                          {
-                            value: "dang-cho-thue",
-                            label: "Đang cho thuê",
-                            activeTextClassName: "text-[#7A4B00]",
-                          },
-                          { value: "bao-tri", label: "Bảo trì", activeTextClassName: "text-[#55625A]" },
-                        ]}
-                      />
-                    </div>
-
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <Field label="Thuê tối thiểu (ngày)" defaultValue="7" type="number" />
-                      <Field label="Đơn giá thuê hiển thị" defaultValue="Liên hệ" />
-                    </div>
-
-                    <div className="flex flex-col gap-2">
-                      <span className="text-[13px] font-bold text-brand-dark">Thiết bị đi kèm</span>
-                      <div className="flex flex-wrap gap-2">
-                        {equipment.map((item) => (
-                          <span
-                            key={item}
-                            className="flex items-center gap-1.5 rounded-full bg-[#EAF6EE] px-3 py-1.5 text-sm font-semibold text-[#0F6630]"
-                          >
-                            {item}
-                            <button
-                              type="button"
-                              aria-label={`Bỏ ${item}`}
-                              onClick={() => setEquipment((prev) => prev.filter((e) => e !== item))}
-                            >
-                              <XIcon className="size-3.5" aria-hidden />
-                            </button>
-                          </span>
-                        ))}
-                        <button
-                          type="button"
-                          className="rounded-full border border-dashed border-primary bg-[#F4FAF6] px-3 py-1.5 text-sm font-bold text-primary"
-                        >
-                          + Thêm
-                        </button>
-                      </div>
-                    </div>
-
-                    <label className="flex flex-col gap-1.5">
-                      <span className="text-[13px] font-bold text-brand-dark">Ghi chú điều kiện thuê</span>
-                      <textarea
-                        rows={3}
-                        placeholder="VD: đặt cọc, chi phí vận chuyển, điều kiện lắp đặt…"
-                        className="rounded-[10px] border border-[#D3E6D9] p-3 text-sm outline-none focus-visible:border-primary"
-                      />
-                    </label>
-                  </>
-                )}
+                <div className="flex flex-col gap-1.5 border-t border-[#EEF4F0] pt-5">
+                  <span className="text-[13px] font-bold text-brand-dark">Thông số kỹ thuật (English)</span>
+                  <Controller
+                    control={control}
+                    name="specificationsEn"
+                    render={({ field }) => (
+                      <SpecListEditor value={field.value ?? null} onChange={field.onChange} />
+                    )}
+                  />
+                </div>
               </div>
             )}
 
-            {tab === "SEO" && (
-              <SeoCard
-                breadcrumbPath="[tenmien].vn › san-pham › khung-ban › model-1"
-                defaultTitle={name || "Máy ép bùn khung bản [MODEL 1] - Báo giá, thông số, lắp đặt"}
-                defaultDescription="[Mô tả SEO 150-160 ký tự có từ khóa chính.]"
-              />
+            {tab === "Hỏi đáp" && (
+              <div className="flex flex-col gap-6">
+                <div className="flex flex-col gap-2.5">
+                  <span className="text-[13px] font-bold text-brand-dark">
+                    Hỏi đáp (Tiếng Việt) <span className="font-normal text-[#7A9384]">— tạo dữ liệu FAQ cho Google</span>
+                  </span>
+                  <Controller
+                    control={control}
+                    name="faqsVi"
+                    render={({ field }) => <FaqListEditor value={field.value ?? []} onChange={field.onChange} />}
+                  />
+                </div>
+                <div className="flex flex-col gap-2.5 border-t border-[#EEF4F0] pt-5">
+                  <span className="text-[13px] font-bold text-brand-dark">Hỏi đáp (English)</span>
+                  <Controller
+                    control={control}
+                    name="faqsEn"
+                    render={({ field }) => <FaqListEditor value={field.value ?? []} onChange={field.onChange} />}
+                  />
+                </div>
+              </div>
             )}
           </div>
         </div>
 
         <div className="flex flex-col gap-5">
-          <div className="flex flex-col gap-3 rounded-[14px] border border-[#E1ECE4] bg-white p-5">
-            <h2 className="text-[17px] font-bold text-brand-dark">Xuất bản</h2>
-            <Row label="Trạng thái">
-              <span className="font-bold text-[#166534]">● Đã xuất bản</span>
-            </Row>
-            <Row label="Cập nhật">10:42 · 30/11/2026</Row>
-            <a href="#" className="flex items-center gap-1.5 text-sm font-bold text-primary hover:underline">
-              <ExternalLinkIcon className="size-3.5" aria-hidden />
-              Xem trên website
-            </a>
-          </div>
-
           <div className="flex flex-col gap-3.5 rounded-[14px] border border-[#E1ECE4] bg-white p-5">
-            <h2 className="text-[17px] font-bold text-brand-dark">Hiển thị</h2>
-            <div className="flex items-center justify-between rounded-[10px] bg-[#FEF9C3] p-3">
-              <div>
-                <p className="text-sm font-semibold text-[#713F12]">Nổi bật trên trang chủ</p>
-                <p className="text-xs text-[#713F12]/80">Đang dùng 3/3 vị trí</p>
-              </div>
-              <ToggleSwitch checked={featured} onChange={setFeatured} label="Nổi bật trên trang chủ" />
-            </div>
-            <Field label="Thứ tự trong danh mục" defaultValue="1" type="number" />
+            <h2 className="text-[17px] font-bold text-brand-dark">Cho thuê</h2>
+            <Controller
+              control={control}
+              name="rentable"
+              render={({ field }) => (
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-gold bg-[#FEF9C3] p-3.5">
+                  <div>
+                    <p className="text-sm font-bold text-[#713F12]">Sản phẩm này có cho thuê</p>
+                    <p className="text-xs text-[#713F12]/80">
+                      Hiện trên trang &quot;Cho thuê máy ép bùn&quot; ở website
+                    </p>
+                  </div>
+                  <ToggleSwitch checked={field.value ?? false} onChange={field.onChange} label="Có cho thuê" />
+                </div>
+              )}
+            />
+            {rentable && (
+              <Controller
+                control={control}
+                name="rentalStatus"
+                render={({ field }) => (
+                  <SegmentedControl
+                    value={field.value ?? "AVAILABLE"}
+                    onChange={field.onChange}
+                    options={[
+                      { value: "AVAILABLE", label: "Sẵn sàng", activeTextClassName: "text-[#166534]" },
+                      { value: "RENTED", label: "Đang cho thuê", activeTextClassName: "text-[#7A4B00]" },
+                      { value: "MAINTENANCE", label: "Bảo trì", activeTextClassName: "text-[#55625A]" },
+                    ]}
+                  />
+                )}
+              />
+            )}
           </div>
 
-          <div className="flex flex-col gap-3 rounded-[14px] border border-[#E1ECE4] bg-white p-5">
-            <h2 className="text-[17px] font-bold text-brand-dark">Sản phẩm liên quan</h2>
-            <div className="flex flex-col gap-2">
-              {relatedProducts.map((p) => (
-                <div key={p} className="flex items-center gap-2.5 rounded-[10px] border border-[#EEF4F0] p-2">
-                  <ImagePlaceholder label="SP" className="size-10 shrink-0" />
-                  <span className="flex-1 truncate text-sm font-semibold text-brand-dark">{p}</span>
-                  <button
-                    type="button"
-                    aria-label={`Bỏ ${p}`}
-                    onClick={() => setRelatedProducts((prev) => prev.filter((x) => x !== p))}
-                  >
-                    <XIcon className="size-4 text-[#4B6354]" aria-hidden />
-                  </button>
-                </div>
-              ))}
-            </div>
-            <input
-              placeholder="+ Thêm sản phẩm…"
-              className="h-10 rounded-[10px] border border-dashed border-primary bg-[#F4FAF6] px-3 text-sm text-primary outline-none placeholder:text-primary"
-            />
+          <div className="flex flex-col gap-3 rounded-[14px] border border-[#E1ECE4] bg-white p-5 text-sm text-[#4B6354]">
+            <h2 className="text-[17px] font-bold text-brand-dark">Ghi chú</h2>
+            <p>
+              Sản phẩm chỉ có trang tiếng Anh khi cả tên và đường dẫn tiếng Anh đều được nhập — để
+              trống cả hai nếu chưa có bản dịch.
+            </p>
           </div>
         </div>
       </div>
-    </>
+    </form>
   )
 }
 
-function Field({
+function TextField({
   label,
-  defaultValue,
-  type = "text",
+  hint,
+  error,
+  required,
+  className,
+  ...props
 }: {
   label: string
-  defaultValue?: string
-  type?: string
-}) {
+  hint?: string
+  error?: string
+  required?: boolean
+  className?: string
+} & React.ComponentProps<"input">) {
   return (
-    <label className="flex flex-col gap-1.5">
-      <span className="text-[13px] font-bold text-brand-dark">{label}</span>
+    <label className={cn("flex flex-col gap-1.5", className)}>
+      <span className="text-[13px] font-bold text-brand-dark">
+        {label}
+        {required && <span className="text-destructive"> *</span>}
+        {hint && <span className="font-normal text-[#7A9384]"> — {hint}</span>}
+      </span>
       <input
-        type={type}
-        defaultValue={defaultValue}
-        className="h-10.5 rounded-[10px] border border-[#D3E6D9] px-3 text-sm text-brand-dark outline-none focus-visible:border-primary"
+        aria-invalid={!!error}
+        className={cn(
+          "h-10.5 rounded-[10px] border px-3.5 text-sm text-brand-dark outline-none focus-visible:border-primary",
+          error ? "border-destructive" : "border-[#D3E6D9]"
+        )}
+        {...props}
       />
+      {error && <span className="text-xs text-destructive">{error}</span>}
     </label>
   )
 }
 
-function Row({ label, children }: { label: string; children: React.ReactNode }) {
+function TextareaField({
+  label,
+  error,
+  rows = 3,
+  ...props
+}: {
+  label: string
+  error?: string
+  rows?: number
+} & React.ComponentProps<"textarea">) {
   return (
-    <div className="flex items-center justify-between text-sm">
-      <span className="text-[#4B6354]">{label}</span>
-      {children}
-    </div>
+    <label className="flex flex-col gap-1.5">
+      <span className="text-[13px] font-bold text-brand-dark">{label}</span>
+      <textarea
+        rows={rows}
+        aria-invalid={!!error}
+        className={cn(
+          "rounded-[10px] border p-3 text-sm outline-none focus-visible:border-primary",
+          error ? "border-destructive" : "border-[#D3E6D9]"
+        )}
+        {...props}
+      />
+      {error && <span className="text-xs text-destructive">{error}</span>}
+    </label>
   )
 }

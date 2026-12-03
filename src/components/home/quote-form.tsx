@@ -1,8 +1,9 @@
 "use client"
 
-import Link from "next/link"
+import { Link } from "@/i18n/navigation"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { SendIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { z } from "zod"
@@ -12,6 +13,7 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { siteConfig } from "@/config/site"
+import { submitCustomerRequestAction } from "@/features/customer-requests/actions"
 import { customerRequestFormSchema } from "@/features/customer-requests/schema"
 
 /**
@@ -27,15 +29,16 @@ type QuoteFormInput = z.input<typeof quoteFormClientSchema>
 
 /**
  * Quick quote form (proposal §2.8). Validation rules live in features/customer-requests/schema.ts
- * so the future server handler reuses exactly the same schema.
- * TODO(backend): call a Server Action that stores the customer_requests row
- * and emails the person in charge; add anti-spam and the `submit_quote` event.
+ * so the server action reuses exactly the same schema.
+ * TODO(backend): anti-spam (Turnstile) and the `submit_quote` analytics event.
  */
 export function QuoteForm({
   productId,
   productName,
   compact = false,
 }: { productId?: string; productName?: string; compact?: boolean } = {}) {
+  const t = useTranslations("QuoteForm")
+  const tCommon = useTranslations("Common")
   const {
     register,
     handleSubmit,
@@ -46,27 +49,31 @@ export function QuoteForm({
     defaultValues: { productId },
   })
 
-  const onSubmit = handleSubmit(async () => {
-    toast.info("Biểu mẫu chưa được kết nối máy chủ", {
-      description: "Giao diện demo – chức năng gửi sẽ được bổ sung ở giai đoạn backend.",
-    })
+  const onSubmit = handleSubmit(async (data) => {
+    // `consent` isn't a column; customerRequestFormSchema strips unknown keys on parse.
+    const result = await submitCustomerRequestAction(data)
+    if (!result.ok) {
+      toast.error(result.error)
+      return
+    }
+    toast.success(t("successTitle"), { description: t("successDescription") })
     reset()
-  })
+  }, () => toast.error(tCommon("formInvalid")))
 
   return (
-    <form onSubmit={onSubmit} noValidate aria-label="Yêu cầu báo giá nhanh">
+    <form onSubmit={onSubmit} noValidate aria-label={t("ariaLabel")}>
       <FieldGroup className="gap-4">
         {productId && <input type="hidden" {...register("productId")} />}
         {productName && (
           <p className="text-sm text-muted-foreground">
-            Yêu cầu báo giá cho: <strong className="text-brand-dark">{productName}</strong>
+            {t("quoteFor")} <strong className="text-brand-dark">{productName}</strong>
           </p>
         )}
 
         <div className="grid gap-4 sm:grid-cols-2">
           <Field data-invalid={!!errors.customerName || undefined}>
             <FieldLabel htmlFor="quote-name">
-              Họ tên <span className="text-destructive">*</span>
+              {t("nameLabel")} <span className="text-destructive">*</span>
             </FieldLabel>
             <Input
               id="quote-name"
@@ -79,7 +86,7 @@ export function QuoteForm({
 
           <Field data-invalid={!!errors.phone || undefined}>
             <FieldLabel htmlFor="quote-phone">
-              Số điện thoại <span className="text-destructive">*</span>
+              {t("phoneLabel")} <span className="text-destructive">*</span>
             </FieldLabel>
             <Input
               id="quote-phone"
@@ -94,14 +101,17 @@ export function QuoteForm({
         </div>
 
         {!compact && (
-          <Field>
-            <FieldLabel htmlFor="quote-need">Nhu cầu</FieldLabel>
+          <Field data-invalid={!!errors.message || undefined}>
+            <FieldLabel htmlFor="quote-need">{t("needLabel")}</FieldLabel>
             <Textarea
               id="quote-need"
               rows={3}
-              placeholder="Loại máy, lưu lượng bùn…"
+              maxLength={1000}
+              placeholder={t("needPlaceholder")}
+              aria-invalid={!!errors.message}
               {...register("message")}
             />
+            <FieldError errors={[errors.message]} />
           </Field>
         )}
 
@@ -121,12 +131,12 @@ export function QuoteForm({
             htmlFor="quote-consent"
             className="text-xs leading-snug font-normal text-muted-foreground"
           >
-            Tôi đồng ý để {siteConfig.name} liên hệ và xử lý thông tin theo{" "}
+            {t("consentPrefix", { name: siteConfig.name })}{" "}
             <Link
               href="/chinh-sach-bao-mat"
               className="font-medium text-primary underline underline-offset-2"
             >
-              Chính sách bảo mật
+              {t("privacyPolicyLink")}
             </Link>
             .
           </FieldLabel>
@@ -135,7 +145,7 @@ export function QuoteForm({
 
         <Button type="submit" size="lg" className="h-11 text-base" disabled={isSubmitting}>
           <SendIcon data-icon="inline-start" />
-          Gửi yêu cầu
+          {t("submit")}
         </Button>
       </FieldGroup>
     </form>
