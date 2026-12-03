@@ -21,6 +21,9 @@ CMD ["pnpm", "exec", "prisma", "migrate", "deploy"]
 
 # ---- Build ---------------------------------------------------------------
 FROM deps AS builder
+
+ARG SESSION_SECRET=build-only-placeholder-not-for-runtime
+
 COPY . .
 # NEXT_PUBLIC_* values are written into the JavaScript at build time.
 ARG NEXT_PUBLIC_SITE_URL
