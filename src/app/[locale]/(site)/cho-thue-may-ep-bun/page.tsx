@@ -6,16 +6,15 @@ import { Button } from "@/components/ui/button"
 import { JsonLd } from "@/components/seo/json-ld"
 import { FaqList } from "@/components/shared/faq-list"
 import { PageHeader, PageHeaderChip } from "@/components/shared/page-header"
-import { RentalCard } from "@/components/shared/rental-card"
 import { SpecTable } from "@/components/shared/spec-table"
 import { RentalForm } from "@/components/rental/rental-form"
+import { RentalList } from "@/components/rental/rental-list"
 import { siteConfig } from "@/config/site"
 import { getRentalMachines } from "@/features/products/queries"
 import { getTypedLocale } from "@/i18n/get-locale"
 import type { FaqItem } from "@/types/common"
 import { routes } from "@/lib/routes"
 import { createMetadata, faqJsonLd, serviceJsonLd } from "@/lib/seo"
-import { cn } from "@/lib/utils"
 
 const path = routes.rental()
 
@@ -33,7 +32,6 @@ export default async function RentalPage() {
   const tNav = await getTranslations("Nav")
   const locale = await getTypedLocale()
   const rentalMachines = await getRentalMachines(locale)
-  const availableCount = rentalMachines.filter((m) => m.rentalStatus === "AVAILABLE").length
 
   const steps = Array.from({ length: 4 }, (_, i) => ({
     title: t(`steps.${i}.title`),
@@ -48,10 +46,6 @@ export default async function RentalPage() {
     { question: t("faqDeposit"), answer: t("faqPlaceholderAnswer") },
     { question: t("faqPricing"), answer: t("faqPlaceholderAnswer") },
     { question: t("faqLiability"), answer: t("faqLiabilityAnswer") },
-  ]
-  const filterGroups = [
-    { legend: t("filterMachineType"), options: Array.from({ length: 4 }, (_, i) => t(`machineTypeOptions.${i}`)) },
-    { legend: t("filterStatus"), options: Array.from({ length: 2 }, (_, i) => t(`statusOptions.${i}`)) },
   ]
   const description = t("metaDescription")
 
@@ -122,78 +116,7 @@ export default async function RentalPage() {
           </ol>
         </section>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[260px_1fr] lg:items-start">
-          <aside className="hidden flex-col gap-5 lg:flex">
-            <section className="overflow-hidden rounded-lg border">
-              <h2 className="bg-brand-dark px-4.5 py-3 text-sm font-bold text-brand-dark-foreground">
-                {t("filterTitle")}
-              </h2>
-              <div className="flex flex-col gap-4.5 p-4.5">
-                {filterGroups.map((group) => (
-                  <fieldset key={group.legend} className="flex flex-col gap-2.5">
-                    <legend className="mb-1 font-bold text-brand-dark">{group.legend}</legend>
-                    {group.options.map((option) => (
-                      <label key={option} className="flex items-center gap-2.5 text-sm">
-                        <input type="checkbox" className="size-4.5 accent-primary" />
-                        {option}
-                      </label>
-                    ))}
-                  </fieldset>
-                ))}
-                <Button type="button" className="h-11">
-                  {t("filterSubmit")}
-                </Button>
-              </div>
-            </section>
-
-          </aside>
-
-          <section aria-labelledby="danh-sach" className="flex flex-col gap-4">
-            <div className="flex flex-col gap-2 border-b-2 border-primary pb-2.5">
-              <span className="flex items-center gap-2.5 text-xs font-extrabold tracking-[0.1em] text-primary uppercase">
-                <span aria-hidden className="h-0.75 w-7 rounded-full bg-primary" />
-                {t("listReadyEyebrow")}
-              </span>
-              <div className="flex flex-wrap items-end justify-between gap-2">
-                <h2 id="danh-sach" className="text-2xl font-bold md:text-[2rem]">
-                  {t("listTitle")}
-                </h2>
-                <span className="text-sm text-muted-foreground">
-                  {t("availableCount", { count: availableCount })}
-                </span>
-              </div>
-            </div>
-
-            <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 lg:hidden">
-              {[t("filterAll"), ...filterGroups.flatMap((g) => g.options)].map((option, index) => (
-                <button
-                  key={option}
-                  type="button"
-                  className={cn(
-                    "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap",
-                    index === 0
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "text-muted-foreground"
-                  )}
-                >
-                  {option}
-                </button>
-              ))}
-            </div>
-
-            {rentalMachines.length > 0 ? (
-              <ul className="flex flex-col gap-3 sm:grid sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
-                {rentalMachines.map((machine) => (
-                  <li key={machine.id}>
-                    <RentalCard machine={machine} />
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-sm text-muted-foreground">{t("noMachinesYet")}</p>
-            )}
-          </section>
-        </div>
+        <RentalList rentalMachines={rentalMachines} />
 
         <section aria-labelledby="dieu-kien" className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">

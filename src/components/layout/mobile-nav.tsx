@@ -147,7 +147,7 @@ export function MobileNav() {
         </nav>
 
         <div className="mt-auto flex flex-col gap-2 p-4">
-          <LanguageSwitcher variant="light" className="mb-1 justify-center gap-3" />
+          <LanguageSwitcher className="mb-1 justify-center gap-3" />
           <Button asChild size="lg" className="h-11">
             <a href={siteConfig.contact.hotlineHref}>
               <PhoneIcon data-icon="inline-start" />

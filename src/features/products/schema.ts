@@ -169,7 +169,12 @@ export type ProductSummary = {
 
 /** Rentable product as shown on /cho-thue-may-ep-bun. A machine under
  * maintenance is hidden from this page entirely (see getRentalMachines). */
-export type RentalMachine = ProductSummary & { id: string; rentalStatus: Exclude<RentalStatus, "MAINTENANCE"> }
+export type RentalMachine = ProductSummary & {
+  id: string
+  category: ProductCategoryCode
+  categoryName: string
+  rentalStatus: Exclude<RentalStatus, "MAINTENANCE">
+}
 
 /** Product page in one locale. */
 export type ProductDetail = Pick<Product, "id" | "category" | "createdAt" | "updatedAt"> & {

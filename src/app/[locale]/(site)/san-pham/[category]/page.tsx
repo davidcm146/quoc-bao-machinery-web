@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation"
 import { notFound } from "next/navigation"
-import { ArrowRightIcon, ChevronRightIcon, ListFilterIcon } from "lucide-react"
+import { ArrowRightIcon, ChevronRightIcon } from "lucide-react"
 import { getTranslations } from "next-intl/server"
 
 import { Button } from "@/components/ui/button"
@@ -94,7 +94,6 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
 
   const t = await getTranslations("CategoryPage")
   const tNav = await getTranslations("Nav")
-  const tSidebar = await getTranslations("CategorySidebar")
   const productCategoryNav = getProductCategoryNav(locale)
 
   const { intro, faqs } = await getCategoryContent(category)
@@ -109,7 +108,6 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
     page: currentPage,
     pageSize: PAGE_SIZE,
   })
-  const areaOptions = [tSidebar("areaOptions.0"), tSidebar("areaOptions.1"), tSidebar("areaOptions.2")]
   const sortOptions = [t("sortNewest"), t("sortPowerAscending")]
 
   return (
@@ -154,7 +152,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
 
       <div className="container-page grid grid-cols-1 gap-8 py-16 lg:grid-cols-[260px_1fr]">
         <div className="order-last lg:order-first">
-          <CategorySidebar activeHref={path} showFilter />
+          <CategorySidebar activeHref={path} />
         </div>
 
         <div className="flex flex-col gap-6">
@@ -171,42 +169,6 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
           </div>
 
           <div className="flex items-center gap-2.5 text-sm lg:hidden">
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button variant="outline" className="h-10 flex-1 gap-1.5 text-sm font-semibold">
-                  <ListFilterIcon className="size-4" aria-hidden />
-                  {tSidebar("filterTitle")}
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="bottom" className="max-h-[85vh] overflow-y-auto rounded-t-2xl">
-                <SheetHeader>
-                  <SheetTitle>{tSidebar("filterTitle")}</SheetTitle>
-                </SheetHeader>
-                <div className="flex flex-col gap-5 p-4 pt-0">
-                  <fieldset className="flex flex-col gap-2.5">
-                    <legend className="mb-1 font-bold text-brand-dark">{tSidebar("areaLegend")}</legend>
-                    {areaOptions.map((option) => (
-                      <label key={option} className="flex items-center gap-2.5 text-sm">
-                        <input type="checkbox" className="size-4 accent-primary" />
-                        {option}
-                      </label>
-                    ))}
-                  </fieldset>
-                  <fieldset className="flex flex-col gap-2.5">
-                    <legend className="mb-1 font-bold text-brand-dark">{tSidebar("operationLegend")}</legend>
-                    {[tSidebar("operationOptions.0"), tSidebar("operationOptions.1")].map((option) => (
-                      <label key={option} className="flex items-center gap-2.5 text-sm">
-                        <input type="checkbox" className="size-4 accent-primary" />
-                        {option}
-                      </label>
-                    ))}
-                  </fieldset>
-                  <Button type="button" className="h-11">
-                    {tSidebar("filterSubmit")}
-                  </Button>
-                </div>
-              </SheetContent>
-            </Sheet>
             <Sheet>
               <SheetTrigger asChild>
                 <Button variant="outline" className="h-10 flex-1 gap-1.5 text-sm font-semibold">

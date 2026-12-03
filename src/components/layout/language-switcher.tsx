@@ -8,6 +8,8 @@ import { routing } from "@/i18n/routing"
 import { cn } from "@/lib/utils"
 import type { Locale } from "@/types/i18n"
 
+const FLAG_BY_LOCALE: Record<Locale, string> = { vi: "🇻🇳", en: "🇬🇧" }
+
 /**
  * Switches between `/` (vi) and `/en/...`. Product, category and article URLs
  * carry a per-locale slug, so this can't just swap the `/en` prefix and keep
@@ -15,14 +17,7 @@ import type { Locale } from "@/types/i18n"
  * fallback listing page when the entity has no page in the target locale)
  * before navigating.
  */
-export function LanguageSwitcher({
-  className,
-  variant = "dark",
-}: {
-  className?: string
-  /** "dark" = sits on a dark bar (top-bar); "light" = sits on a white panel (mobile drawer). */
-  variant?: "dark" | "light"
-}) {
+export function LanguageSwitcher({ className }: { className?: string }) {
   const t = useTranslations("Common")
   const locale = useLocale()
   const pathname = usePathname()
@@ -55,18 +50,16 @@ export function LanguageSwitcher({
             key={candidate}
             type="button"
             title={t(`languageSwitcher.${candidate}`)}
+            aria-label={t(`languageSwitcher.${candidate}`)}
             aria-current={active ? "true" : undefined}
             disabled={pending !== null}
             onClick={() => switchTo(candidate)}
             className={cn(
-              "rounded px-1.5 py-0.5 text-xs font-extrabold uppercase disabled:opacity-60",
-              variant === "dark" &&
-                (active ? "bg-white/20 text-white" : "text-on-dark-muted hover:text-white"),
-              variant === "light" &&
-                (active ? "bg-accent text-primary" : "text-muted-foreground hover:text-brand-dark")
+              "rounded px-1 py-0.5 text-base leading-none disabled:opacity-60",
+              active ? "opacity-100" : "opacity-50 grayscale hover:opacity-80 hover:grayscale-0"
             )}
           >
-            {candidate}
+            <span aria-hidden>{FLAG_BY_LOCALE[candidate]}</span>
           </button>
         )
       })}

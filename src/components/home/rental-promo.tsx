@@ -50,7 +50,12 @@ export function RentalPromo() {
             </Button>
           </div>
         </div>
-        <ImagePlaceholder tone="dark" label={t("imageLabel")} className="h-78 w-full rounded-none" />
+        <ImagePlaceholder
+          tone="dark"
+          label={t("imageLabel")}
+          src="/brand/site/screw-press-cartridges.jpg"
+          className="h-78 w-full rounded-none lg:h-[400px]"
+        />
       </div>
     </section>
   )

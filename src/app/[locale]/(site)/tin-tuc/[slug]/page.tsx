@@ -110,7 +110,7 @@ export default async function ArticlePage({ params }: PageProps<"/[locale]/tin-t
                   <span className="w-5 shrink-0 text-lg font-extrabold text-primary">{index + 1}</span>
                   <Link
                     href={routes.article(item.slug)}
-                    className="text-sm leading-snug font-semibold hover:text-primary"
+                    className="text-sm leading-snug font-semibold no-underline hover:text-primary"
                   >
                     {item.title}
                   </Link>

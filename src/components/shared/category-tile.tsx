@@ -5,6 +5,8 @@ import {
   FlaskConicalIcon,
   type LucideIcon,
   MoveHorizontalIcon,
+  RectangleHorizontalIcon,
+  RowsIcon,
   SettingsIcon,
   SquareAsteriskIcon,
   TableIcon,
@@ -25,6 +27,8 @@ export const CATEGORY_ICON_BY_CODE: Record<string, LucideIcon> = {
   FINE_SCREEN: TableIcon,
   ANTI_ROTATION_SCREEN: FlaskConicalIcon,
   MANURE_SEPARATOR: FilterIcon,
+  RECTANGULAR_DAF: RectangleHorizontalIcon,
+  MECHANICAL_BAR_SCREEN: RowsIcon,
 }
 
 /** design-spec §4 "CategoryTile": icon in a tint square, name + product count. */

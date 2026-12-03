@@ -186,31 +186,6 @@
     }
   }
 
-  /* Hero slider progress bar + partner logo marquee */
-  @keyframes bar {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .animate-marquee {
-      animation: marquee 28s linear infinite;
-    }
-    .animate-marquee:hover {
-      animation-play-state: paused;
-    }
-  }
 }
 
 /* Shared page container: 1200px content width as in the mockups */

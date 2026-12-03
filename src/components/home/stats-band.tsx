@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl"
 import { AnimatedStat } from "@/components/shared/animated-stat"
 import { revealDelay } from "@/lib/reveal"
 
-const STAT_VALUES = ["9+", "216", "120+", "[xx] m²"]
+const STAT_VALUES = ["9+", "219", "120+", "400 m²"]
 
 export function StatsBand() {
   const t = useTranslations("StatsBand")

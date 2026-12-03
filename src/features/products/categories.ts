@@ -59,13 +59,18 @@ export const productCategoryDefinitions = [
     },
   },
   {
+    // "FINE_SCREEN" was named/described as a fine-mesh screen before the full company
+    // profile was available; the real product is a static (no motor, no moving parts)
+    // inclined screen — code kept as-is (see note on ANTI_ROTATION_SCREEN below), only
+    // the name/description were corrected. Slug unaffected: "tĩnh" and "tinh" both
+    // slugify to "tinh".
     code: "FINE_SCREEN",
     featured: false,
-    slug: { vi: "thiet-bi-luoc-rac-tinh", en: "fine-screen" },
-    name: { vi: "Thiết bị lược rác tinh", en: "Fine Screen" },
+    slug: { vi: "thiet-bi-luoc-rac-tinh", en: "static-screen" },
+    name: { vi: "Thiết bị lược rác tĩnh", en: "Static Screen" },
     description: {
-      vi: "Loại bỏ rác và sợi kích thước nhỏ ở đầu hệ thống, bảo vệ thiết bị phía sau.",
-      en: "Removes fine debris and fibres at the inlet to protect downstream equipment.",
+      vi: "Lược rác thô đầu hệ thống bằng song chắn tĩnh, không động cơ, gần như không tốn điện.",
+      en: "A static, motor-free inclined screen that removes coarse debris at the system inlet.",
     },
   },
   {
@@ -78,6 +83,26 @@ export const productCategoryDefinitions = [
     description: {
       vi: "Trống lưới quay liên tục, tách rác tinh lưu lượng lớn, tự làm sạch khi vận hành.",
       en: "A continuously rotating mesh drum that screens fine debris at high flow and self-cleans in operation.",
+    },
+  },
+  {
+    code: "RECTANGULAR_DAF",
+    featured: false,
+    slug: { vi: "thiet-bi-tuyen-noi-kieu-vuong", en: "rectangular-daf" },
+    name: { vi: "Thiết bị tuyển nổi kiểu vuông", en: "Rectangular DAF Tank" },
+    description: {
+      vi: "Bể tuyển nổi khí hòa tan dạng chữ nhật, thiết kế riêng theo công suất và mặt bằng từng công trình.",
+      en: "A rectangular dissolved-air flotation tank, engineered to each site's capacity and floor plan.",
+    },
+  },
+  {
+    code: "MECHANICAL_BAR_SCREEN",
+    featured: false,
+    slug: { vi: "may-luoc-rac-tho", en: "mechanical-bar-screen" },
+    name: { vi: "Máy lược rác thô", en: "Mechanical Bar Screen" },
+    description: {
+      vi: "Lược cào tự động bằng xích, lắp tại mương dẫn hoặc hố thu, giảm công nạo vét thủ công.",
+      en: "A chain-driven automatic rake bar screen for intake channels and sumps, cutting manual debris removal.",
     },
   },
   {

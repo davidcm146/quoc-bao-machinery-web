@@ -23,7 +23,9 @@ export function ImagePlaceholder({
     // TODO(images): swap for next/image once real photos are served from a known-size source (next.config.ts `images.domains`).
     return (
       <div className={cn("overflow-hidden rounded-md", className)}>
-        <img src={src} alt={label} className="size-full object-cover" />
+        {/* `draggable={false}`: browsers make `<img>` draggable by default, which otherwise
+            hijacks a mouse drag (e.g. the Hero's swipe gesture) into a native image-drag. */}
+        <img src={src} alt={label} draggable={false} className="size-full object-cover object-center" />
       </div>
     )
   }

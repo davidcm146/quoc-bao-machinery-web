@@ -2,11 +2,10 @@
   "About": {
     "photoLabel": "Ảnh văn phòng / đội ngũ",
     "sitePhotoLabel": "Ảnh máy tại công trình",
-    "videoLabel": "Xem video giới thiệu công ty",
     "yearsExperience": "năm kinh nghiệm sản xuất",
     "eyebrow": "Về chúng tôi",
     "title": "Đơn vị sản xuất và cung cấp máy ép bùn",
-    "description": "{name} thành lập năm 2017 tại TP. Hồ Chí Minh, có nhà xưởng riêng và đã thực hiện 216 hợp đồng cho hơn 120 khách hàng doanh nghiệp trên hơn 25 tỉnh, thành. Chúng tôi thiết kế, sản xuất và lắp đặt máy ép bùn trục vít đa đĩa, thiết bị tuyển nổi DAF cùng thiết bị cơ khí môi trường khác.",
+    "description": "{name} thành lập năm 2017 tại TP. Hồ Chí Minh, có nhà xưởng riêng và đã thực hiện 219 hợp đồng cho hơn 120 khách hàng doanh nghiệp trên hơn 25 tỉnh, thành. Chúng tôi thiết kế, sản xuất và lắp đặt máy ép bùn trục vít đa đĩa, thiết bị tuyển nổi DAF cùng thiết bị cơ khí môi trường khác.",
     "ctaAbout": "Về chúng tôi",
     "ctaCatalog": "Tải hồ sơ năng lực",
     "features": [
@@ -54,9 +53,7 @@
   },
   "PartnersMarquee": {
     "eyebrow": "Đối tác",
-    "title": "Khách hàng & đối tác tin dùng",
-    "partnerLogo": "Logo khách hàng {n}",
-    "certificates": ["Chứng nhận 1", "Chứng nhận 2", "Chứng nhận 3", "Giải thưởng"]
+    "title": "Khách hàng & đối tác tin dùng"
   },
   "ProcessSteps": {
     "eyebrow": "Quy trình",
@@ -134,7 +131,7 @@
       },
       {
         "title": "Kinh nghiệm thực tế",
-        "text": "216 hợp đồng từ 2017 đến nay; thiết bị đang vận hành tại nhà máy thủy sản, thực phẩm, sữa, dược phẩm, bao bì, chăn nuôi và trạm xử lý nước thải tập trung khu công nghiệp."
+        "text": "219 hợp đồng từ 2017 đến nay; thiết bị đang vận hành tại nhà máy thủy sản, thực phẩm, sữa, dược phẩm, bao bì, chăn nuôi và trạm xử lý nước thải tập trung khu công nghiệp."
       },
       {
         "title": "Đối tác của nhà thầu",
@@ -142,13 +139,35 @@
       },
       {
         "title": "Thuê trước – mua sau",
-        "text": "40 lượt cho thuê máy ép bùn, giúp khách hàng chạy thử trên bùn thực tế, xử lý sự cố bùn tồn mà không cần vốn đầu tư."
+        "text": "42 lượt cho thuê máy ép bùn, giúp khách hàng chạy thử trên bùn thực tế, xử lý sự cố bùn tồn mà không cần vốn đầu tư."
       },
       {
         "title": "Dịch vụ trọn vòng đời",
         "text": "Bảo hành 18 tháng, bảo trì trọn đời, kỹ thuật có mặt trong 48 giờ, sửa chữa – thay thế phụ kiện cả máy không do Quốc Bảo sản xuất."
       }
     ],
+    "worldValidationEyebrow": "Được kiểm chứng",
+    "worldValidationTitle": "Công nghệ ép bùn trục vít đa đĩa – đã được kiểm chứng trên thế giới",
+    "worldValidationIntro": "Máy ép bùn trục vít đa đĩa (còn gọi là máy ép bùn Volute) do Nhật Bản phát triển và đã được ứng dụng tại Nhật Bản, Philippines, Mỹ và nhiều quốc gia khác. Một số số liệu tham khảo từ tài liệu quốc tế:",
+    "worldValidationFacts": [
+      {
+        "title": "Vận hành từ năm 1995",
+        "text": "Nhà máy XLNT đô thị đầu tiên dùng công nghệ này (Shinma, Gunma, Nhật Bản) chạy liên tục 24/7, đạt khoảng 140.000 giờ vận hành (số liệu năm 2017)."
+      },
+      {
+        "title": "Không cần bể cô đặc",
+        "text": "Tách nước được bùn có nồng độ từ 0,03% đến 15%; tỷ lệ thu hồi chất rắn trên 99%."
+      },
+      {
+        "title": "Tiết kiệm năng lượng",
+        "text": "Tiêu thụ điện thấp hơn máy ly tâm và máy ép băng tải; thử nghiệm của JICA tại Cebu (Philippines) ghi nhận tiết kiệm khoảng 20% năng lượng so với thiết bị khác."
+      },
+      {
+        "title": "Điện năng thấp hơn nhiều lần",
+        "text": "Thử nghiệm tại 3 nhà máy của Orange County (Mỹ) cho thấy máy ép trục vít tiêu thụ 6–14 kWh/tấn, máy ly tâm 53–98 kWh/tấn; độ khô bánh bùn tương đương máy ly tâm."
+      }
+    ],
+    "worldValidationSource": "Nguồn tham khảo: B. LaPorte (Envirep), “Volute Dewatering Press as a New Technology”, 2017; JICA, Báo cáo tóm tắt khảo sát thí điểm thiết bị tách nước bùn bể phốt tại TP. Cebu, 2016; R. Gillette và cộng sự, PNCWA Webinar 2009; AMCON E-mail Magazine số 43, 2012; L. Moss, “Xu hướng trong tách nước bùn”, WEAT Webinar 2012. Số liệu mang tính tham khảo về công nghệ, không phải số liệu công trình của Quốc Bảo.",
     "milestonesEyebrow": "Hành trình",
     "milestonesTitle": "Các cột mốc phát triển",
     "milestones": [
@@ -177,7 +196,7 @@
     "factoryTitle": "Nhà xưởng và đội ngũ kỹ thuật",
     "factoryParagraph": "Thiết bị {name} được thiết kế và gia công tại xưởng cơ khí riêng, từ cắt – chấn – lốc – hàn Inox 304 đến lắp ráp, đấu nối tủ điện và chạy thử trước khi xuất xưởng.",
     "factoryPoints": [
-      "Diện tích nhà xưởng [xx] m²",
+      "Diện tích nhà xưởng 400 m²",
       "16 kỹ sư, công nhân lành nghề",
       "Giao hàng trong 30 ngày, 2 ngày nếu có sẵn hàng tại xưởng",
       "Kiểm tra chạy thử trước khi xuất xưởng"
@@ -192,8 +211,7 @@
     "leadersTitle": "Ban lãnh đạo",
     "portraitLabel": "Ảnh chân dung",
     "partnersEyebrow": "Đối tác",
-    "partnersTitle": "Chứng nhận và khách hàng tiêu biểu",
-    "certificates": ["Chứng nhận 1", "Chứng nhận 2", "Chứng nhận 3", "Giải thưởng 1", "Giải thưởng 2"],
+    "partnersTitle": "Khách hàng tiêu biểu",
     "closingCtaTitle": "Cùng tìm giải pháp ép bùn phù hợp cho nhà máy của bạn",
     "closingCtaDescription": "Khảo sát miễn phí, báo giá trong ngày.",
     "closingCtaContact": "Liên hệ tư vấn"
@@ -224,13 +242,7 @@
     }
   },
   "CategorySidebar": {
-    "categoriesLabel": "Danh mục sản phẩm",
-    "filterTitle": "Bộ lọc",
-    "areaLegend": "Diện tích lọc",
-    "areaOptions": ["Dưới 20 m²", "20 - 60 m²", "Trên 60 m²"],
-    "operationLegend": "Vận hành",
-    "operationOptions": ["Thủy lực tay", "Tự động"],
-    "filterSubmit": "Lọc sản phẩm"
+    "categoriesLabel": "Danh mục sản phẩm"
   },
   "CategoryPage": {
     "introPlaceholder": "[Đoạn giới thiệu 2-3 câu có từ khóa chính.]",
@@ -379,10 +391,9 @@
     ],
     "filterTitle": "Lọc máy cho thuê",
     "filterMachineType": "Loại máy",
-    "machineTypeOptions": ["Máy ép bùn khung bản", "Máy ép bùn băng tải", "Máy ép bùn trục vít", "Thiết bị đi kèm"],
     "filterStatus": "Tình trạng",
     "statusOptions": ["Sẵn sàng cho thuê", "Đang cho thuê"],
-    "filterSubmit": "Lọc máy",
+    "filterClear": "Xóa lọc",
     "filterAll": "Tất cả",
     "urgentTitle": "Cần máy gấp?",
     "urgentCallNow": "Gọi ngay: {phone}",
@@ -390,6 +401,7 @@
     "listTitle": "Máy cho thuê",
     "availableCount": "{count} máy sẵn sàng",
     "noMachinesYet": "Chưa có máy nào cho thuê.",
+    "noMachinesMatchFilter": "Không có máy phù hợp với bộ lọc đã chọn.",
     "conditionsEyebrow": "Điều kiện",
     "conditionsTitle": "Điều kiện thuê",
     "conditions": [
@@ -605,6 +617,8 @@
   "Hero": {
     "ariaLabel": "Giới thiệu nổi bật",
     "slideLabel": "Slide {n}",
+    "prevSlideLabel": "Slide trước",
+    "nextSlideLabel": "Slide tiếp theo",
     "slides": [
       {
         "tag": "GIẢI PHÁP XỬ LÝ BÙN THẢI TRỌN GÓI",

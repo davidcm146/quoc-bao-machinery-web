@@ -1,17 +1,9 @@
 import { Link } from "@/i18n/navigation"
-import {
-  ArrowRightIcon,
-  CalendarIcon,
-  DownloadIcon,
-  PlayIcon,
-  SettingsIcon,
-  TruckIcon,
-  WrenchIcon,
-} from "lucide-react"
+import { ArrowRightIcon, CalendarIcon, DownloadIcon, SettingsIcon, TruckIcon, WrenchIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 
 import { Button } from "@/components/ui/button"
-import { ImagePlaceholder } from "@/components/shared/image-placeholder"
+import { StackedPhotos } from "@/components/shared/stacked-photos"
 import { siteConfig } from "@/config/site"
 
 const FEATURE_ICONS = [SettingsIcon, TruckIcon, WrenchIcon, CalendarIcon]
@@ -31,18 +23,12 @@ export function AboutSection() {
       className="container-page grid gap-10 py-14 md:py-20 lg:grid-cols-2"
     >
       <div data-reveal className="relative">
-        <ImagePlaceholder label={t("photoLabel")} className="aspect-[4/3] w-full" />
-        <ImagePlaceholder
-          label={t("sitePhotoLabel")}
-          className="absolute -right-4 -bottom-6 aspect-[4/3] w-2/3 rounded-xl ring-4 ring-background md:-right-8"
+        <StackedPhotos
+          photos={[
+            { label: t("photoLabel"), src: "/brand/site/cnc-laser-cutting.jpg" },
+            { label: t("sitePhotoLabel"), src: "/brand/site/crane-lifting-tank-site.jpg" },
+          ]}
         />
-        <button
-          type="button"
-          aria-label={t("videoLabel")}
-          className="absolute top-1/4 left-1/4 flex size-14 items-center justify-center rounded-full bg-gold text-gold-foreground shadow-lg"
-        >
-          <PlayIcon className="size-5 fill-current" aria-hidden />
-        </button>
         <div className="absolute -bottom-5 -left-5 flex size-24 items-center justify-center rounded-full bg-primary">
           {/* Only the dashed ring spins — the text inside stays upright and readable */}
           <span

@@ -2,11 +2,10 @@
   "About": {
     "photoLabel": "Office / team photo",
     "sitePhotoLabel": "Equipment on-site photo",
-    "videoLabel": "Watch company introduction video",
     "yearsExperience": "years of manufacturing experience",
     "eyebrow": "About us",
     "title": "Sludge dewatering equipment manufacturer & supplier",
-    "description": "{name} was founded in 2017 in Ho Chi Minh City, operates its own workshop and has completed 216 contracts for over 120 corporate customers across more than 25 provinces. We design, manufacture and install multi-disc screw press dewaterers, DAF flotation units and other environmental equipment.",
+    "description": "{name} was founded in 2017 in Ho Chi Minh City, operates its own workshop and has completed 219 contracts for over 120 corporate customers across more than 25 provinces. We design, manufacture and install multi-disc screw press dewaterers, DAF flotation units and other environmental equipment.",
     "ctaAbout": "About us",
     "ctaCatalog": "Download company profile",
     "features": [
@@ -54,9 +53,7 @@
   },
   "PartnersMarquee": {
     "eyebrow": "Partners",
-    "title": "Trusted Customers & Partners",
-    "partnerLogo": "Customer logo {n}",
-    "certificates": ["Certificate 1", "Certificate 2", "Certificate 3", "Award"]
+    "title": "Trusted Customers & Partners"
   },
   "ProcessSteps": {
     "eyebrow": "Process",
@@ -134,7 +131,7 @@
       },
       {
         "title": "Real-world experience",
-        "text": "216 contracts since 2017; our equipment is running at seafood, food, dairy, pharmaceutical and packaging plants, livestock farms, and centralized industrial-park treatment stations."
+        "text": "219 contracts since 2017; our equipment is running at seafood, food, dairy, pharmaceutical and packaging plants, livestock farms, and centralized industrial-park treatment stations."
       },
       {
         "title": "Trusted by contractors",
@@ -142,13 +139,35 @@
       },
       {
         "title": "Rent first, buy later",
-        "text": "40 sludge press rentals let customers trial the machine on their own sludge and clear a backlog before committing to a purchase."
+        "text": "42 sludge press rentals let customers trial the machine on their own sludge and clear a backlog before committing to a purchase."
       },
       {
         "title": "Lifetime service",
         "text": "18-month warranty, lifetime maintenance, technicians on-site within 48 hours, and repairs/parts even for machines Quoc Bao didn't build."
       }
     ],
+    "worldValidationEyebrow": "Proven Technology",
+    "worldValidationTitle": "Multi-Disc Screw Press Technology – Proven Worldwide",
+    "worldValidationIntro": "The multi-disc screw press (also known as the Volute dewatering press) was developed in Japan and has since been adopted in Japan, the Philippines, the US and other countries. Some reference figures from international sources:",
+    "worldValidationFacts": [
+      {
+        "title": "In operation since 1995",
+        "text": "The first municipal wastewater plant to use this technology (Shinma, Gunma, Japan) has run continuously 24/7, reaching about 140,000 operating hours (2017 figures)."
+      },
+      {
+        "title": "No thickening tank needed",
+        "text": "Dewaters sludge at concentrations from 0.03% to 15%; solids recovery above 99%."
+      },
+      {
+        "title": "Energy efficient",
+        "text": "Lower power use than centrifuges and belt filter presses; a JICA pilot test in Cebu (Philippines) recorded about 20% energy savings versus other equipment."
+      },
+      {
+        "title": "Far lower power draw",
+        "text": "Tests at 3 Orange County (US) plants found screw presses use 6–14 kWh/ton versus 53–98 kWh/ton for centrifuges, with comparable cake dryness."
+      }
+    ],
+    "worldValidationSource": "Sources: B. LaPorte (Envirep), “Volute Dewatering Press as a New Technology”, 2017; JICA, summary report on a septage dewatering pilot in Cebu City, 2016; R. Gillette et al., PNCWA Webinar 2009; AMCON E-mail Magazine No. 43, 2012; L. Moss, “Trends in Sludge Dewatering”, WEAT Webinar 2012. These figures are industry reference data, not Quoc Bao's own project results.",
     "milestonesEyebrow": "Journey",
     "milestonesTitle": "Development Milestones",
     "milestones": [
@@ -177,7 +196,7 @@
     "factoryTitle": "Workshop & Technical Team",
     "factoryParagraph": "{name} equipment is designed and fabricated in our own workshop, from cutting, bending, rolling and welding 304 stainless steel to assembly, electrical cabinet wiring and test runs before shipment.",
     "factoryPoints": [
-      "Workshop floor area [xx] m²",
+      "Workshop floor area 400 m²",
       "16 skilled engineers and workers",
       "Delivery within 30 days, 2 days if in stock",
       "Test run inspection before shipment"
@@ -192,8 +211,7 @@
     "leadersTitle": "Leadership",
     "portraitLabel": "Portrait photo",
     "partnersEyebrow": "Partners",
-    "partnersTitle": "Certifications & Featured Customers",
-    "certificates": ["Certificate 1", "Certificate 2", "Certificate 3", "Award 1", "Award 2"],
+    "partnersTitle": "Featured Customers",
     "closingCtaTitle": "Let's find the right sludge press solution for your plant",
     "closingCtaDescription": "Free site survey, same-day quote.",
     "closingCtaContact": "Contact us"
@@ -224,13 +242,7 @@
     }
   },
   "CategorySidebar": {
-    "categoriesLabel": "Product Categories",
-    "filterTitle": "Filters",
-    "areaLegend": "Filter area",
-    "areaOptions": ["Under 20 m²", "20 - 60 m²", "Over 60 m²"],
-    "operationLegend": "Operation",
-    "operationOptions": ["Manual hydraulic", "Automatic"],
-    "filterSubmit": "Filter products"
+    "categoriesLabel": "Product Categories"
   },
   "CategoryPage": {
     "introPlaceholder": "[A 2-3 sentence intro with the primary keyword.]",
@@ -379,10 +391,9 @@
     ],
     "filterTitle": "Filter Rental Equipment",
     "filterMachineType": "Machine Type",
-    "machineTypeOptions": ["Plate-and-Frame Press", "Belt Press", "Screw Press", "Accessory Equipment"],
     "filterStatus": "Status",
     "statusOptions": ["Available for Rent", "Currently Rented"],
-    "filterSubmit": "Filter Equipment",
+    "filterClear": "Clear filters",
     "filterAll": "All",
     "urgentTitle": "Need a machine urgently?",
     "urgentCallNow": "Call now: {phone}",
@@ -390,6 +401,7 @@
     "listTitle": "Rental Equipment",
     "availableCount": "{count} machines available",
     "noMachinesYet": "No machines available for rent yet.",
+    "noMachinesMatchFilter": "No machines match the selected filters.",
     "conditionsEyebrow": "Conditions",
     "conditionsTitle": "Rental Conditions",
     "conditions": [
@@ -605,6 +617,8 @@
   "Hero": {
     "ariaLabel": "Featured highlights",
     "slideLabel": "Slide {n}",
+    "prevSlideLabel": "Previous slide",
+    "nextSlideLabel": "Next slide",
     "slides": [
       {
         "tag": "FULL-SERVICE SLUDGE TREATMENT SOLUTIONS",

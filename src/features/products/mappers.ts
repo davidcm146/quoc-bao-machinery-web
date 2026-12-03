@@ -189,6 +189,8 @@ export function toRentalMachine(row: RentalMachineRow, locale: Locale): RentalMa
   return {
     id: row.id.toString(),
     ...page,
+    category: category.code,
+    categoryName: category.name[locale],
     categorySlug: category.slug[locale],
     image: mainImageView(row.images, locale),
     rentalStatus: row.rentalStatus as RentalMachine["rentalStatus"],

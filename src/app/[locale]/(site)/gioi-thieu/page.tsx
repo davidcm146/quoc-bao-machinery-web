@@ -1,9 +1,12 @@
 import { Link } from "@/i18n/navigation"
 import {
+  BatteryChargingIcon,
+  CalendarIcon,
   CheckIcon,
   DownloadIcon,
   EyeIcon,
   FactoryIcon,
+  FilterIcon,
   FlagIcon,
   HandshakeIcon,
   KeyRoundIcon,
@@ -11,20 +14,35 @@ import {
   ShieldCheckIcon,
   StarIcon,
   TrophyIcon,
+  ZapIcon,
 } from "lucide-react"
 import { getTranslations } from "next-intl/server"
 
 import { Button } from "@/components/ui/button"
+import { CustomerLogoCard } from "@/components/shared/customer-logo-card"
 import { ImagePlaceholder } from "@/components/shared/image-placeholder"
+import { Marquee } from "@/components/shared/marquee"
 import { PageHeader } from "@/components/shared/page-header"
+import { StackedPhotos } from "@/components/shared/stacked-photos"
 import { siteConfig } from "@/config/site"
 import { createMetadata } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
-const STAT_VALUES = ["9+", "216", "120+", "[xx] m²"]
+const STAT_VALUES = ["9+", "219", "120+", "400 m²"]
 const ORIENTATION_ICONS = [EyeIcon, FlagIcon, StarIcon]
 const MILESTONE_YEARS = ["2017", "2018", "2019", "2020", "2026"]
 const STRENGTH_ICONS = [FactoryIcon, TrophyIcon, HandshakeIcon, KeyRoundIcon, ShieldCheckIcon]
+const WORLD_VALIDATION_ICONS = [CalendarIcon, FilterIcon, BatteryChargingIcon, ZapIcon]
+/** Real workshop photos for `factoryGallery` (messages/*.json), in the same order as its labels.
+ * Two of these repeat the Hero/rental-promo images at thumbnail size — there weren't enough
+ * distinct real photos in the company profile to give every slot sitewide a unique one. */
+const FACTORY_GALLERY_IMAGES = [
+  "/brand/site/lathe-machining.jpg",
+  "/brand/site/press-brake-komatsu.jpg",
+  "/brand/site/delivery-truck-crane.jpg",
+  "/brand/site/finished-screw-press.jpg",
+  "/brand/site/shipping-delivery.jpg",
+]
 
 /** Not translated: proper names/roles stay the same across locales. */
 const leaders = [
@@ -32,44 +50,45 @@ const leaders = [
   { name: "Mai Thị Hoàng My", role: "Kỹ sư Môi trường – Phòng Kỹ thuật" },
   { name: "Đặng Trần Duy", role: "Quản đốc xưởng, Kỹ sư Cơ khí" },
 ]
-const customerLogos = [
+/** `logo` is a real logo file under /public/brand/customers; others still fall back to a text placeholder. */
+const customerLogos: { name: string; logo?: string }[] = [
   // Nhà máy sản xuất
-  "Mỹ phẩm LG Vina",
-  "Sữa Đà Lạt",
-  "Cadovimex II",
-  "XNK Thủy sản Cửu Long",
-  "XNK Sa Giang",
-  "Tasifish",
-  "Vinafish",
-  "Baseafood",
-  "B'LAOFOOD",
-  "Meatdeli Sài Gòn",
-  "Thực phẩm Cánh Đồng Việt",
-  "Dược phẩm Tam Long",
-  "CPV Food Bình Phước",
-  "Phụ liệu may VinaZip",
+  { name: "Mỹ phẩm LG Vina", logo: "/brand/customers/lg-vina.jpg" },
+  { name: "Sữa Đà Lạt" },
+  { name: "Cadovimex II" },
+  { name: "XNK Thủy sản Cửu Long" },
+  { name: "XNK Sa Giang" },
+  { name: "Tasifish" },
+  { name: "Vinafish" },
+  { name: "Baseafood" },
+  { name: "B'LAOFOOD" },
+  { name: "Meatdeli Sài Gòn" },
+  { name: "Thực phẩm Cánh Đồng Việt" },
+  { name: "Dược phẩm Tam Long" },
+  { name: "CPV Food Bình Phước" },
+  { name: "Phụ liệu may VinaZip" },
   // Cấp nước, hạ tầng
-  "CP Cấp nước Thừa Thiên Huế",
-  "CP Nước sạch Thanh Hà",
-  "CP Đầu tư Tân Đức (KCN Tân Đức)",
-  "DV Môi trường Đô thị Hòa Bình",
+  { name: "CP Cấp nước Thừa Thiên Huế", logo: "/brand/customers/cap-nuoc-thua-thien-hue.png" },
+  { name: "CP Nước sạch Thanh Hà" },
+  { name: "CP Đầu tư Tân Đức (KCN Tân Đức)" },
+  { name: "DV Môi trường Đô thị Hòa Bình" },
   // Nhà thầu môi trường
-  "Môi trường & Phát triển Hoàng Long",
-  "Văn Lang",
-  "Xây dựng – Môi trường An Anh",
-  "SaCoTec",
-  "Nam Việt Á",
-  "M&A",
-  "Mê Kông Xanh",
-  "Panaco",
-  "Nakagawa Việt Nam",
-  "Polygreen",
-  "Envico",
-  "Senco",
+  { name: "Môi trường & Phát triển Hoàng Long" },
+  { name: "Văn Lang", logo: "/brand/customers/van-lang.jpg" },
+  { name: "Xây dựng – Môi trường An Anh", logo: "/brand/customers/an-anh.jpg" },
+  { name: "SaCoTec" },
+  { name: "Nam Việt Á" },
+  { name: "M&A" },
+  { name: "Mê Kông Xanh" },
+  { name: "Panaco" },
+  { name: "Nakagawa Việt Nam" },
+  { name: "Polygreen" },
+  { name: "Envico" },
+  { name: "Senco" },
   // Chăn nuôi
-  "Chăn nuôi Thuận Duyên Một",
-  "Chăn nuôi Lâm Phát",
-  "Chăn nuôi Trường Sơn",
+  { name: "Chăn nuôi Thuận Duyên Một" },
+  { name: "Chăn nuôi Lâm Phát" },
+  { name: "Chăn nuôi Trường Sơn" },
 ]
 
 export async function generateMetadata() {
@@ -97,6 +116,11 @@ export default async function AboutPage() {
     title: t(`strengths.${i}.title`),
     text: t(`strengths.${i}.text`),
   }))
+  const worldValidationFacts = WORLD_VALIDATION_ICONS.map((icon, i) => ({
+    icon,
+    title: t(`worldValidationFacts.${i}.title`),
+    text: t(`worldValidationFacts.${i}.text`),
+  }))
   const milestones = MILESTONE_YEARS.map((year, i) => ({
     year,
     title: i === 0 ? t(`milestones.${i}.title`, { name: siteConfig.name }) : t(`milestones.${i}.title`),
@@ -104,7 +128,6 @@ export default async function AboutPage() {
   }))
   const factoryPoints = Array.from({ length: 4 }, (_, i) => t(`factoryPoints.${i}`))
   const factoryGallery = Array.from({ length: 5 }, (_, i) => t(`factoryGallery.${i}`))
-  const certificates = Array.from({ length: 5 }, (_, i) => t(`certificates.${i}`))
 
   return (
     <>
@@ -158,10 +181,11 @@ export default async function AboutPage() {
 
         <section aria-labelledby="story-title" className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <div className="relative">
-            <ImagePlaceholder label={t("officePhotoLabel")} className="aspect-[4/3] w-full" />
-            <ImagePlaceholder
-              label={t("sitePhotoLabel")}
-              className="absolute -right-4 -bottom-6 aspect-[4/3] w-2/3 rounded-xl ring-4 ring-background md:-right-8"
+            <StackedPhotos
+              photos={[
+                { label: t("officePhotoLabel"), src: "/brand/site/factory-exterior.jpg" },
+                { label: t("sitePhotoLabel"), src: "/brand/site/daf-scraper-assembly.jpg" },
+              ]}
             />
             <span className="absolute -top-4 -right-4 flex flex-col items-center justify-center rounded-xl bg-gold px-4 py-2.5 text-center text-gold-foreground shadow-md">
               <span className="text-base font-extrabold">2017</span>
@@ -238,6 +262,34 @@ export default async function AboutPage() {
           </ul>
         </section>
 
+        <section
+          aria-labelledby="world-validation-title"
+          className="-mx-4 flex flex-col gap-6 bg-[#F4FAF6] px-4 py-14 sm:-mx-6 sm:px-6 lg:rounded-3xl lg:px-14"
+        >
+          <div className="flex flex-col gap-2">
+            <span className="flex items-center gap-2.5 text-xs font-extrabold tracking-[0.1em] text-primary uppercase">
+              <span aria-hidden className="h-0.75 w-7 rounded-full bg-primary" />
+              {t("worldValidationEyebrow")}
+            </span>
+            <h2 id="world-validation-title" className="text-2xl font-bold md:text-[2rem]">
+              {t("worldValidationTitle")}
+            </h2>
+            <p className="max-w-3xl text-muted-foreground">{t("worldValidationIntro")}</p>
+          </div>
+          <ul className="grid gap-5 sm:grid-cols-2">
+            {worldValidationFacts.map(({ icon: Icon, title, text }, index) => (
+              <li key={index} className="flex flex-col gap-3 rounded-xl border bg-card p-6">
+                <span className="flex size-11 items-center justify-center rounded-lg bg-accent text-primary">
+                  <Icon className="size-5" aria-hidden />
+                </span>
+                <h3 className="text-lg font-bold">{title}</h3>
+                <p className="text-sm text-muted-foreground">{text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="text-xs text-muted-foreground italic">{t("worldValidationSource")}</p>
+        </section>
+
         <section aria-labelledby="milestones-title" className="flex flex-col gap-10">
           <div className="flex flex-col gap-2">
             <span className="flex items-center gap-2.5 text-xs font-extrabold tracking-[0.1em] text-primary uppercase">
@@ -297,12 +349,18 @@ export default async function AboutPage() {
             </ul>
           </div>
           <div className="order-first grid grid-cols-2 gap-3 lg:order-none">
-            <ImagePlaceholder tone="dark" label={t("factoryOverviewLabel")} className="col-span-2 aspect-video" />
+            <ImagePlaceholder
+              tone="dark"
+              label={t("factoryOverviewLabel")}
+              src="/brand/site/workshop-fabrication.jpg"
+              className="col-span-2 aspect-video"
+            />
             {factoryGallery.map((label, index) => (
               <ImagePlaceholder
                 key={index}
                 tone="dark"
                 label={label}
+                src={FACTORY_GALLERY_IMAGES[index]}
                 className={cn("aspect-[4/3]", index >= 2 && "hidden lg:block")}
               />
             ))}
@@ -371,32 +429,11 @@ export default async function AboutPage() {
               {t("partnersTitle")}
             </h2>
           </div>
-          <ul className="flex flex-wrap gap-3">
-            {certificates.map((cert, index) => (
-              <li key={index}>
-                <ImagePlaceholder label={cert} className="h-20 w-24 text-[11px]" />
-              </li>
+          <Marquee className="overflow-hidden" trackClassName="gap-5" fadeEdgeColor="#F4FAF6">
+            {[...customerLogos, ...customerLogos].map((customer, index) => (
+              <CustomerLogoCard key={`${customer.name}-${index}`} name={customer.name} logo={customer.logo} />
             ))}
-          </ul>
-          <div className="relative overflow-hidden">
-            <div
-              aria-hidden
-              className="absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#F4FAF6] to-transparent"
-            />
-            <div
-              aria-hidden
-              className="absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#F4FAF6] to-transparent"
-            />
-            <div className="animate-marquee flex w-max gap-4">
-              {[...customerLogos, ...customerLogos].map((logo, index) => (
-                <ImagePlaceholder
-                  key={`${logo}-${index}`}
-                  label={logo}
-                  className="h-21 w-42.5 shrink-0 text-[11px] [&>span]:hidden"
-                />
-              ))}
-            </div>
-          </div>
+          </Marquee>
         </section>
 
         <section className="flex flex-col items-center gap-6 rounded-2xl bg-primary p-8 text-center text-primary-foreground md:flex-row md:items-center md:justify-between md:p-12 md:text-left">

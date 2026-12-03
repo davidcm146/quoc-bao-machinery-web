@@ -1,15 +1,23 @@
 import { useTranslations } from "next-intl"
 
-import { ImagePlaceholder } from "@/components/shared/image-placeholder"
+import { CustomerLogoCard } from "@/components/shared/customer-logo-card"
+import { Marquee } from "@/components/shared/marquee"
 
-const PARTNER_COUNT = 6
-const CERTIFICATE_COUNT = 4
+/*
+ * Only the customers with a real logo file go in this short homepage strip — mixing
+ * real logos with blank placeholder cards looked inconsistent ("to cái nhỏ"). The full
+ * named list (including customers with no logo yet) is on the About page instead.
+ */
+const PARTNERS: { name: string; logo: string }[] = [
+  { name: "Mỹ phẩm LG Vina", logo: "/brand/customers/lg-vina.jpg" },
+  { name: "CP Cấp nước Thừa Thiên Huế", logo: "/brand/customers/cap-nuoc-thua-thien-hue.png" },
+  { name: "Văn Lang", logo: "/brand/customers/van-lang.jpg" },
+  { name: "Xây dựng – Môi trường An Anh", logo: "/brand/customers/an-anh.jpg" },
+]
 
-/** Logo marquee (design-spec ".mq", paused on hover) + certificate strip. */
+/** Logo marquee (design-spec ".mq", paused on hover). */
 export function PartnersMarquee() {
   const t = useTranslations("PartnersMarquee")
-  const partners = Array.from({ length: PARTNER_COUNT }, (_, i) => t("partnerLogo", { n: i + 1 }))
-  const certificates = Array.from({ length: CERTIFICATE_COUNT }, (_, i) => t(`certificates.${i}`))
 
   return (
     <section aria-labelledby="partners-title" className="bg-surface py-14 md:py-20">
@@ -24,28 +32,11 @@ export function PartnersMarquee() {
           </h2>
         </div>
 
-        <div className="overflow-hidden">
-          <div className="animate-marquee flex w-max gap-10">
-            {[...partners, ...partners].map((label, index) => (
-              <ImagePlaceholder
-                key={index}
-                label={label}
-                className="h-14 w-36 shrink-0 text-[11px] [&>span]:hidden"
-              />
-            ))}
-          </div>
-        </div>
-
-        <ul className="flex flex-wrap gap-2.5">
-          {certificates.map((cert, index) => (
-            <li
-              key={index}
-              className="rounded-full border border-primary/30 bg-accent px-3.5 py-1.5 text-sm font-semibold text-primary"
-            >
-              [{cert}]
-            </li>
+        <Marquee className="overflow-hidden" trackClassName="gap-5">
+          {[...PARTNERS, ...PARTNERS].map((partner, index) => (
+            <CustomerLogoCard key={`${partner.name}-${index}`} name={partner.name} logo={partner.logo} />
           ))}
-        </ul>
+        </Marquee>
       </div>
     </section>
   )
