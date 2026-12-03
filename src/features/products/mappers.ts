@@ -1,10 +1,3 @@
-/*
- * Database row → entity / read models from ./schema, for products.
- * Converts storage details into app shapes (bigint id → string, JSONB → parsed
- * with zod, `_vi` / `_en` columns → one locale), so components never see Prisma types.
- * Each read model has a `…Select` (the columns its query fetches) next to its mapper,
- * so the two cannot drift apart.
- */
 import { z } from "zod"
 
 import type { Prisma, Product as ProductRow } from "@/generated/prisma/client"
@@ -23,15 +16,11 @@ import type {
   RentalMachine,
 } from "./schema"
 
-/** Bad JSON in the database must not break a page: fall back to no FAQs. */
 const faqsSchema = z.array(faqItemSchema).catch([])
 
-/** The English page exists only when it has both a name and a slug. */
 function hasEnglishPage(row: { nameEn: string | null; slugEn: string | null }): boolean {
   return Boolean(row.nameEn && row.slugEn)
 }
-
-/** Slug and name in `locale`, or null when the product has no page there. */
 function pageIn(
   row: { nameVi: string; nameEn: string | null; slugVi: string; slugEn: string | null },
   locale: Locale
@@ -45,11 +34,9 @@ function pageIn(
 
 /* ---- Admin ---------------------------------------------------------- */
 
-/** Full entity: edit form, audit snapshots. */
 export function toProduct(row: ProductRow): Product {
   return {
     id: row.id.toString(),
-    // VARCHAR column: validated on write by productInputSchema, so the cast is safe.
     category: row.category as Product["category"],
     nameVi: row.nameVi,
     nameEn: row.nameEn,
@@ -105,7 +92,6 @@ export function toProductListItem(row: ProductListItemRow): ProductListItem {
   }
 }
 
-/** Validated form data → columns for create/update. */
 export function toProductWriteData(data: ProductInputData) {
   return {
     category: data.category,
@@ -125,8 +111,6 @@ export function toProductWriteData(data: ProductInputData) {
     rentalStatus: data.rentalStatus,
   } satisfies Prisma.ProductCreateInput
 }
-
-/* ---- Public: one locale, null when the product has no page in it ----- */
 
 export const productSummarySelect = {
   category: true,
