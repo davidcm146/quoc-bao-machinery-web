@@ -9,6 +9,11 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
+  // Self-contained server in .next/standalone for the Docker image (see Dockerfile).
+  output: "standalone",
+  // Changes on every deploy: a visitor still on the previous version gets a full
+  // reload instead of a broken client-side navigation.
+  deploymentId: process.env.DEPLOYMENT_ID || undefined,
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
