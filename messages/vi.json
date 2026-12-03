@@ -1,0 +1,693 @@
+{
+  "About": {
+    "photoLabel": "Ảnh văn phòng / đội ngũ",
+    "sitePhotoLabel": "Ảnh máy tại công trình",
+    "yearsExperience": "năm kinh nghiệm sản xuất",
+    "eyebrow": "Về chúng tôi",
+    "title": "Đơn vị sản xuất và cung cấp máy ép bùn",
+    "description": "{name} thành lập năm 2017 tại TP. Hồ Chí Minh, có nhà xưởng riêng và đã thực hiện 219 hợp đồng cho hơn 120 khách hàng doanh nghiệp trên hơn 25 tỉnh, thành. Chúng tôi thiết kế, sản xuất và lắp đặt máy ép bùn trục vít đa đĩa, thiết bị tuyển nổi DAF cùng thiết bị cơ khí môi trường khác.",
+    "ctaAbout": "Về chúng tôi",
+    "ctaCatalog": "Tải hồ sơ năng lực",
+    "features": [
+      { "title": "Sản xuất máy ép bùn", "text": "Khung bản, băng tải, trục vít" },
+      { "title": "Lắp đặt, chạy thử", "text": "Tận nơi trên toàn quốc" },
+      { "title": "Bảo trì, sửa chữa", "text": "Linh kiện, vải lọc sẵn kho" },
+      { "title": "Cho thuê máy", "text": "Theo ngày hoặc theo dự án" }
+    ]
+  },
+  "StatsBand": {
+    "ariaLabel": "Con số nổi bật",
+    "labels": ["Năm kinh nghiệm", "Dự án đã thực hiện", "Khách hàng doanh nghiệp", "Diện tích nhà xưởng"]
+  },
+  "FeaturedProducts": {
+    "eyebrow": "Sản phẩm",
+    "title": "Sản phẩm nổi bật",
+    "viewAllProducts": "Xem tất cả sản phẩm",
+    "mostChosen": "Thiết bị được chọn nhiều nhất",
+    "viewAllInCategory": "Xem tất cả {category}"
+  },
+  "RentalPromo": {
+    "eyebrow": "Dịch vụ",
+    "title": "Cho thuê máy ép bùn",
+    "description": "Thuê máy ép bùn và thiết bị đi kèm cho giai đoạn nạo vét, sự cố hệ thống hoặc công trình ngắn hạn.",
+    "benefits": ["Khung bản, băng tải, trục vít", "Thời gian thuê linh hoạt", "Hỗ trợ kỹ thuật trong thời gian thuê"],
+    "ctaView": "Xem máy cho thuê",
+    "ctaRequest": "Gửi yêu cầu thuê",
+    "imageLabel": "Ảnh máy cho thuê tại công trình"
+  },
+  "IndustriesGrid": {
+    "eyebrow": "Dự án",
+    "title": "Dự án theo ngành",
+    "viewAll": "Xem tất cả dự án",
+    "imageLabel": "Ảnh ngành",
+    "industries": [
+      "Thực phẩm, đồ uống",
+      "Cao su",
+      "Nước cấp, nước thải đô thị",
+      "Chăn nuôi, giết mổ",
+      "Dệt nhuộm",
+      "Giấy, in ấn",
+      "Hóa chất, mỹ phẩm",
+      "Khu công nghiệp"
+    ]
+  },
+  "PartnersMarquee": {
+    "eyebrow": "Đối tác",
+    "title": "Khách hàng & đối tác tin dùng"
+  },
+  "ProcessSteps": {
+    "eyebrow": "Quy trình",
+    "title": "Từ khảo sát đến vận hành",
+    "steps": [
+      { "title": "Tiếp nhận nhu cầu", "text": "Lưu lượng, loại bùn, mặt bằng." },
+      { "title": "Khảo sát hiện trường", "text": "Kỹ sư đến tận nơi, miễn phí." },
+      { "title": "Tư vấn & báo giá", "text": "Đề xuất máy phù hợp và báo giá trong ngày." },
+      { "title": "Sản xuất, lắp đặt", "text": "Lắp đặt, căn chỉnh hóa chất, chạy thử, hướng dẫn." },
+      { "title": "Bảo hành, bảo trì", "text": "Hỗ trợ kỹ thuật định kỳ và cung cấp phụ tùng." }
+    ]
+  },
+  "NewsHighlight": {
+    "eyebrow": "Tin tức",
+    "title": "Tin tức nổi bật"
+  },
+  "ContactCta": {
+    "eyebrow": "Liên hệ",
+    "title": "Cần tư vấn chọn máy ép bùn?",
+    "description": "Để lại thông tin, kỹ sư sẽ gọi lại tư vấn và gửi báo giá phù hợp với nhu cầu của bạn.",
+    "hotlineLabel": "Hotline tư vấn",
+    "formTitle": "Yêu cầu báo giá nhanh"
+  },
+  "QuoteForm": {
+    "ariaLabel": "Yêu cầu báo giá nhanh",
+    "successTitle": "Đã gửi yêu cầu",
+    "successDescription": "Kỹ sư sẽ gọi lại cho bạn trong giờ làm việc.",
+    "quoteFor": "Yêu cầu báo giá cho:",
+    "nameLabel": "Họ tên",
+    "phoneLabel": "Số điện thoại",
+    "needLabel": "Nhu cầu",
+    "needPlaceholder": "Loại máy, lưu lượng bùn…",
+    "consentPrefix": "Tôi đồng ý để {name} liên hệ và xử lý thông tin theo",
+    "privacyPolicyLink": "Chính sách bảo mật",
+    "submit": "Gửi yêu cầu"
+  },
+  "AboutPage": {
+    "metaTitle": "Giới thiệu {name}",
+    "metaDescription": "Giới thiệu {name} - đơn vị thiết kế, sản xuất, lắp đặt và cho thuê máy ép bùn.",
+    "eyebrow": "Về chúng tôi",
+    "heroTitle": "Giới thiệu {name}",
+    "heroDescription": "Thành lập năm 2017, {name} chuyên thiết kế, sản xuất, lắp đặt và cho thuê máy ép bùn trục vít đa đĩa, thiết bị tuyển nổi DAF và các thiết bị cơ khí môi trường khác.",
+    "ctaDownloadShort": "Hồ sơ năng lực",
+    "ctaDownloadFull": "Tải hồ sơ năng lực",
+    "ctaVideoShort": "Video",
+    "ctaVideoFull": "Xem video",
+    "stats": ["Năm kinh nghiệm", "Dự án đã thực hiện", "Khách hàng doanh nghiệp", "Diện tích nhà xưởng"],
+    "officePhotoLabel": "Ảnh văn phòng / đội ngũ",
+    "sitePhotoLabel": "Ảnh công trình",
+    "foundedYearLabel": "Năm thành lập",
+    "storyEyebrow": "Câu chuyện",
+    "storyTitle": "Từ xưởng cơ khí nhỏ đến đơn vị sản xuất máy ép bùn",
+    "storyParagraph1": "{name} được thành lập ngày 14/02/2017 tại TP. Hồ Chí Minh bởi ông Dương Thanh Hải, kỹ sư cơ khí, với định hướng tự chủ thiết kế và chế tạo máy móc xử lý nước thải thay vì chỉ phân phối thiết bị nhập khẩu.",
+    "storyParagraph2": "Sau hơn 9 năm, công ty tập trung vào máy ép bùn trục vít đa đĩa, thiết bị tuyển nổi DAF, lược rác và máy tách phân, phục vụ các nhà máy thủy sản, thực phẩm, sữa, dược phẩm, chăn nuôi và trạm xử lý nước thải tập trung tại khu công nghiệp trên cả nước.",
+    "storyPoints": ["Thiết kế theo yêu cầu", "Sản xuất tại Việt Nam", "Lắp đặt toàn quốc", "Bán và cho thuê máy"],
+    "orientationEyebrow": "Định hướng",
+    "orientationTitle": "Tầm nhìn, sứ mệnh và giá trị",
+    "orientation": [
+      {
+        "title": "Tầm nhìn",
+        "text": "Trở thành nhà sản xuất thiết bị cơ khí môi trường hàng đầu Việt Nam, đưa thiết bị xử lý nước thải “Made in Vietnam” đạt chất lượng tương đương hàng nhập khẩu."
+      },
+      {
+        "title": "Sứ mệnh",
+        "text": "Cung cấp thiết bị bền bỉ, vận hành đơn giản, chi phí hợp lý, giúp doanh nghiệp xử lý nước thải đạt quy chuẩn và góp phần xây dựng môi trường sống xanh – sạch – đẹp."
+      },
+      { "title": "Giá trị cốt lõi", "text": "Chất lượng, trung thực, tận tâm và đổi mới trong từng dự án." }
+    ],
+    "strengthsEyebrow": "Vì sao chọn Quốc Bảo",
+    "strengthsTitle": "Thế mạnh khác biệt",
+    "strengths": [
+      {
+        "title": "Tự chủ chế tạo",
+        "text": "Xưởng cơ khí riêng với máy cắt laser CNC, máy tiện, đội thợ hàn – thợ tiện bậc 3/7; chủ động tiến độ và linh kiện thay thế."
+      },
+      {
+        "title": "Kinh nghiệm thực tế",
+        "text": "219 hợp đồng từ 2017 đến nay; thiết bị đang vận hành tại nhà máy thủy sản, thực phẩm, sữa, dược phẩm, bao bì, chăn nuôi và trạm xử lý nước thải tập trung khu công nghiệp."
+      },
+      {
+        "title": "Đối tác của nhà thầu",
+        "text": "Nhiều công ty môi trường, nhà thầu EPC chọn Quốc Bảo làm nhà cung cấp thiết bị lâu dài, quay lại đặt hàng nhiều lần."
+      },
+      {
+        "title": "Thuê trước – mua sau",
+        "text": "42 lượt cho thuê máy ép bùn, giúp khách hàng chạy thử trên bùn thực tế, xử lý sự cố bùn tồn mà không cần vốn đầu tư."
+      },
+      {
+        "title": "Dịch vụ trọn vòng đời",
+        "text": "Bảo hành 18 tháng, bảo trì trọn đời, kỹ thuật có mặt trong 48 giờ, sửa chữa – thay thế phụ kiện cả máy không do Quốc Bảo sản xuất."
+      }
+    ],
+    "worldValidationEyebrow": "Được kiểm chứng",
+    "worldValidationTitle": "Công nghệ ép bùn trục vít đa đĩa – đã được kiểm chứng trên thế giới",
+    "worldValidationIntro": "Máy ép bùn trục vít đa đĩa (còn gọi là máy ép bùn Volute) do Nhật Bản phát triển và đã được ứng dụng tại Nhật Bản, Philippines, Mỹ và nhiều quốc gia khác. Một số số liệu tham khảo từ tài liệu quốc tế:",
+    "worldValidationFacts": [
+      {
+        "title": "Vận hành từ năm 1995",
+        "text": "Nhà máy XLNT đô thị đầu tiên dùng công nghệ này (Shinma, Gunma, Nhật Bản) chạy liên tục 24/7, đạt khoảng 140.000 giờ vận hành (số liệu năm 2017)."
+      },
+      {
+        "title": "Không cần bể cô đặc",
+        "text": "Tách nước được bùn có nồng độ từ 0,03% đến 15%; tỷ lệ thu hồi chất rắn trên 99%."
+      },
+      {
+        "title": "Tiết kiệm năng lượng",
+        "text": "Tiêu thụ điện thấp hơn máy ly tâm và máy ép băng tải; thử nghiệm của JICA tại Cebu (Philippines) ghi nhận tiết kiệm khoảng 20% năng lượng so với thiết bị khác."
+      },
+      {
+        "title": "Điện năng thấp hơn nhiều lần",
+        "text": "Thử nghiệm tại 3 nhà máy của Orange County (Mỹ) cho thấy máy ép trục vít tiêu thụ 6–14 kWh/tấn, máy ly tâm 53–98 kWh/tấn; độ khô bánh bùn tương đương máy ly tâm."
+      }
+    ],
+    "worldValidationSource": "Nguồn tham khảo: B. LaPorte (Envirep), “Volute Dewatering Press as a New Technology”, 2017; JICA, Báo cáo tóm tắt khảo sát thí điểm thiết bị tách nước bùn bể phốt tại TP. Cebu, 2016; R. Gillette và cộng sự, PNCWA Webinar 2009; AMCON E-mail Magazine số 43, 2012; L. Moss, “Xu hướng trong tách nước bùn”, WEAT Webinar 2012. Số liệu mang tính tham khảo về công nghệ, không phải số liệu công trình của Quốc Bảo.",
+    "milestonesEyebrow": "Hành trình",
+    "milestonesTitle": "Các cột mốc phát triển",
+    "milestones": [
+      {
+        "title": "Thành lập {name}",
+        "text": "Thành lập ngày 14/02/2017 tại TP.HCM. Hợp đồng đầu tiên: máy ép bùn trục vít đa đĩa, tuyển nổi DAF cho LG Vina."
+      },
+      {
+        "title": "Mở rộng thị trường",
+        "text": "Cung cấp thiết bị DAF công suất 100 m³/h; mở rộng khách hàng ra Hà Nội, Huế, Hưng Yên, Phú Yên."
+      },
+      {
+        "title": "Ra mắt dịch vụ cho thuê máy ép bùn",
+        "text": "Cung cấp lược rác tĩnh 120–150 m³/h cho trạm XLNT tập trung KCN Tân Đức (Long An)."
+      },
+      {
+        "title": "Năm cao điểm, 36 hợp đồng",
+        "text": "Lược rác trống quay 400 m³/h; máy ép bùn băng tải khổ 2000 mm."
+      },
+      {
+        "title": "Ra mắt nhận diện QUOC BAO",
+        "text": "Dòng tuyển nổi áp lực sâu QBCDAF; hồ sơ năng lực song ngữ Việt – Anh."
+      }
+    ],
+    "factoryEyebrow": "Năng lực sản xuất",
+    "factoryTitle": "Nhà xưởng và đội ngũ kỹ thuật",
+    "factoryParagraph": "Thiết bị {name} được thiết kế và gia công tại xưởng cơ khí riêng, từ cắt – chấn – lốc – hàn Inox 304 đến lắp ráp, đấu nối tủ điện và chạy thử trước khi xuất xưởng.",
+    "factoryPoints": [
+      "Diện tích nhà xưởng 400 m²",
+      "16 kỹ sư, công nhân lành nghề",
+      "Giao hàng trong 30 ngày, 2 ngày nếu có sẵn hàng tại xưởng",
+      "Kiểm tra chạy thử trước khi xuất xưởng"
+    ],
+    "factoryGallery": ["Khu gia công", "Khu lắp ráp", "Kho linh kiện", "Chạy thử máy", "Đội kỹ thuật"],
+    "factoryOverviewLabel": "Toàn cảnh xưởng",
+    "quoteAriaLabel": "Thông điệp giám đốc",
+    "directorPhotoLabel": "Ảnh chân dung giám đốc",
+    "quoteText": "Mỗi thiết bị mang tên {name} là một cam kết: bền bỉ, vận hành đơn giản và luôn có chúng tôi đồng hành.",
+    "quoteAuthorRole": "Giám đốc {name}, Kỹ sư Cơ khí",
+    "leadersEyebrow": "Đội ngũ",
+    "leadersTitle": "Ban lãnh đạo",
+    "portraitLabel": "Ảnh chân dung",
+    "partnersEyebrow": "Đối tác",
+    "partnersTitle": "Khách hàng tiêu biểu",
+    "closingCtaTitle": "Cùng tìm giải pháp ép bùn phù hợp cho nhà máy của bạn",
+    "closingCtaDescription": "Khảo sát miễn phí, báo giá trong ngày.",
+    "closingCtaContact": "Liên hệ tư vấn"
+  },
+  "ProductsPage": {
+    "metaTitle": "Sản phẩm - Máy ép bùn, thiết bị tuyển nổi và xử lý nước thải | {name}",
+    "metaDescription": "Toàn bộ danh mục máy ép bùn trục vít đa đĩa, băng tải, thiết bị tuyển nổi và thiết bị xử lý nước thải đi kèm.",
+    "eyebrow": "Sản phẩm",
+    "title": "Sản phẩm",
+    "description": "Máy ép bùn trục vít đa đĩa, băng tải, thiết bị tuyển nổi và xử lý nước thải do {name} sản xuất, cung cấp và cho thuê.",
+    "accessoriesTitle": "Thiết bị phụ trợ & phụ tùng",
+    "noProductsYet": "Chưa có sản phẩm nào trong danh mục này.",
+    "accessoryImageLabel": "Ảnh {category}",
+    "compare": {
+      "eyebrow": "Hướng dẫn chọn máy",
+      "title": "Nên chọn loại máy ép bùn nào?",
+      "description": "So sánh nhanh 2 dòng máy ép bùn chính. Kỹ sư sẽ tư vấn chính xác theo lưu lượng và loại bùn thực tế.",
+      "ctaAskEngineer": "Nhờ kỹ sư tư vấn",
+      "criterionHeader": "Tiêu chí",
+      "columnTruc": "Trục vít đa đĩa",
+      "columnBangTai": "Băng tải",
+      "rows": [
+        { "criterion": "Độ khô bùn/hiệu suất tách", "truc": "[Cao]", "bangTai": "[Trung bình]" },
+        { "criterion": "Chế độ vận hành", "truc": "Liên tục, tự động", "bangTai": "Liên tục" },
+        { "criterion": "Diện tích lắp đặt", "truc": "[Nhỏ gọn]", "bangTai": "[Trung bình]" },
+        { "criterion": "Phù hợp với", "truc": "Trạm nhỏ, ít người vận hành", "bangTai": "Lưu lượng lớn, bùn sinh học" }
+      ]
+    }
+  },
+  "CategorySidebar": {
+    "categoriesLabel": "Danh mục sản phẩm"
+  },
+  "CategoryPage": {
+    "introPlaceholder": "[Đoạn giới thiệu 2-3 câu có từ khóa chính.]",
+    "faqPrice": "{category} giá bao nhiêu?",
+    "faqSuitability": "{category} phù hợp với loại nước thải/bùn thải nào?",
+    "faqMaintenance": "Bao lâu thì cần bảo trì định kỳ?",
+    "faqPlaceholderAnswer": "[Câu trả lời do doanh nghiệp cung cấp.]",
+    "titleTag": "{category} - Báo giá, thông số, lắp đặt toàn quốc",
+    "ctaConsult": "Tư vấn chọn máy",
+    "foundCount": "Tìm thấy {count} sản phẩm",
+    "noProductsYet": "Chưa có sản phẩm nào trong danh mục này.",
+    "sortLabel": "Sắp xếp",
+    "sortNewest": "Mới nhất",
+    "sortPowerAscending": "Công suất tăng dần",
+    "rentalCtaTitle": "Cần thuê máy thay vì mua?",
+    "rentalCtaLink": "Xem máy cho thuê",
+    "whatIsTitle": "{category} là gì?",
+    "seoContentPlaceholder": "[Nội dung SEO 300–600 chữ: cấu tạo, nguyên lý, ứng dụng, cách chọn công suất.]",
+    "faqTitle": "Câu hỏi thường gặp",
+    "quoteCardTitle": "Yêu cầu báo giá nhanh"
+  },
+  "ProductPage": {
+    "metaTitle": "{name} - Báo giá, thông số, lắp đặt",
+    "metaDescription": "{name}: thông số kỹ thuật, báo giá và lắp đặt tận nơi. Khảo sát miễn phí, bảo hành {months} tháng.",
+    "valuePlaceholder": "[giá trị]",
+    "dimensionsLabel": "Kích thước D×R×C (mm)",
+    "weightLabel": "Trọng lượng (kg)",
+    "faqFlowRate": "Máy phù hợp lưu lượng bùn bao nhiêu?",
+    "faqDelivery": "Thời gian giao hàng và lắp đặt?",
+    "faqPlaceholderAnswer": "[Câu trả lời do doanh nghiệp cung cấp.]",
+    "codePlaceholder": "[MÃ]",
+    "originPlaceholder": "[XUẤT XỨ]",
+    "inStock": "Còn hàng",
+    "hasRental": "Có cho thuê",
+    "codeLabel": "Mã: {code}",
+    "originLabel": "Xuất xứ: {origin}",
+    "priceLabel": "Giá bán",
+    "priceOnRequest": "Liên hệ",
+    "ctaGetQuote": "Nhận báo giá",
+    "ctaZaloChat": "Chat Zalo",
+    "ctaAskRental": "Hỏi thuê máy này",
+    "ctaDownloadCatalog": "Tải catalog PDF",
+    "callConsult": "Gọi tư vấn",
+    "trustSurvey": "Khảo sát miễn phí",
+    "trustInstallation": "Lắp đặt tận nơi",
+    "trustWarranty": "Bảo hành {months} tháng",
+    "trustParts": "Sẵn linh kiện",
+    "productContentLabel": "Nội dung sản phẩm",
+    "tabDescription": "Mô tả",
+    "tabSpecsShort": "Thông số",
+    "tabSpecsFull": "Thông số kỹ thuật",
+    "tabFaq": "Hỏi đáp",
+    "descriptionTitle": "Mô tả {name}",
+    "descriptionPlaceholder": "[Cấu tạo, nguyên lý, ứng dụng. Nội dung nằm sẵn trong HTML.]",
+    "descriptionImageLabel": "Ảnh / video minh họa trong bài mô tả",
+    "specHeaderLabel": "Thông số",
+    "specHeaderValue": "Giá trị",
+    "specsPlaceholder": "Thông số kỹ thuật sẽ được cập nhật sớm.",
+    "relatedTitle": "Sản phẩm liên quan",
+    "relatedViewAll": "Xem tất cả →",
+    "quoteCardTitle": "Nhận báo giá {name}",
+    "jsonLdDescription": "{name}: thông số kỹ thuật, báo giá và lắp đặt tận nơi.",
+    "keySpecs": {
+      "MULTI_DISC_SCREW_PRESS": [
+        { "label": "Công suất", "unit": "kg DS/h" },
+        { "label": "Số đĩa ép", "unit": "đĩa" },
+        { "label": "Động cơ", "unit": "kW" },
+        { "label": "Tốc độ quay", "unit": "vòng/ph" }
+      ],
+      "BELT_FILTER_PRESS": [
+        { "label": "Khổ băng", "unit": "mm" },
+        { "label": "Tốc độ băng", "unit": "m/ph" },
+        { "label": "Động cơ", "unit": "kW" },
+        { "label": "Công suất xử lý", "unit": "kg DS/h" }
+      ],
+      "SUPER_SHALLOW_DAF": [
+        { "label": "Lưu lượng xử lý", "unit": "m³/h" },
+        { "label": "Chiều cao bể", "unit": "mm" },
+        { "label": "Công suất máy nén khí", "unit": "kW" },
+        { "label": "Hiệu suất tách", "unit": "%" }
+      ],
+      "DEEP_PRESSURE_DAF": [
+        { "label": "Lưu lượng xử lý", "unit": "m³/h" },
+        { "label": "Áp lực bão hòa khí", "unit": "bar" },
+        { "label": "Công suất", "unit": "kW" },
+        { "label": "Tải trọng bề mặt", "unit": "m³/m²/h" }
+      ],
+      "FINE_SCREEN": [
+        { "label": "Kích thước khe lọc", "unit": "mm" },
+        { "label": "Lưu lượng xử lý", "unit": "m³/h" },
+        { "label": "Động cơ", "unit": "kW" },
+        { "label": "Vật liệu" }
+      ],
+      "ANTI_ROTATION_SCREEN": [
+        { "label": "Kích thước khe lọc", "unit": "mm" },
+        { "label": "Lưu lượng xử lý", "unit": "m³/h" },
+        { "label": "Động cơ", "unit": "kW" },
+        { "label": "Vật liệu" }
+      ],
+      "MANURE_SEPARATOR": [
+        { "label": "Lưu lượng xử lý", "unit": "m³/h" },
+        { "label": "Động cơ trục vít", "unit": "kW" },
+        { "label": "Kích thước sàng rung", "unit": "mm" },
+        { "label": "Vật liệu" }
+      ]
+    }
+  },
+  "SearchPage": {
+    "title": "Tìm kiếm",
+    "noResults": "Không tìm thấy kết quả cho <strong>“{query}”</strong>. Thử tìm theo tên danh mục bên dưới.",
+    "prompt": "Nhập từ khóa để tìm sản phẩm hoặc bài viết.",
+    "browseByCategory": "Duyệt theo danh mục sản phẩm",
+    "productsHeading": "Sản phẩm ({count})",
+    "articlesHeading": "Tin tức ({count})"
+  },
+  "ArticlePage": {
+    "publishedLabel": "Đăng",
+    "updatedLabel": "Cập nhật",
+    "faqTitle": "Câu hỏi thường gặp",
+    "otherArticlesTitle": "Tin tức khác"
+  },
+  "RentalCard": {
+    "imageLabel": "Ảnh máy",
+    "status": { "AVAILABLE": "Sẵn sàng", "RENTED": "Đang cho thuê" },
+    "priceOnRequest": "Giá thuê: Liên hệ",
+    "ctaRequest": "Yêu cầu thuê",
+    "ctaWaitlist": "Đăng ký chờ máy"
+  },
+  "RentalPage": {
+    "metaTitle": "Cho thuê máy ép bùn - Khung bản, băng tải, trục vít | {name}",
+    "metaDescription": "Cho thuê máy ép bùn khung bản, băng tải, trục vít cho công trình, nhà máy cần xử lý bùn ngắn hạn hoặc theo dự án. Giao máy, lắp đặt và hỗ trợ kỹ thuật tận nơi.",
+    "eyebrow": "Dịch vụ",
+    "title": "Cho thuê máy ép bùn",
+    "heroDescription": "Thuê máy ép bùn khung bản, băng tải, trục vít cho công trình, nhà máy cần xử lý bùn ngắn hạn hoặc theo dự án.",
+    "chipMinDuration": "Thuê tối thiểu [__] ngày",
+    "chipDelivery": "Giao máy, lắp đặt tận nơi",
+    "chipSupport": "Hỗ trợ kỹ thuật khi thuê",
+    "ctaSendRequest": "Gửi yêu cầu thuê",
+    "processEyebrow": "Quy trình",
+    "processTitle": "Quy trình thuê máy",
+    "steps": [
+      { "title": "Gửi yêu cầu", "text": "Cho biết máy cần thuê, thời gian và địa điểm." },
+      { "title": "Tư vấn, báo giá", "text": "Kỹ sư xác nhận máy phù hợp và báo giá thuê." },
+      { "title": "Ký hợp đồng", "text": "Thống nhất thời gian thuê, đặt cọc, lịch giao." },
+      { "title": "Giao máy, vận hành", "text": "Giao, lắp đặt, chạy thử và hỗ trợ trong thời gian thuê." }
+    ],
+    "filterTitle": "Lọc máy cho thuê",
+    "filterMachineType": "Loại máy",
+    "filterStatus": "Tình trạng",
+    "statusOptions": ["Sẵn sàng cho thuê", "Đang cho thuê"],
+    "filterClear": "Xóa lọc",
+    "filterAll": "Tất cả",
+    "urgentTitle": "Cần máy gấp?",
+    "urgentCallNow": "Gọi ngay: {phone}",
+    "listReadyEyebrow": "Máy sẵn sàng",
+    "listTitle": "Máy cho thuê",
+    "availableCount": "{count} máy sẵn sàng",
+    "noMachinesYet": "Chưa có máy nào cho thuê.",
+    "noMachinesMatchFilter": "Không có máy phù hợp với bộ lọc đã chọn.",
+    "conditionsEyebrow": "Điều kiện",
+    "conditionsTitle": "Điều kiện thuê",
+    "conditions": [
+      { "label": "Thời gian thuê tối thiểu", "value": "[__] ngày" },
+      { "label": "Đặt cọc", "value": "[Mức cọc, hình thức thanh toán]" },
+      { "label": "Giá thuê", "value": "Báo theo loại máy, thời gian thuê và vị trí công trình" },
+      {
+        "label": "Phạm vi giao nhận",
+        "value": "TP.HCM và bán kính dưới 300 km: hỗ trợ chi phí vận chuyển, nâng hạ (cần mặt bằng đáp ứng xe cẩu 10 tấn). Ngoài 300 km: hỗ trợ xe tải vận chuyển, không gồm nâng hạ."
+      },
+      {
+        "label": "Lắp đặt, chạy thử",
+        "value": "Hướng dẫn lắp đặt đường ống công nghệ và quy trình vận hành ngay khi thiết bị đến công trình, chuyển giao công nghệ cho cán bộ vận hành của khách hàng."
+      },
+      {
+        "label": "Hỗ trợ vận hành",
+        "value": "Kỹ thuật có mặt trong 48 giờ khi cần hỗ trợ; có thể liên hệ trực tiếp kỹ thuật bất cứ khi nào."
+      }
+    ],
+    "formEyebrow": "Yêu cầu thuê",
+    "formTitle": "Gửi yêu cầu thuê máy",
+    "formDescription": "Kỹ sư sẽ gọi lại xác nhận máy, lịch giao và báo giá thuê.",
+    "faqTitle": "Câu hỏi thường gặp",
+    "faqMinDuration": "Thuê tối thiểu bao lâu?",
+    "faqDeposit": "Có cần đặt cọc không?",
+    "faqPricing": "Giá thuê được tính thế nào?",
+    "faqLiability": "Ai chịu trách nhiệm khi máy gặp sự cố?",
+    "faqPlaceholderAnswer": "[Câu trả lời do doanh nghiệp cung cấp.]",
+    "faqLiabilityAnswer": "Quốc Bảo chịu trách nhiệm bảo trì trong suốt thời gian thuê; kỹ thuật có mặt tại công trình chậm nhất 48 giờ khi có sự cố, hỗ trợ qua hotline 24/7."
+  },
+  "RentalForm": {
+    "messageDetails": "Ngày bắt đầu: {startDate} · Thời gian thuê: {duration} · Địa điểm: {location}",
+    "companyLabel": "Công ty",
+    "productLabel": "Máy cần thuê",
+    "productUnknown": "Chưa rõ, cần tư vấn",
+    "startDateLabel": "Ngày bắt đầu",
+    "durationLabel": "Thời gian thuê dự kiến",
+    "durationPlaceholder": "Ví dụ: 2 tuần, 3 tháng",
+    "locationLabel": "Địa điểm sử dụng",
+    "locationPlaceholder": "Tỉnh/thành, khu công nghiệp…",
+    "noteLabel": "Ghi chú",
+    "notePlaceholder": "Loại bùn, lưu lượng, điều kiện lắp đặt…",
+    "submit": "Gửi yêu cầu thuê"
+  },
+  "NewsPage": {
+    "metaTitle": "Tin tức - {name}",
+    "metaDescription": "Tin sản phẩm, sự kiện và dự án đã thực hiện của {name}.",
+    "heroDescription": "Tin sản phẩm, sự kiện và dự án đã thực hiện của {name}.",
+    "latestAndOthersLabel": "Tin mới nhất",
+    "empty": "Chưa có tin tức nào.",
+    "latestTitle": "Tin mới nhất",
+    "latestImageLabel": "Ảnh tin mới nhất",
+    "imageLabel": "Ảnh",
+    "otherTitle": "Tin tức khác",
+    "viewAll": "Xem tất cả"
+  },
+  "NewsCategoryPage": {
+    "metaTitle": "{category} - Tin tức",
+    "foundCount": "Tìm thấy {count} tin",
+    "inIndustry": "trong ngành",
+    "clearFilter": "Bỏ lọc",
+    "empty": "Chưa có tin nào trong mục này.",
+    "backToAll": "← Tất cả tin tức"
+  },
+  "ContactPage": {
+    "metaTitle": "Liên hệ {name}",
+    "metaDescription": "Thông tin liên hệ {name}: hotline, email, địa chỉ văn phòng, nhà xưởng và biểu mẫu gửi yêu cầu.",
+    "heroTitle": "Liên hệ với {name}",
+    "heroDescription": "Tư vấn chọn máy, báo giá, thuê máy hoặc hỗ trợ kỹ thuật. Gọi hotline để được phản hồi nhanh nhất.",
+    "mapSectionLabel": "Bản đồ và văn phòng",
+    "channelHotline": "Hotline 24/7",
+    "channelZalo": "Chat Zalo",
+    "channelEmail": "Email",
+    "channelDownload": "Tải về",
+    "channelDownloadValue": "Hồ sơ năng lực",
+    "formEyebrow": "Gửi yêu cầu",
+    "formTitle": "Để lại thông tin, kỹ sư sẽ gọi lại",
+    "formUrgentPrefix": "Phản hồi trong giờ làm việc. Cần gấp, gọi",
+    "departmentsTitle": "Gọi thẳng bộ phận phụ trách",
+    "departmentsDescription": "Không cần chờ chuyển máy, gặp đúng người xử lý.",
+    "departments": [
+      { "name": "Phòng kinh doanh", "desc": "{person} · Tư vấn chọn máy, báo giá" },
+      { "name": "Cho thuê máy", "desc": "{person} · Máy sẵn sàng, điều kiện thuê" },
+      { "name": "Kỹ thuật, bảo hành", "desc": "{person} · Lắp đặt, bảo trì, sửa chữa" }
+    ],
+    "callDepartmentLabel": "Gọi {name}",
+    "zaloDepartmentLabel": "Chat Zalo {name}",
+    "faqEyebrow": "Hỏi đáp",
+    "faqTitle": "Câu hỏi thường gặp \ntrước khi liên hệ",
+    "faqNotFoundPrefix": "Chưa thấy câu trả lời? Gọi",
+    "faqQuoteTime": "Bao lâu thì nhận được báo giá?",
+    "faqPlaceholderAnswer": "[Câu trả lời do doanh nghiệp cung cấp.]",
+    "faqSiteSurvey": "Có khảo sát tận nơi không?",
+    "faqSiteSurveyAnswer": "Có. Kỹ sư {name} khảo sát hiện trạng, tư vấn công nghệ và đề xuất cấu hình phù hợp với lưu lượng, đặc tính nước thải và ngân sách trước khi báo giá.",
+    "faqRentalPrep": "Thuê máy cần chuẩn bị gì?",
+    "faqRentalPrepAnswer": "Chỉ cần chuẩn bị mặt bằng lắp đặt và nguồn điện; {name} vận chuyển, lắp đặt và hướng dẫn vận hành tại chỗ. Có thể thuê chạy thử trên chính bùn của nhà máy trước khi quyết định mua.",
+    "faqWarranty": "Bảo hành và hỗ trợ kỹ thuật thế nào?",
+    "faqWarrantyAnswer": "Bảo hành {months} tháng kể từ ngày bàn giao, bảo trì trọn đời. Kỹ thuật có mặt tại công trình chậm nhất 48 giờ sau khi nhận yêu cầu, hỗ trợ qua hotline 24/7."
+  },
+  "ContactForm": {
+    "ariaLabel": "Gửi yêu cầu liên hệ",
+    "topicLabel": "Bạn cần hỗ trợ về",
+    "topics": {
+      "mua-may": "Mua máy",
+      "thue-may": "Thuê máy",
+      "phu-tung-vai-loc": "Phụ tùng, vải lọc",
+      "bao-tri-sua-chua": "Bảo trì, sửa chữa",
+      "khac": "Khác"
+    },
+    "companyLabel": "Công ty",
+    "messageLabel": "Nội dung",
+    "messagePlaceholder": "Loại máy, lưu lượng bùn, địa điểm…"
+  },
+  "OfficeCard": {
+    "title": "Văn phòng & nhà xưởng",
+    "mainOfficeTab": "Trụ sở & xưởng cơ khí",
+    "directions": "Chỉ đường",
+    "callNow": "Gọi ngay"
+  },
+  "WarrantyPolicyPage": {
+    "metaTitle": "Chính sách bảo hành | {name}",
+    "metaDescription": "Chính sách bảo hành máy ép bùn và thiết bị do {name} cung cấp.",
+    "eyebrow": "Chính sách",
+    "sections": [
+      {
+        "title": "Phạm vi bảo hành",
+        "body": "[Các hạng mục được bảo hành: động cơ, bơm thủy lực, tủ điện điều khiển... — nội dung do doanh nghiệp cung cấp.]"
+      },
+      {
+        "title": "Thời gian bảo hành",
+        "body": "Máy mới được bảo hành {months} tháng kể từ ngày bàn giao, hoặc theo thỏa thuận ghi trong hợp đồng."
+      },
+      {
+        "title": "Điều kiện bảo hành",
+        "body": "[Vận hành đúng hướng dẫn kỹ thuật, không tự ý sửa chữa hoặc thay thế linh kiện không chính hãng.]"
+      },
+      {
+        "title": "Quy trình yêu cầu bảo hành",
+        "body": "[Liên hệ hotline → kỹ thuật tiếp nhận và khảo sát từ xa/tại hiện trường → xử lý hoặc thay thế linh kiện.]"
+      },
+      {
+        "title": "Trường hợp không áp dụng bảo hành",
+        "body": "[Hư hỏng do thiên tai, tự ý can thiệp phần cứng/phần mềm, hoặc sử dụng sai mục đích thiết kế.]"
+      }
+    ]
+  },
+  "PrivacyPolicyPage": {
+    "metaTitle": "Chính sách bảo mật | {name}",
+    "metaDescription": "Chính sách bảo mật và xử lý thông tin khách hàng của {name}.",
+    "eyebrow": "Chính sách",
+    "sections": [
+      {
+        "title": "Mục đích thu thập thông tin",
+        "body": "Thông tin (họ tên, số điện thoại, công ty) được thu thập khi bạn gửi yêu cầu báo giá hoặc thuê máy, nhằm mục đích liên hệ tư vấn và báo giá."
+      },
+      {
+        "title": "Phạm vi sử dụng thông tin",
+        "body": "Thông tin chỉ được {name} sử dụng nội bộ để liên hệ, tư vấn và chăm sóc khách hàng, không chia sẻ cho bên thứ ba vì mục đích thương mại."
+      },
+      {
+        "title": "Thời gian lưu trữ",
+        "body": "[Thời gian lưu trữ thông tin khách hàng — nội dung do doanh nghiệp cung cấp.]"
+      },
+      {
+        "title": "Quyền của khách hàng",
+        "body": "Khách hàng có quyền yêu cầu chỉnh sửa, cập nhật hoặc xóa thông tin cá nhân đã cung cấp bằng cách liên hệ qua hotline hoặc email."
+      },
+      {
+        "title": "Cam kết bảo mật",
+        "body": "Việc thu thập và xử lý thông tin tuân thủ Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15. Thông tin chỉ được xử lý khi khách hàng đã đồng ý qua checkbox trên biểu mẫu."
+      }
+    ]
+  },
+  "HeaderSearch": {
+    "label": "Tìm kiếm sản phẩm",
+    "placeholder": "Tìm máy ép bùn…",
+    "submit": "Tìm kiếm"
+  },
+  "MobileBottomBar": {
+    "ariaLabel": "Liên hệ nhanh",
+    "callNow": "Gọi ngay",
+    "rentThisMachine": "Thuê máy"
+  },
+  "TopBar": {
+    "mobileStrip": "Khảo sát miễn phí · Bảo hành {months} tháng",
+    "workingHours": "Giờ làm việc: {hours} · Khảo sát miễn phí toàn quốc",
+    "zaloLabel": "Zalo: {zalo}",
+    "hotlineLabel": "Hotline: {phone}"
+  },
+  "Pagination": {
+    "ariaLabel": "Phân trang",
+    "nextPage": "Trang sau"
+  },
+  "PageHeader": {
+    "pageTitleLabel": "Tiêu đề trang",
+    "breadcrumbLabel": "Breadcrumb"
+  },
+  "ProductGallery": {
+    "videoLabel": "Video sản phẩm",
+    "mainImageLabel": "Ảnh chính sản phẩm",
+    "photoLabel": "Ảnh {n}",
+    "watchVideoLabel": "Xem video sản phẩm"
+  },
+  "NotFoundPage": {
+    "metaTitle": "Không tìm thấy trang",
+    "title": "Không tìm thấy trang bạn yêu cầu",
+    "description": "Trang có thể đã được di chuyển hoặc chưa được xây dựng. Hãy quay về trang chủ hoặc gọi cho chúng tôi để được tư vấn.",
+    "backHome": "Về trang chủ"
+  },
+  "MapEmbed": {
+    "title": "Bản đồ: {address}"
+  },
+  "Hero": {
+    "ariaLabel": "Giới thiệu nổi bật",
+    "slideLabel": "Slide {n}",
+    "prevSlideLabel": "Slide trước",
+    "nextSlideLabel": "Slide tiếp theo",
+    "slides": [
+      {
+        "tag": "GIẢI PHÁP XỬ LÝ BÙN THẢI TRỌN GÓI",
+        "title": "{name} – máy ép bùn trục vít đa đĩa & thiết bị tuyển nổi siêu nông",
+        "desc": "Tư vấn, sản xuất, lắp đặt máy ép bùn trục vít đa đĩa, thiết bị tuyển nổi siêu nông và thiết bị xử lý nước thải công nghiệp, sinh hoạt.",
+        "primaryCta": "Nhận báo giá",
+        "secondaryCta": "Về chúng tôi"
+      },
+      {
+        "tag": "DỊCH VỤ",
+        "title": "Cho thuê thiết bị xử lý nước thải theo dự án",
+        "desc": "Giao máy, lắp đặt và hỗ trợ kỹ thuật tận nơi. Thời gian thuê linh hoạt.",
+        "primaryCta": "Xem máy cho thuê",
+        "secondaryCta": "Nhận báo giá"
+      },
+      {
+        "tag": "DỰ ÁN ĐÃ BÀN GIAO",
+        "title": "Đồng hành cùng hàng trăm nhà máy xử lý nước thải",
+        "desc": "Từ thực phẩm, dệt nhuộm đến hóa chất và khu công nghiệp trên toàn quốc.",
+        "primaryCta": "Xem sản phẩm",
+        "secondaryCta": "Về chúng tôi"
+      }
+    ]
+  },
+  "Nav": {
+    "home": "Trang chủ",
+    "about": "Giới thiệu",
+    "products": "Sản phẩm",
+    "rental": "Cho thuê máy",
+    "news": "Tin tức",
+    "contact": "Liên hệ",
+    "mainMenuLabel": "Menu chính",
+    "openMenu": "Mở menu",
+    "mobileMenuLabel": "Menu di động",
+    "allProducts": "Tất cả sản phẩm",
+    "serviceBadge": "Dịch vụ"
+  },
+  "TrustStrip": {
+    "ariaLabel": "Cam kết dịch vụ",
+    "survey": { "title": "Khảo sát miễn phí", "text": "Kỹ sư đến tận nơi" },
+    "quote": { "title": "Báo giá trong ngày", "text": "Gọi {hotline}" },
+    "installation": { "title": "Lắp đặt toàn quốc", "text": "Chạy thử, bàn giao" },
+    "warranty": { "title": "Bảo hành {months} tháng", "text": "Sẵn linh kiện thay thế" }
+  },
+  "Footer": {
+    "productsHeading": "Sản phẩm",
+    "supportHeading": "Hỗ trợ",
+    "taxId": "MST",
+    "hotline": "Hotline",
+    "email": "Email",
+    "copyright": "© {year} {legalName}. Bảo lưu mọi quyền.",
+    "policyWarranty": "Chính sách bảo hành",
+    "policyPrivacy": "Chính sách bảo mật",
+    "linksLabel": "Liên kết"
+  },
+  "Common": {
+    "viewAll": "Xem tất cả",
+    "readMore": "Xem thêm",
+    "getQuote": "Báo giá",
+    "sendRequest": "Gửi yêu cầu",
+    "productCount": "{count} sản phẩm",
+    "articleImageLabel": "Ảnh tin",
+    "productImageLabel": "Ảnh sản phẩm",
+    "priceOnRequest": "Liên hệ",
+    "callLabel": "Gọi {phone}",
+    "callHotlineLabel": "Gọi hotline {phone}",
+    "zaloChat": "Chat Zalo",
+    "skipToContent": "Bỏ qua đến nội dung chính",
+    "languageSwitcher": { "vi": "Tiếng Việt", "en": "English" },
+    "formInvalid": "Vui lòng kiểm tra lại thông tin đã nhập"
+  }
+}

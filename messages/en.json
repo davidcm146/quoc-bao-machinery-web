@@ -1,0 +1,693 @@
+{
+  "About": {
+    "photoLabel": "Office / team photo",
+    "sitePhotoLabel": "Equipment on-site photo",
+    "yearsExperience": "years of manufacturing experience",
+    "eyebrow": "About us",
+    "title": "Sludge dewatering equipment manufacturer & supplier",
+    "description": "{name} was founded in 2017 in Ho Chi Minh City, operates its own workshop and has completed 219 contracts for over 120 corporate customers across more than 25 provinces. We design, manufacture and install multi-disc screw press dewaterers, DAF flotation units and other environmental equipment.",
+    "ctaAbout": "About us",
+    "ctaCatalog": "Download company profile",
+    "features": [
+      { "title": "Sludge press manufacturing", "text": "Plate-and-frame, belt, screw types" },
+      { "title": "Installation & test run", "text": "On-site, nationwide" },
+      { "title": "Maintenance & repair", "text": "Parts & filter cloth in stock" },
+      { "title": "Equipment rental", "text": "By day or by project" }
+    ]
+  },
+  "StatsBand": {
+    "ariaLabel": "Key figures",
+    "labels": ["Years of experience", "Projects completed", "Corporate customers", "Workshop floor area"]
+  },
+  "FeaturedProducts": {
+    "eyebrow": "Products",
+    "title": "Featured Products",
+    "viewAllProducts": "View all products",
+    "mostChosen": "Most popular equipment",
+    "viewAllInCategory": "View all {category}"
+  },
+  "RentalPromo": {
+    "eyebrow": "Service",
+    "title": "Sludge Press Rental",
+    "description": "Rent a sludge press and accessory equipment for dredging phases, system breakdowns or short-term projects.",
+    "benefits": ["Plate-and-frame, belt and screw types", "Flexible rental terms", "Technical support during the rental period"],
+    "ctaView": "See rental equipment",
+    "ctaRequest": "Send rental request",
+    "imageLabel": "Rental equipment on-site photo"
+  },
+  "IndustriesGrid": {
+    "eyebrow": "Projects",
+    "title": "Projects by Industry",
+    "viewAll": "View all projects",
+    "imageLabel": "Industry photo",
+    "industries": [
+      "Food & Beverage",
+      "Rubber",
+      "Water Supply & Municipal Wastewater",
+      "Livestock & Slaughterhouse",
+      "Textile Dyeing",
+      "Paper & Printing",
+      "Chemicals & Cosmetics",
+      "Industrial Parks"
+    ]
+  },
+  "PartnersMarquee": {
+    "eyebrow": "Partners",
+    "title": "Trusted Customers & Partners"
+  },
+  "ProcessSteps": {
+    "eyebrow": "Process",
+    "title": "From Survey to Operation",
+    "steps": [
+      { "title": "Requirement intake", "text": "Flow rate, sludge type, site layout." },
+      { "title": "On-site survey", "text": "Engineer visits on-site, free of charge." },
+      { "title": "Consulting & quote", "text": "Suitable equipment proposal and same-day quote." },
+      { "title": "Manufacturing & installation", "text": "Installation, chemical dosing setup, test run, training." },
+      { "title": "Warranty & maintenance", "text": "Periodic technical support and spare parts supply." }
+    ]
+  },
+  "NewsHighlight": {
+    "eyebrow": "News",
+    "title": "Featured News"
+  },
+  "ContactCta": {
+    "eyebrow": "Contact",
+    "title": "Need help choosing a sludge press?",
+    "description": "Leave your details and our engineer will call back with advice and a quote tailored to your needs.",
+    "hotlineLabel": "Consulting hotline",
+    "formTitle": "Request a quick quote"
+  },
+  "QuoteForm": {
+    "ariaLabel": "Quick quote request",
+    "successTitle": "Request sent",
+    "successDescription": "Our engineer will call you back during business hours.",
+    "quoteFor": "Requesting a quote for:",
+    "nameLabel": "Full name",
+    "phoneLabel": "Phone number",
+    "needLabel": "Requirements",
+    "needPlaceholder": "Equipment type, sludge flow rate…",
+    "consentPrefix": "I agree for {name} to contact me and process my information per the",
+    "privacyPolicyLink": "Privacy Policy",
+    "submit": "Send request"
+  },
+  "AboutPage": {
+    "metaTitle": "About {name}",
+    "metaDescription": "About {name} - a designer, manufacturer, installer and renter of sludge press equipment.",
+    "eyebrow": "About us",
+    "heroTitle": "About {name}",
+    "heroDescription": "Founded in 2017, {name} specializes in designing, manufacturing, installing and renting multi-disc screw press dewaterers, DAF flotation units and other environmental equipment.",
+    "ctaDownloadShort": "Company profile",
+    "ctaDownloadFull": "Download company profile",
+    "ctaVideoShort": "Video",
+    "ctaVideoFull": "Watch video",
+    "stats": ["Years of experience", "Projects completed", "Corporate customers", "Workshop floor area"],
+    "officePhotoLabel": "Office / team photo",
+    "sitePhotoLabel": "Project site photo",
+    "foundedYearLabel": "Founding year",
+    "storyEyebrow": "Our Story",
+    "storyTitle": "From a small machine shop to a sludge press manufacturer",
+    "storyParagraph1": "{name} was founded on February 14, 2017 in Ho Chi Minh City by mechanical engineer Mr. Duong Thanh Hai, with a focus on designing and building wastewater treatment machinery in-house rather than simply distributing imported equipment.",
+    "storyParagraph2": "Over 9+ years, the company has focused on multi-disc screw press dewaterers, DAF flotation units, screens and manure separators, serving seafood, food, dairy, pharmaceutical and livestock plants as well as centralized wastewater treatment stations at industrial parks nationwide.",
+    "storyPoints": ["Custom design", "Made in Vietnam", "Nationwide installation", "Sale & rental"],
+    "orientationEyebrow": "Direction",
+    "orientationTitle": "Vision, Mission & Values",
+    "orientation": [
+      {
+        "title": "Vision",
+        "text": "To become Vietnam's leading environmental machinery manufacturer, bringing \"Made in Vietnam\" wastewater treatment equipment to a quality level on par with imports."
+      },
+      {
+        "title": "Mission",
+        "text": "To provide durable, simple-to-operate, cost-effective equipment that helps businesses meet wastewater treatment standards and build a greener, cleaner living environment."
+      },
+      { "title": "Core Values", "text": "Quality, integrity, dedication and innovation in every project." }
+    ],
+    "strengthsEyebrow": "Why Choose Quoc Bao",
+    "strengthsTitle": "What Sets Us Apart",
+    "strengths": [
+      {
+        "title": "In-house manufacturing",
+        "text": "Our own machine shop with CNC laser cutting, lathes, and grade-3/7 welders and machinists — we control our own schedule and spare parts."
+      },
+      {
+        "title": "Real-world experience",
+        "text": "219 contracts since 2017; our equipment is running at seafood, food, dairy, pharmaceutical and packaging plants, livestock farms, and centralized industrial-park treatment stations."
+      },
+      {
+        "title": "Trusted by contractors",
+        "text": "Many environmental companies and EPC contractors choose Quoc Bao as their long-term equipment supplier, returning to order again and again."
+      },
+      {
+        "title": "Rent first, buy later",
+        "text": "42 sludge press rentals let customers trial the machine on their own sludge and clear a backlog before committing to a purchase."
+      },
+      {
+        "title": "Lifetime service",
+        "text": "18-month warranty, lifetime maintenance, technicians on-site within 48 hours, and repairs/parts even for machines Quoc Bao didn't build."
+      }
+    ],
+    "worldValidationEyebrow": "Proven Technology",
+    "worldValidationTitle": "Multi-Disc Screw Press Technology – Proven Worldwide",
+    "worldValidationIntro": "The multi-disc screw press (also known as the Volute dewatering press) was developed in Japan and has since been adopted in Japan, the Philippines, the US and other countries. Some reference figures from international sources:",
+    "worldValidationFacts": [
+      {
+        "title": "In operation since 1995",
+        "text": "The first municipal wastewater plant to use this technology (Shinma, Gunma, Japan) has run continuously 24/7, reaching about 140,000 operating hours (2017 figures)."
+      },
+      {
+        "title": "No thickening tank needed",
+        "text": "Dewaters sludge at concentrations from 0.03% to 15%; solids recovery above 99%."
+      },
+      {
+        "title": "Energy efficient",
+        "text": "Lower power use than centrifuges and belt filter presses; a JICA pilot test in Cebu (Philippines) recorded about 20% energy savings versus other equipment."
+      },
+      {
+        "title": "Far lower power draw",
+        "text": "Tests at 3 Orange County (US) plants found screw presses use 6–14 kWh/ton versus 53–98 kWh/ton for centrifuges, with comparable cake dryness."
+      }
+    ],
+    "worldValidationSource": "Sources: B. LaPorte (Envirep), “Volute Dewatering Press as a New Technology”, 2017; JICA, summary report on a septage dewatering pilot in Cebu City, 2016; R. Gillette et al., PNCWA Webinar 2009; AMCON E-mail Magazine No. 43, 2012; L. Moss, “Trends in Sludge Dewatering”, WEAT Webinar 2012. These figures are industry reference data, not Quoc Bao's own project results.",
+    "milestonesEyebrow": "Journey",
+    "milestonesTitle": "Development Milestones",
+    "milestones": [
+      {
+        "title": "{name} founded",
+        "text": "Founded on 14 February 2017 in Ho Chi Minh City. First contract: multi-disc screw press and DAF flotation unit for LG Vina."
+      },
+      {
+        "title": "Market expansion",
+        "text": "Delivered a 100 m³/h DAF unit; expanded to customers in Hanoi, Hue, Hung Yen and Phu Yen."
+      },
+      {
+        "title": "Sludge press rental service launched",
+        "text": "Delivered a 120–150 m³/h static screen for the centralized wastewater treatment station at Tan Duc Industrial Park (Long An)."
+      },
+      {
+        "title": "Peak year, 36 contracts",
+        "text": "400 m³/h rotary drum screen; 2000 mm belt filter press."
+      },
+      {
+        "title": "QUOC BAO brand identity launched",
+        "text": "QBCDAF deep pressurized flotation line; bilingual Vietnamese–English company profile."
+      }
+    ],
+    "factoryEyebrow": "Manufacturing Capability",
+    "factoryTitle": "Workshop & Technical Team",
+    "factoryParagraph": "{name} equipment is designed and fabricated in our own workshop, from cutting, bending, rolling and welding 304 stainless steel to assembly, electrical cabinet wiring and test runs before shipment.",
+    "factoryPoints": [
+      "Workshop floor area 400 m²",
+      "16 skilled engineers and workers",
+      "Delivery within 30 days, 2 days if in stock",
+      "Test run inspection before shipment"
+    ],
+    "factoryGallery": ["Fabrication area", "Assembly area", "Parts warehouse", "Test run", "Technical team"],
+    "factoryOverviewLabel": "Workshop overview",
+    "quoteAriaLabel": "Director's message",
+    "directorPhotoLabel": "Director portrait photo",
+    "quoteText": "Every piece of equipment bearing the {name} name is a commitment: durable, simple to operate, and we're always by your side.",
+    "quoteAuthorRole": "Director of {name}, Mechanical Engineer",
+    "leadersEyebrow": "Team",
+    "leadersTitle": "Leadership",
+    "portraitLabel": "Portrait photo",
+    "partnersEyebrow": "Partners",
+    "partnersTitle": "Featured Customers",
+    "closingCtaTitle": "Let's find the right sludge press solution for your plant",
+    "closingCtaDescription": "Free site survey, same-day quote.",
+    "closingCtaContact": "Contact us"
+  },
+  "ProductsPage": {
+    "metaTitle": "Products - Sludge Presses, Flotation & Wastewater Treatment Equipment | {name}",
+    "metaDescription": "The full catalog of multi-disc screw press and belt dewaterers, flotation units and accompanying wastewater treatment equipment.",
+    "eyebrow": "Products",
+    "title": "Products",
+    "description": "Multi-disc screw press and belt dewaterers, flotation and wastewater treatment equipment manufactured, supplied and rented by {name}.",
+    "accessoriesTitle": "Accessory Equipment & Spare Parts",
+    "noProductsYet": "No products in this category yet.",
+    "accessoryImageLabel": "{category} photo",
+    "compare": {
+      "eyebrow": "Equipment Selection Guide",
+      "title": "Which type of sludge press should you choose?",
+      "description": "A quick comparison of our two main sludge press lines. Our engineer will advise precisely based on your actual flow rate and sludge type.",
+      "ctaAskEngineer": "Ask an engineer",
+      "criterionHeader": "Criterion",
+      "columnTruc": "Multi-Disc Screw",
+      "columnBangTai": "Belt",
+      "rows": [
+        { "criterion": "Sludge dryness / separation efficiency", "truc": "[High]", "bangTai": "[Medium]" },
+        { "criterion": "Operating mode", "truc": "Continuous, automatic", "bangTai": "Continuous" },
+        { "criterion": "Installation footprint", "truc": "[Compact]", "bangTai": "[Medium]" },
+        { "criterion": "Suited for", "truc": "Small stations, low staffing", "bangTai": "High flow rate, biological sludge" }
+      ]
+    }
+  },
+  "CategorySidebar": {
+    "categoriesLabel": "Product Categories"
+  },
+  "CategoryPage": {
+    "introPlaceholder": "[A 2-3 sentence intro with the primary keyword.]",
+    "faqPrice": "How much does a {category} cost?",
+    "faqSuitability": "What wastewater/sludge type is a {category} suited for?",
+    "faqMaintenance": "How often does it need periodic maintenance?",
+    "faqPlaceholderAnswer": "[Answer provided by the business.]",
+    "titleTag": "{category} - Quote, specifications, nationwide installation",
+    "ctaConsult": "Get equipment advice",
+    "foundCount": "Found {count} products",
+    "noProductsYet": "No products in this category yet.",
+    "sortLabel": "Sort",
+    "sortNewest": "Newest",
+    "sortPowerAscending": "Power, ascending",
+    "rentalCtaTitle": "Need to rent instead of buy?",
+    "rentalCtaLink": "See rental equipment",
+    "whatIsTitle": "What is a {category}?",
+    "seoContentPlaceholder": "[300–600 word SEO content: construction, operating principle, applications, how to choose capacity.]",
+    "faqTitle": "Frequently Asked Questions",
+    "quoteCardTitle": "Request a Quick Quote"
+  },
+  "ProductPage": {
+    "metaTitle": "{name} - Quote, Specifications, Installation",
+    "metaDescription": "{name}: technical specifications, quote and on-site installation. Free site survey, {months}-month warranty.",
+    "valuePlaceholder": "[value]",
+    "dimensionsLabel": "Dimensions L×W×H (mm)",
+    "weightLabel": "Weight (kg)",
+    "faqFlowRate": "What sludge flow rate does this machine suit?",
+    "faqDelivery": "What are the delivery and installation times?",
+    "faqPlaceholderAnswer": "[Answer provided by the business.]",
+    "codePlaceholder": "[CODE]",
+    "originPlaceholder": "[ORIGIN]",
+    "inStock": "In Stock",
+    "hasRental": "Available for Rent",
+    "codeLabel": "Code: {code}",
+    "originLabel": "Origin: {origin}",
+    "priceLabel": "Price",
+    "priceOnRequest": "Contact us",
+    "ctaGetQuote": "Get a quote",
+    "ctaZaloChat": "Zalo Chat",
+    "ctaAskRental": "Ask about renting this",
+    "ctaDownloadCatalog": "Download PDF catalog",
+    "callConsult": "Call for advice",
+    "trustSurvey": "Free site survey",
+    "trustInstallation": "On-site installation",
+    "trustWarranty": "{months}-month warranty",
+    "trustParts": "Spare parts in stock",
+    "productContentLabel": "Product contents",
+    "tabDescription": "Description",
+    "tabSpecsShort": "Specs",
+    "tabSpecsFull": "Technical Specifications",
+    "tabFaq": "FAQ",
+    "descriptionTitle": "About {name}",
+    "descriptionPlaceholder": "[Construction, operating principle, applications. Content lives in the HTML.]",
+    "descriptionImageLabel": "Illustrative photo / video in the description",
+    "specHeaderLabel": "Specification",
+    "specHeaderValue": "Value",
+    "specsPlaceholder": "Technical specifications will be added soon.",
+    "relatedTitle": "Related Products",
+    "relatedViewAll": "View all →",
+    "quoteCardTitle": "Get a Quote for {name}",
+    "jsonLdDescription": "{name}: technical specifications, quote and on-site installation.",
+    "keySpecs": {
+      "MULTI_DISC_SCREW_PRESS": [
+        { "label": "Capacity", "unit": "kg DS/h" },
+        { "label": "Number of discs", "unit": "discs" },
+        { "label": "Motor", "unit": "kW" },
+        { "label": "Rotation speed", "unit": "rpm" }
+      ],
+      "BELT_FILTER_PRESS": [
+        { "label": "Belt width", "unit": "mm" },
+        { "label": "Belt speed", "unit": "m/min" },
+        { "label": "Motor", "unit": "kW" },
+        { "label": "Processing capacity", "unit": "kg DS/h" }
+      ],
+      "SUPER_SHALLOW_DAF": [
+        { "label": "Processing flow rate", "unit": "m³/h" },
+        { "label": "Tank height", "unit": "mm" },
+        { "label": "Air compressor power", "unit": "kW" },
+        { "label": "Separation efficiency", "unit": "%" }
+      ],
+      "DEEP_PRESSURE_DAF": [
+        { "label": "Processing flow rate", "unit": "m³/h" },
+        { "label": "Air saturation pressure", "unit": "bar" },
+        { "label": "Power", "unit": "kW" },
+        { "label": "Surface loading rate", "unit": "m³/m²/h" }
+      ],
+      "FINE_SCREEN": [
+        { "label": "Slot size", "unit": "mm" },
+        { "label": "Processing flow rate", "unit": "m³/h" },
+        { "label": "Motor", "unit": "kW" },
+        { "label": "Material" }
+      ],
+      "ANTI_ROTATION_SCREEN": [
+        { "label": "Slot size", "unit": "mm" },
+        { "label": "Processing flow rate", "unit": "m³/h" },
+        { "label": "Motor", "unit": "kW" },
+        { "label": "Material" }
+      ],
+      "MANURE_SEPARATOR": [
+        { "label": "Processing flow rate", "unit": "m³/h" },
+        { "label": "Screw motor", "unit": "kW" },
+        { "label": "Vibrating screen size", "unit": "mm" },
+        { "label": "Material" }
+      ]
+    }
+  },
+  "SearchPage": {
+    "title": "Search",
+    "noResults": "No results found for <strong>“{query}”</strong>. Try searching by category name below.",
+    "prompt": "Enter a keyword to search for products or articles.",
+    "browseByCategory": "Browse by Product Category",
+    "productsHeading": "Products ({count})",
+    "articlesHeading": "News ({count})"
+  },
+  "ArticlePage": {
+    "publishedLabel": "Published",
+    "updatedLabel": "Updated",
+    "faqTitle": "Frequently Asked Questions",
+    "otherArticlesTitle": "Other News"
+  },
+  "RentalCard": {
+    "imageLabel": "Machine photo",
+    "status": { "AVAILABLE": "Available", "RENTED": "Rented Out" },
+    "priceOnRequest": "Rental price: Contact us",
+    "ctaRequest": "Request rental",
+    "ctaWaitlist": "Join waitlist"
+  },
+  "RentalPage": {
+    "metaTitle": "Sludge Press Rental - Plate-and-Frame, Belt, Screw | {name}",
+    "metaDescription": "Rental of plate-and-frame, belt and screw sludge presses for short-term or project-based sludge treatment needs. On-site delivery, installation and technical support.",
+    "eyebrow": "Service",
+    "title": "Sludge Press Rental",
+    "heroDescription": "Rent a plate-and-frame, belt or screw sludge press for short-term or project-based sludge treatment needs.",
+    "chipMinDuration": "Minimum rental [__] days",
+    "chipDelivery": "On-site delivery & installation",
+    "chipSupport": "Technical support during rental",
+    "ctaSendRequest": "Send rental request",
+    "processEyebrow": "Process",
+    "processTitle": "Rental Process",
+    "steps": [
+      { "title": "Send request", "text": "Tell us which machine, duration and location you need." },
+      { "title": "Consult & quote", "text": "Our engineer confirms a suitable machine and rental quote." },
+      { "title": "Sign contract", "text": "Agree on rental duration, deposit and delivery schedule." },
+      { "title": "Delivery & operation", "text": "Delivery, installation, test run and support during the rental." }
+    ],
+    "filterTitle": "Filter Rental Equipment",
+    "filterMachineType": "Machine Type",
+    "filterStatus": "Status",
+    "statusOptions": ["Available for Rent", "Currently Rented"],
+    "filterClear": "Clear filters",
+    "filterAll": "All",
+    "urgentTitle": "Need a machine urgently?",
+    "urgentCallNow": "Call now: {phone}",
+    "listReadyEyebrow": "Available Machines",
+    "listTitle": "Rental Equipment",
+    "availableCount": "{count} machines available",
+    "noMachinesYet": "No machines available for rent yet.",
+    "noMachinesMatchFilter": "No machines match the selected filters.",
+    "conditionsEyebrow": "Conditions",
+    "conditionsTitle": "Rental Conditions",
+    "conditions": [
+      { "label": "Minimum rental duration", "value": "[__] days" },
+      { "label": "Deposit", "value": "[Deposit amount, payment method]" },
+      { "label": "Rental price", "value": "Quoted by machine type, rental duration and project location" },
+      {
+        "label": "Delivery coverage",
+        "value": "Ho Chi Minh City and within a 300 km radius: transport and lifting cost support (site must accommodate a 10-ton crane truck). Beyond 300 km: truck transport support, lifting not included."
+      },
+      {
+        "label": "Installation & test run",
+        "value": "On-site guidance for process piping installation and operating procedures as soon as the equipment arrives, with technology handover to the customer's operating staff."
+      },
+      {
+        "label": "Operational support",
+        "value": "Technician on-site within 48 hours when support is needed; direct technician contact available at any time."
+      }
+    ],
+    "formEyebrow": "Rental Request",
+    "formTitle": "Send a Rental Request",
+    "formDescription": "Our engineer will call back to confirm the machine, delivery schedule and rental quote.",
+    "faqTitle": "Frequently Asked Questions",
+    "faqMinDuration": "What's the minimum rental duration?",
+    "faqDeposit": "Is a deposit required?",
+    "faqPricing": "How is the rental price calculated?",
+    "faqLiability": "Who is responsible if the machine breaks down?",
+    "faqPlaceholderAnswer": "[Answer provided by the business.]",
+    "faqLiabilityAnswer": "Quoc Bao is responsible for maintenance throughout the rental period; a technician is on-site within 48 hours of a breakdown, with 24/7 hotline support."
+  },
+  "RentalForm": {
+    "messageDetails": "Start date: {startDate} · Rental duration: {duration} · Location: {location}",
+    "companyLabel": "Company",
+    "productLabel": "Machine needed",
+    "productUnknown": "Not sure, need advice",
+    "startDateLabel": "Start date",
+    "durationLabel": "Expected rental duration",
+    "durationPlaceholder": "e.g. 2 weeks, 3 months",
+    "locationLabel": "Project location",
+    "locationPlaceholder": "Province/city, industrial park…",
+    "noteLabel": "Notes",
+    "notePlaceholder": "Sludge type, flow rate, installation conditions…",
+    "submit": "Send Rental Request"
+  },
+  "NewsPage": {
+    "metaTitle": "News - {name}",
+    "metaDescription": "Product news, events and completed projects from {name}.",
+    "heroDescription": "Product news, events and completed projects from {name}.",
+    "latestAndOthersLabel": "Latest news",
+    "empty": "No news yet.",
+    "latestTitle": "Latest News",
+    "latestImageLabel": "Latest article photo",
+    "imageLabel": "Photo",
+    "otherTitle": "Other News",
+    "viewAll": "View all"
+  },
+  "NewsCategoryPage": {
+    "metaTitle": "{category} - News",
+    "foundCount": "Found {count} articles",
+    "inIndustry": "in",
+    "clearFilter": "Clear filter",
+    "empty": "No articles in this category yet.",
+    "backToAll": "← All news"
+  },
+  "ContactPage": {
+    "metaTitle": "Contact {name}",
+    "metaDescription": "{name} contact information: hotline, email, office/workshop address and request form.",
+    "heroTitle": "Contact {name}",
+    "heroDescription": "Equipment advice, quotes, rentals or technical support. Call the hotline for the fastest response.",
+    "mapSectionLabel": "Map and office",
+    "channelHotline": "24/7 Hotline",
+    "channelZalo": "Zalo Chat",
+    "channelEmail": "Email",
+    "channelDownload": "Download",
+    "channelDownloadValue": "Company profile",
+    "formEyebrow": "Send a Request",
+    "formTitle": "Leave your details, our engineer will call back",
+    "formUrgentPrefix": "Response during business hours. For urgent needs, call",
+    "departmentsTitle": "Call the Right Department Directly",
+    "departmentsDescription": "No transfers — reach the right person straight away.",
+    "departments": [
+      { "name": "Sales Department", "desc": "{person} · Equipment advice, quotes" },
+      { "name": "Equipment Rental", "desc": "{person} · Availability, rental terms" },
+      { "name": "Technical & Warranty", "desc": "{person} · Installation, maintenance, repair" }
+    ],
+    "callDepartmentLabel": "Call {name}",
+    "zaloDepartmentLabel": "Zalo chat {name}",
+    "faqEyebrow": "FAQ",
+    "faqTitle": "Frequently Asked Questions /nBefore Contacting Us",
+    "faqNotFoundPrefix": "Didn't find your answer? Call",
+    "faqQuoteTime": "How long until I receive a quote?",
+    "faqPlaceholderAnswer": "[Answer provided by the business.]",
+    "faqSiteSurvey": "Do you offer on-site surveys?",
+    "faqSiteSurveyAnswer": "Yes. {name}'s engineer surveys the site, advises on technology and proposes a configuration suited to flow rate, wastewater characteristics and budget before quoting.",
+    "faqRentalPrep": "What do I need to prepare to rent equipment?",
+    "faqRentalPrepAnswer": "Just prepare the installation site and power supply; {name} handles transport, installation and on-site operating guidance. You can rent a trial run on your plant's own sludge before deciding to buy.",
+    "faqWarranty": "What about warranty and technical support?",
+    "faqWarrantyAnswer": "{months}-month warranty from handover, lifetime maintenance. A technician is on-site within 48 hours of a request, with 24/7 hotline support."
+  },
+  "ContactForm": {
+    "ariaLabel": "Send contact request",
+    "topicLabel": "What do you need help with",
+    "topics": {
+      "mua-may": "Buy equipment",
+      "thue-may": "Rent equipment",
+      "phu-tung-vai-loc": "Parts, filter cloth",
+      "bao-tri-sua-chua": "Maintenance, repair",
+      "khac": "Other"
+    },
+    "companyLabel": "Company",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Equipment type, sludge flow rate, location…"
+  },
+  "OfficeCard": {
+    "title": "Office & Workshop",
+    "mainOfficeTab": "Headquarters & Workshop",
+    "directions": "Directions",
+    "callNow": "Call Now"
+  },
+  "WarrantyPolicyPage": {
+    "metaTitle": "Warranty Policy | {name}",
+    "metaDescription": "Warranty policy for sludge press equipment supplied by {name}.",
+    "eyebrow": "Policy",
+    "sections": [
+      {
+        "title": "Warranty Coverage",
+        "body": "[Covered items: motors, hydraulic pumps, control cabinets... — content provided by the business.]"
+      },
+      {
+        "title": "Warranty Period",
+        "body": "New machines carry a {months}-month warranty from the handover date, or as agreed in the contract."
+      },
+      {
+        "title": "Warranty Conditions",
+        "body": "[Operated per the technical manual, no unauthorized repairs or use of non-genuine replacement parts.]"
+      },
+      {
+        "title": "Warranty Claim Process",
+        "body": "[Contact the hotline → technician receives and assesses remotely/on-site → repair or part replacement.]"
+      },
+      {
+        "title": "Warranty Exclusions",
+        "body": "[Damage from natural disasters, unauthorized hardware/software modification, or use outside the design's intended purpose.]"
+      }
+    ]
+  },
+  "PrivacyPolicyPage": {
+    "metaTitle": "Privacy Policy | {name}",
+    "metaDescription": "Privacy policy and customer information handling at {name}.",
+    "eyebrow": "Policy",
+    "sections": [
+      {
+        "title": "Purpose of Information Collection",
+        "body": "Information (name, phone number, company) is collected when you submit a quote or rental request, for the purpose of contacting you with advice and a quote."
+      },
+      {
+        "title": "Scope of Information Use",
+        "body": "Information is used internally by {name} only for contact, advice and customer care, and is not shared with third parties for commercial purposes."
+      },
+      {
+        "title": "Retention Period",
+        "body": "[Customer information retention period — content provided by the business.]"
+      },
+      {
+        "title": "Customer Rights",
+        "body": "Customers may request to edit, update or delete their submitted personal information by contacting us via hotline or email."
+      },
+      {
+        "title": "Security Commitment",
+        "body": "Information collection and processing complies with the Personal Data Protection Law 91/2025/QH15. Information is processed only after the customer has given consent via the form's checkbox."
+      }
+    ]
+  },
+  "HeaderSearch": {
+    "label": "Search products",
+    "placeholder": "Search for sludge presses…",
+    "submit": "Search"
+  },
+  "MobileBottomBar": {
+    "ariaLabel": "Quick contact",
+    "callNow": "Call Now",
+    "rentThisMachine": "Rent"
+  },
+  "TopBar": {
+    "mobileStrip": "Free site survey · {months}-month warranty",
+    "workingHours": "Hours: {hours} · Free nationwide site survey",
+    "zaloLabel": "Zalo: {zalo}",
+    "hotlineLabel": "Hotline: {phone}"
+  },
+  "Pagination": {
+    "ariaLabel": "Pagination",
+    "nextPage": "Next page"
+  },
+  "PageHeader": {
+    "pageTitleLabel": "Page title",
+    "breadcrumbLabel": "Breadcrumb"
+  },
+  "ProductGallery": {
+    "videoLabel": "Product video",
+    "mainImageLabel": "Main product photo",
+    "photoLabel": "Photo {n}",
+    "watchVideoLabel": "Watch product video"
+  },
+  "NotFoundPage": {
+    "metaTitle": "Page Not Found",
+    "title": "The page you requested was not found",
+    "description": "The page may have moved or hasn't been built yet. Head back home or call us for assistance.",
+    "backHome": "Back to Home"
+  },
+  "MapEmbed": {
+    "title": "Map: {address}"
+  },
+  "Hero": {
+    "ariaLabel": "Featured highlights",
+    "slideLabel": "Slide {n}",
+    "prevSlideLabel": "Previous slide",
+    "nextSlideLabel": "Next slide",
+    "slides": [
+      {
+        "tag": "FULL-SERVICE SLUDGE TREATMENT SOLUTIONS",
+        "title": "{name} – multi-disc screw press sludge dewaterers & super-shallow flotation units",
+        "desc": "Consulting, manufacturing and installation of multi-disc screw presses, super-shallow dissolved air flotation units and industrial/municipal wastewater treatment equipment.",
+        "primaryCta": "Get a quote",
+        "secondaryCta": "About us"
+      },
+      {
+        "tag": "SERVICE",
+        "title": "Wastewater treatment equipment rental, by project",
+        "desc": "On-site delivery, installation and technical support. Flexible rental terms.",
+        "primaryCta": "See rental equipment",
+        "secondaryCta": "Get a quote"
+      },
+      {
+        "tag": "DELIVERED PROJECTS",
+        "title": "Trusted by hundreds of wastewater treatment plants",
+        "desc": "From food processing and textile dyeing to chemicals and industrial parks nationwide.",
+        "primaryCta": "See products",
+        "secondaryCta": "About us"
+      }
+    ]
+  },
+  "Nav": {
+    "home": "Home",
+    "about": "About",
+    "products": "Products",
+    "rental": "Equipment Rental",
+    "news": "News",
+    "contact": "Contact",
+    "mainMenuLabel": "Main menu",
+    "openMenu": "Open menu",
+    "mobileMenuLabel": "Mobile menu",
+    "allProducts": "All products",
+    "serviceBadge": "Service"
+  },
+  "TrustStrip": {
+    "ariaLabel": "Service commitments",
+    "survey": { "title": "Free site survey", "text": "Engineer visits on-site" },
+    "quote": { "title": "Same-day quote", "text": "Call {hotline}" },
+    "installation": { "title": "Nationwide installation", "text": "Test run & handover" },
+    "warranty": { "title": "{months}-month warranty", "text": "Spare parts in stock" }
+  },
+  "Footer": {
+    "productsHeading": "Products",
+    "supportHeading": "Support",
+    "taxId": "Tax ID",
+    "hotline": "Hotline",
+    "email": "Email",
+    "copyright": "© {year} {legalName}. All rights reserved.",
+    "policyWarranty": "Warranty Policy",
+    "policyPrivacy": "Privacy Policy",
+    "linksLabel": "Links"
+  },
+  "Common": {
+    "viewAll": "View all",
+    "readMore": "Read more",
+    "getQuote": "Get a quote",
+    "sendRequest": "Send request",
+    "productCount": "{count, plural, one {# product} other {# products}}",
+    "articleImageLabel": "Article photo",
+    "productImageLabel": "Product photo",
+    "priceOnRequest": "Contact us",
+    "callLabel": "Call {phone}",
+    "callHotlineLabel": "Call hotline {phone}",
+    "zaloChat": "Zalo Chat",
+    "skipToContent": "Skip to main content",
+    "languageSwitcher": { "vi": "Tiếng Việt", "en": "English" },
+    "formInvalid": "Please check the information you entered"
+  }
+}

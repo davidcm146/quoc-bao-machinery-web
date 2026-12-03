@@ -1,5 +1,15 @@
 import type { Metadata } from "next"
-import type { BreadcrumbList, FAQPage, ItemList, LocalBusiness, WebSite, WithContext } from "schema-dts"
+import type {
+  Article,
+  BreadcrumbList,
+  FAQPage,
+  ItemList,
+  LocalBusiness,
+  Product,
+  Service,
+  WebSite,
+  WithContext,
+} from "schema-dts"
 
 import { siteConfig } from "@/config/site"
 import type { FaqItem } from "@/types/common"
@@ -138,5 +148,88 @@ export function itemListJsonLd(items: PageLink[]): WithContext<ItemList> {
       name: item.name,
       url: absoluteUrl(item.path),
     })),
+  }
+}
+
+/**
+ * Product schema for product detail pages. Prices are never fixed on this
+ * site ("Liên hệ"), so `offers` is omitted entirely rather than guessing one.
+ */
+export function productJsonLd({
+  name,
+  description,
+  path,
+  images,
+  sku,
+}: {
+  name: string
+  description: string
+  path: string
+  images: string[]
+  sku?: string
+}): WithContext<Product> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name,
+    description,
+    url: absoluteUrl(path),
+    image: images.map((src) => absoluteUrl(src)),
+    ...(sku && { sku }),
+    brand: { "@type": "Brand", name: siteConfig.name },
+  }
+}
+
+/** Service schema for the rental page (tech-spec §5). */
+export function serviceJsonLd({
+  name,
+  description,
+  path,
+}: {
+  name: string
+  description: string
+  path: string
+}): WithContext<Service> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: name,
+    name,
+    description,
+    url: absoluteUrl(path),
+    provider: { "@id": absoluteUrl("/#organization") },
+    areaServed: { "@type": "Country", name: "Vietnam" },
+  }
+}
+
+/** Article schema for knowledge-base posts. */
+export function articleJsonLd({
+  title,
+  description,
+  path,
+  authorName,
+  publishedAt,
+  updatedAt,
+  image,
+}: {
+  title: string
+  description: string
+  path: string
+  authorName: string
+  publishedAt: Date | null
+  updatedAt?: Date
+  image?: string
+}): WithContext<Article> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description,
+    url: absoluteUrl(path),
+    ...(image && { image: absoluteUrl(image) }),
+    author: { "@type": "Organization", name: authorName },
+    publisher: { "@id": absoluteUrl("/#organization") },
+    ...(publishedAt && { datePublished: publishedAt.toISOString() }),
+    ...(updatedAt && { dateModified: updatedAt.toISOString() }),
   }
 }

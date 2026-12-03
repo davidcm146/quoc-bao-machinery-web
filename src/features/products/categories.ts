@@ -1,4 +1,6 @@
-import type { LocalizedText } from "@/types/i18n"
+import type { Locale, LocalizedText } from "@/types/i18n"
+
+import type { CategorySummary } from "./schema"
 
 /**
  * The 7 machine types the business sells. There is no categories table:
@@ -48,7 +50,7 @@ export const productCategoryDefinitions = [
   },
   {
     code: "DEEP_PRESSURE_DAF",
-    featured: false,
+    featured: true,
     slug: { vi: "thiet-bi-tuyen-noi-ap-luc-sau", en: "deep-pressurized-flotation" },
     name: { vi: "Thiết bị tuyển nổi áp lực sâu", en: "Deep Pressurized Flotation Unit" },
     description: {
@@ -57,33 +59,60 @@ export const productCategoryDefinitions = [
     },
   },
   {
+    // "FINE_SCREEN" was named/described as a fine-mesh screen before the full company
+    // profile was available; the real product is a static (no motor, no moving parts)
+    // inclined screen — code kept as-is (see note on ANTI_ROTATION_SCREEN below), only
+    // the name/description were corrected. Slug unaffected: "tĩnh" and "tinh" both
+    // slugify to "tinh".
     code: "FINE_SCREEN",
     featured: false,
-    slug: { vi: "thiet-bi-luoc-rac-tinh", en: "fine-screen" },
-    name: { vi: "Thiết bị lược rác tinh", en: "Fine Screen" },
+    slug: { vi: "thiet-bi-luoc-rac-tinh", en: "static-screen" },
+    name: { vi: "Thiết bị lược rác tĩnh", en: "Static Screen" },
     description: {
-      vi: "Loại bỏ rác và sợi kích thước nhỏ ở đầu hệ thống, bảo vệ thiết bị phía sau.",
-      en: "Removes fine debris and fibres at the inlet to protect downstream equipment.",
+      vi: "Lược rác thô đầu hệ thống bằng song chắn tĩnh, không động cơ, gần như không tốn điện.",
+      en: "A static, motor-free inclined screen that removes coarse debris at the system inlet.",
     },
   },
   {
+    // Rotating mesh drum (not "anti-rotation" — the code predates this fix, kept as-is
+    // so it never has to change again if products already reference it).
     code: "ANTI_ROTATION_SCREEN",
     featured: false,
-    slug: { vi: "thiet-bi-luoc-rac-chong-quay", en: "anti-rotation-screen" },
-    name: { vi: "Thiết bị lược rác chống quay", en: "Anti-Rotation Screen" },
+    slug: { vi: "thiet-bi-luoc-rac-trong-quay", en: "rotary-drum-screen" },
+    name: { vi: "Thiết bị lược rác trống quay", en: "Rotary Drum Screen" },
     description: {
-      vi: "Lược rác tự động ở đầu vào hệ thống xử lý nước thải.",
-      en: "Automatic debris screening at the wastewater treatment inlet.",
+      vi: "Trống lưới quay liên tục, tách rác tinh lưu lượng lớn, tự làm sạch khi vận hành.",
+      en: "A continuously rotating mesh drum that screens fine debris at high flow and self-cleans in operation.",
     },
   },
   {
-    code: "HIGH_SPEED_REACTOR",
+    code: "RECTANGULAR_DAF",
     featured: false,
-    slug: { vi: "thiet-bi-phan-ung-sieu-toc", en: "high-speed-reactor" },
-    name: { vi: "Thiết bị phản ứng siêu tốc", en: "High-Speed Reactor" },
+    slug: { vi: "thiet-bi-tuyen-noi-kieu-vuong", en: "rectangular-daf" },
+    name: { vi: "Thiết bị tuyển nổi kiểu vuông", en: "Rectangular DAF Tank" },
     description: {
-      vi: "Keo tụ, tạo bông nhanh trước công đoạn lắng hoặc tuyển nổi.",
-      en: "Rapid coagulation and flocculation ahead of settling or flotation.",
+      vi: "Bể tuyển nổi khí hòa tan dạng chữ nhật, thiết kế riêng theo công suất và mặt bằng từng công trình.",
+      en: "A rectangular dissolved-air flotation tank, engineered to each site's capacity and floor plan.",
+    },
+  },
+  {
+    code: "MECHANICAL_BAR_SCREEN",
+    featured: false,
+    slug: { vi: "may-luoc-rac-tho", en: "mechanical-bar-screen" },
+    name: { vi: "Máy lược rác thô", en: "Mechanical Bar Screen" },
+    description: {
+      vi: "Lược cào tự động bằng xích, lắp tại mương dẫn hoặc hố thu, giảm công nạo vét thủ công.",
+      en: "A chain-driven automatic rake bar screen for intake channels and sumps, cutting manual debris removal.",
+    },
+  },
+  {
+    code: "MANURE_SEPARATOR",
+    featured: false,
+    slug: { vi: "may-tach-phan", en: "manure-separator" },
+    name: { vi: "Máy tách phân", en: "Manure Separator" },
+    description: {
+      vi: "Tách phân rắn khỏi nước thải chăn nuôi bằng trục vít ép kết hợp sàng rung.",
+      en: "Separates solid manure from livestock wastewater using a screw press and vibrating screen.",
     },
   },
 ] as const satisfies readonly ProductCategoryDefinition[]
@@ -98,4 +127,28 @@ export const productCategoryCodes = productCategoryDefinitions.map((category) =>
 
 export function getProductCategoryByCode(code: string) {
   return productCategoryDefinitions.find((category) => category.code === code)
+}
+
+/** Categories as shown in menus/cards/sidebars, in the page's own locale. */
+export function getProductCategories(locale: Locale): CategorySummary[] {
+  return productCategoryDefinitions.map((category) => ({
+    code: category.code,
+    slug: category.slug[locale],
+    name: category.name[locale],
+    description: category.description[locale],
+    featured: category.featured,
+  }))
+}
+
+/** The category page at `slug` in `locale` (each locale has its own slug). */
+export function getProductCategoryBySlug(slug: string, locale: Locale): CategorySummary | undefined {
+  const category = productCategoryDefinitions.find((c) => c.slug[locale] === slug)
+  if (!category) return undefined
+  return {
+    code: category.code,
+    slug: category.slug[locale],
+    name: category.name[locale],
+    description: category.description[locale],
+    featured: category.featured,
+  }
 }

@@ -1,4 +1,3 @@
-
 import "server-only"
 
 import { recordAuditLog } from "@/features/audit-logs/mutations"
@@ -12,37 +11,38 @@ import type { Article, ArticleInputData } from "./schema"
 
 type ArticleMutationResult = ActionResult<{ id: string }>
 
-/** Check duplicate slugs before writing. */
-async function findDuplicates(
+/** Checks duplicate slugs before writing; returns a field-level error for the form, or null. */
+async function findDuplicateSlug(
   tx: Prisma.TransactionClient,
   data: ArticleInputData,
-  excludeId?: bigint,
-): Promise<boolean> {
-  const duplicate = await tx.article.findFirst({
-    where: {
-      ...(excludeId ? { id: { not: excludeId } } : {}),
-      OR: [
-        { slugVi: data.slugVi },
-        ...(data.slugEn ? [{ slugEn: data.slugEn }] : []),
-      ],
-    },
-    select: { id: true },
-  })
+  excludeId?: bigint
+): Promise<ActionResult<never> | null> {
+  const [viDuplicate, enDuplicate] = await Promise.all([
+    tx.article.findFirst({
+      where: { ...(excludeId ? { id: { not: excludeId } } : {}), slugVi: data.slugVi },
+      select: { id: true },
+    }),
+    data.slugEn
+      ? tx.article.findFirst({
+          where: { ...(excludeId ? { id: { not: excludeId } } : {}), slugEn: data.slugEn },
+          select: { id: true },
+        })
+      : null,
+  ])
 
-  return duplicate !== null
+  if (viDuplicate) return fail("Slug bài viết đã tồn tại", { slugVi: ["Slug này đã được dùng"] })
+  if (enDuplicate) return fail("Slug bài viết đã tồn tại", { slugEn: ["Slug này đã được dùng"] })
+  return null
 }
 
 /** Create an article. */
-export async function createArticle(
-  data: ArticleInputData,
-): Promise<ArticleMutationResult> {
+export async function createArticle(data: ArticleInputData): Promise<ArticleMutationResult> {
   const actor = await requireAdmin()
 
   try {
     return await db.$transaction(async (tx) => {
-      if (await findDuplicates(tx, data)) {
-        return fail("Slug bài viết đã tồn tại")
-      }
+      const duplicateSlug = await findDuplicateSlug(tx, data)
+      if (duplicateSlug) return duplicateSlug
 
       const row = await tx.article.create({
         data: toArticleWriteData(data),
@@ -56,9 +56,9 @@ export async function createArticle(
         entityType: "ARTICLE",
         entityId: row.id,
         action: "CREATE",
-        changes: { 
-          after: snapshot(article)
-        }
+        changes: {
+          after: snapshot(article),
+        },
       })
 
       return ok({ id: row.id.toString() })
@@ -70,10 +70,7 @@ export async function createArticle(
 }
 
 /** Update an existing article. */
-export async function updateArticle(
-  id: bigint,
-  data: ArticleInputData,
-): Promise<ArticleMutationResult> {
+export async function updateArticle(id: bigint, data: ArticleInputData): Promise<ArticleMutationResult> {
   const actor = await requireAdmin()
 
   try {
@@ -84,9 +81,8 @@ export async function updateArticle(
 
       if (!existing) return fail("Không tìm thấy bài viết")
 
-      if (await findDuplicates(tx, data, id)) {
-        return fail("Slug bài viết đã tồn tại")
-      }
+      const duplicateSlug = await findDuplicateSlug(tx, data, id)
+      if (duplicateSlug) return duplicateSlug
 
       const before = toArticle(existing)
 
@@ -135,14 +131,14 @@ export async function deleteArticle(id: bigint): Promise<ActionResult> {
         where: { id },
       })
 
-      await recordAuditLog(tx,{
+      await recordAuditLog(tx, {
         actorType: "ADMIN",
         userId: actor.id,
         entityType: "ARTICLE",
         entityId: id,
         action: "DELETE",
         changes: {
-          before: snapshot(toArticle(existing)),
+          before: snapshot(before),
         },
       })
 

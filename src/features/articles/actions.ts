@@ -1,4 +1,3 @@
-
 "use server"
 
 import "server-only"
@@ -23,9 +22,7 @@ import { articleInputSchema, type ArticleInput } from "./schema"
 
 const INVALID_ID = "Bài viết không hợp lệ"
 
-export async function createArticleAction(
-  input: ArticleInput,
-): Promise<ActionResult<{ id: string }>> {
+export async function createArticleAction(input: ArticleInput): Promise<ActionResult<{ id: string }>> {
   if (!(await getSessionUser())) return fail(NOT_SIGNED_IN_MESSAGE)
 
   const parsed = articleInputSchema.safeParse(input)
@@ -38,7 +35,7 @@ export async function createArticleAction(
 
 export async function updateArticleAction(
   id: string,
-  input: ArticleInput,
+  input: ArticleInput
 ): Promise<ActionResult<{ id: string }>> {
   if (!(await getSessionUser())) return fail(NOT_SIGNED_IN_MESSAGE)
 

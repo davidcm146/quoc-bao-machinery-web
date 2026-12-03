@@ -14,11 +14,13 @@ import {
   productListItemSelect,
   productPathSelect,
   productSummarySelect,
+  rentalMachineSelect,
   toProduct,
   toProductDetail,
   toProductListItem,
   toProductPath,
   toProductSummary,
+  toRentalMachine,
 } from "./mappers"
 import {
   productListFilterSchema,
@@ -29,6 +31,7 @@ import {
   type ProductPath,
   type ProductSummary,
   type ProductSummaryQuery,
+  type RentalMachine,
 } from "./schema"
 
 /*
@@ -45,9 +48,10 @@ import {
 
 const isDefined = <T>(value: T | null): value is T => value !== null
 
-/** Products that have a page in `locale` (English needs name_en and slug_en). */
+/** Products that have a public page in `locale` (English needs name_en and
+ * slug_en; `published: false` hides a product from the whole public site). */
 function hasPageIn(locale: Locale): Prisma.ProductWhereInput {
-  return locale === "vi" ? {} : { nameEn: { not: null }, slugEn: { not: null } }
+  return { published: true, ...(locale === "en" && { nameEn: { not: null }, slugEn: { not: null } }) }
 }
 
 /** The product page at `slug` in `locale` (uses the slug_vi / slug_en index). */
@@ -71,6 +75,8 @@ export async function getProductSummaries({
   category,
   limit,
   excludeId,
+  page,
+  pageSize,
 }: ProductSummaryQuery): Promise<ProductSummary[]> {
   "use cache"
   cacheLife("max")
@@ -84,10 +90,48 @@ export async function getProductSummaries({
       ...(excluded !== null && { id: { not: excluded } }),
     },
     orderBy: newestFirst,
+    ...(pageSize ? { skip: ((page ?? 1) - 1) * pageSize, take: pageSize } : { take: limit }),
+    select: productSummarySelect,
+  })
+  return rows.map((row) => toProductSummary(row, locale)).filter(isDefined)
+}
+
+/** Product cards matching `query` (name, or slug_vi with diacritics stripped), for /tim-kiem. */
+export async function searchProducts(query: string, locale: Locale, limit = 8): Promise<ProductSummary[]> {
+  "use cache"
+  cacheLife("max")
+  cacheTag(cacheTags.products)
+
+  const searchSlug = slugify(query)
+  const rows = await db.product.findMany({
+    where: {
+      ...hasPageIn(locale),
+      OR: [
+        { nameVi: { contains: query, mode: "insensitive" } },
+        { nameEn: { contains: query, mode: "insensitive" } },
+        ...(searchSlug ? [{ slugVi: { contains: searchSlug } }] : []),
+      ],
+    },
+    orderBy: newestFirst,
     take: limit,
     select: productSummarySelect,
   })
   return rows.map((row) => toProductSummary(row, locale)).filter(isDefined)
+}
+
+/** Total product count in `locale` (category page pagination). */
+export async function getProductCount({
+  locale,
+  category,
+}: {
+  locale: Locale
+  category?: ProductSummaryQuery["category"]
+}): Promise<number> {
+  "use cache"
+  cacheLife("max")
+  cacheTag(cacheTags.products)
+
+  return db.product.count({ where: { ...hasPageIn(locale), ...(category && { category }) } })
 }
 
 /**
@@ -118,17 +162,34 @@ export async function getProductPaths(locale: Locale): Promise<ProductPath[]> {
   return rows.map((row) => toProductPath(row, locale)).filter(isDefined)
 }
 
+/** Rentable products for /cho-thue-may-ep-bun, newest first. A machine under
+ * maintenance isn't offered, so it's left off this page entirely. */
+export async function getRentalMachines(locale: Locale): Promise<RentalMachine[]> {
+  "use cache"
+  cacheLife("max")
+  cacheTag(cacheTags.products)
+
+  const rows = await db.product.findMany({
+    where: { ...hasPageIn(locale), rentable: true, rentalStatus: { not: "MAINTENANCE" } },
+    orderBy: newestFirst,
+    select: rentalMachineSelect,
+  })
+  return rows.map((row) => toRentalMachine(row, locale)).filter(isDefined)
+}
+
 /* ---- Admin (not cached, signed-in admin only) ---------------------- */
 
 /** Admin product table: filter by category, search by name, paginate. */
 export async function listProducts(filter: ProductListFilter = {}): Promise<ProductList> {
   await requireAdmin()
-  const { category, search, page, pageSize } = productListFilterSchema.parse(filter)
+  const { category, search, rentable, published, page, pageSize } = productListFilterSchema.parse(filter)
 
   // "may ep" should find "Máy ép…": also match slug_vi, which has no diacritics.
   const searchSlug = search ? slugify(search) : ""
   const where: Prisma.ProductWhereInput = {
     ...(category && { category }),
+    ...(rentable !== undefined && { rentable }),
+    ...(published !== undefined && { published }),
     ...(search && {
       OR: [
         { nameVi: { contains: search, mode: "insensitive" } },
@@ -149,6 +210,19 @@ export async function listProducts(filter: ProductListFilter = {}): Promise<Prod
     db.product.count({ where }),
   ])
   return { items: rows.map(toProductListItem), total, page, pageSize }
+}
+
+/** Per-category product counts, for the Admin category tabs. */
+export async function getProductCategoryCounts(): Promise<Record<string, number>> {
+  await requireAdmin()
+  const rows = await db.product.groupBy({ by: ["category"], _count: true })
+  return Object.fromEntries(rows.map((row) => [row.category, row._count]))
+}
+
+/** Machines currently out on rent (dashboard stat tile). */
+export async function getRentedMachineCount(): Promise<number> {
+  await requireAdmin()
+  return db.product.count({ where: { rentable: true, rentalStatus: "RENTED" } })
 }
 
 /** Edit form. `id` comes from the URL; an invalid one is simply "not found". */

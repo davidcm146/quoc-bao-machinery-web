@@ -1,20 +1,21 @@
-import Link from "next/link"
-import { ClockIcon, MailIcon, MapPinIcon, PhoneIcon, ReceiptTextIcon } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 
-import { Separator } from "@/components/ui/separator"
-import { Logo } from "@/components/layout/logo"
-import { footerNav, productCategoryNav, siteConfig } from "@/config/site"
-import type { NavItem } from "@/types/nav"
+import { Link } from "@/i18n/navigation"
+import { MapEmbed } from "@/components/contact/map-embed"
+import { getFooterNav, siteConfig } from "@/config/site"
+import { getTypedLocale } from "@/i18n/get-locale"
 
-function FooterLinks({ title, items }: { title: string; items: NavItem[] }) {
+type ResolvedLink = { href: string; label: string }
+
+function FooterLinks({ title, items }: { title: string; items: ResolvedLink[] }) {
   return (
-    <nav aria-label={title} className="flex flex-col gap-3">
-      <h2 className="text-sm font-bold tracking-wide uppercase">{title}</h2>
-      <ul className="flex flex-col gap-2 text-sm">
+    <nav aria-label={title} className="flex flex-col gap-1">
+      <strong className="mb-1.5 text-base text-white">{title}</strong>
+      <ul className="flex flex-col gap-1">
         {items.map((item) => (
           <li key={item.href}>
-            <Link href={item.href} className="text-muted-foreground hover:text-primary">
-              {item.title}
+            <Link href={item.href} className="text-on-dark-muted hover:text-white">
+              {item.label}
             </Link>
           </li>
         ))}
@@ -23,78 +24,86 @@ function FooterLinks({ title, items }: { title: string; items: NavItem[] }) {
   )
 }
 
-/** Cached so the footer can still be prerendered (Cache Components). */
-async function CurrentYear() {
+/** Isolated in its own cached function so reading the date doesn't force the
+ *  rest of the footer to opt out of static rendering (Cache Components). */
+async function getCurrentYear() {
   "use cache"
   return new Date().getFullYear()
 }
 
-export function SiteFooter() {
+export async function SiteFooter() {
   const { contact } = siteConfig
+  const locale = await getTypedLocale()
+  const footerNav = getFooterNav(locale)
+  const t = await getTranslations("Footer")
+  const tNav = await getTranslations("Nav")
+  const year = await getCurrentYear()
+
+  const productLinks: ResolvedLink[] = footerNav.products.map((item) => ({ href: item.href, label: item.title }))
+  const supportLinks: ResolvedLink[] = footerNav.support.map((item) => ({ href: item.href, label: tNav(item.title) }))
+  const policyLinks: ResolvedLink[] = footerNav.policies.map((item) => ({ href: item.href, label: t(item.title) }))
+  const allLinks = [...productLinks, ...supportLinks, ...policyLinks]
 
   return (
-    <footer className="mt-auto bg-surface">
-      <div className="container-page grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        {/* Company info – NAP (name/address/phone) must match the LocalBusiness JSON-LD */}
-        <div className="flex flex-col gap-4">
-          <Logo />
-          <p className="text-sm text-muted-foreground">{siteConfig.description}</p>
-          <address className="flex flex-col gap-2 text-sm not-italic">
-            <span className="flex gap-2">
-              <MapPinIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
-              {contact.address}
-            </span>
-            <span className="flex gap-2">
-              <ReceiptTextIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
-              MST: {contact.taxId}
-            </span>
-          </address>
-        </div>
-
-        <FooterLinks title="Sản phẩm" items={productCategoryNav} />
-        <FooterLinks title="Hỗ trợ khách hàng" items={[...footerNav.support, ...footerNav.policies]} />
-
-        <div className="flex flex-col gap-3">
-          <h2 className="text-sm font-bold tracking-wide uppercase">Liên hệ</h2>
-          <ul className="flex flex-col gap-2.5 text-sm">
-            <li>
-              <a href={contact.hotlineHref} className="flex gap-2 font-semibold text-primary">
-                <PhoneIcon className="mt-0.5 size-4 shrink-0" aria-hidden />
-                Hotline: {contact.hotline}
-              </a>
-            </li>
-            <li>
-              <a
-                href={`mailto:${contact.email}`}
-                className="flex gap-2 text-muted-foreground hover:text-primary"
-              >
-                <MailIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
-                {contact.email}
-              </a>
-            </li>
-            <li className="flex gap-2 text-muted-foreground">
-              <ClockIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
-              {contact.workingHours}
-            </li>
-          </ul>
-        </div>
+    <footer className="mt-auto bg-brand-dark pb-16 text-sm leading-relaxed text-on-dark-muted md:pb-0">
+      <div className="container-page flex flex-col gap-4 py-8 md:hidden">
+        <strong className="text-lg text-white">{siteConfig.name}</strong>
+        <span>{contact.address}</span>
+        <span>
+          {t("taxId")}: {contact.taxId}
+        </span>
+        <span>
+          {t("hotline")}:{" "}
+          <a href={contact.hotlineHref} className="text-on-dark-muted hover:text-white">
+            {contact.hotline}
+          </a>
+        </span>
+        <span>
+          {t("email")}:{" "}
+          <a href={`mailto:${contact.email}`} className="text-on-dark-muted hover:text-white">
+            {contact.email}
+          </a>
+        </span>
+        <nav aria-label={t("linksLabel")} className="flex flex-wrap gap-x-3 gap-y-1.5 border-t border-white/12 pt-4">
+          {allLinks.map((item) => (
+            <Link key={item.href} href={item.href} className="text-on-dark-muted hover:text-white">
+              {item.label}
+            </Link>
+          ))}
+        </nav>
       </div>
 
-      <Separator />
+      <div className="container-page hidden gap-8 py-14 md:grid md:grid-cols-2 lg:grid-cols-4">
+        <MapEmbed address={contact.address} className="min-h-43 w-full rounded-xl border-0" />
 
-      <div className="container-page flex flex-col gap-2 py-5 pr-20 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between md:pr-28">
-        <p>
-          © <CurrentYear /> {siteConfig.legalName}. Bảo lưu mọi quyền.
+        <div className="flex flex-col gap-2">
+          <strong className="text-lg text-white">{siteConfig.name}</strong>
+          <span>{contact.address}</span>
+          <span>
+            {t("taxId")}: {contact.taxId}
+          </span>
+          <span>
+            {t("hotline")}:{" "}
+            <a href={contact.hotlineHref} className="text-on-dark-muted hover:text-white">
+              {contact.hotline}
+            </a>
+          </span>
+          <span>
+            {t("email")}:{" "}
+            <a href={`mailto:${contact.email}`} className="text-on-dark-muted hover:text-white">
+              {contact.email}
+            </a>
+          </span>
+        </div>
+
+        <FooterLinks title={t("productsHeading")} items={productLinks} />
+        <FooterLinks title={t("supportHeading")} items={[...supportLinks, ...policyLinks]} />
+      </div>
+
+      <div className="border-t border-white/12">
+        <p className="container-page py-4 text-xs">
+          {t("copyright", { year, legalName: siteConfig.legalName })}
         </p>
-        <ul className="flex gap-4">
-          {footerNav.policies.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href} className="hover:text-primary">
-                {item.title}
-              </Link>
-            </li>
-          ))}
-        </ul>
       </div>
     </footer>
   )

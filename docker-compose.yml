@@ -1,22 +1,35 @@
-# Local PostgreSQL for development: `docker compose up -d`
-# Matches DATABASE_URL in .env.example. Skip this if Postgres is installed locally.
+# Local PostgreSQL for development: `pnpm db:up`
+# (= `docker compose --env-file .env.local up -d`). Skip this if Postgres is installed locally.
+# Credentials come from .env.local (never committed); keep DATABASE_URL in sync with them.
+#
+# The password is passed as a Docker secret (a file inside the container), never as an
+# environment variable, so `docker compose config` and `docker inspect` do not show it.
 services:
   db:
     image: postgres:18-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: quoc_bao_machinery
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_DB: ${POSTGRES_DB:-quoc_bao_machinery}
+    secrets:
+      - postgres_password
     ports:
-      - "5432:5432"
+      # Only reachable from this machine, not from the local network.
+      - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d quoc_bao_machinery"]
+      test: ["CMD-SHELL", 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
       interval: 5s
       timeout: 3s
       retries: 10
+
+secrets:
+  postgres_password:
+    # Value of POSTGRES_PASSWORD in .env.local. Postgres reads it only when the volume
+    # is first created: changing it later needs ALTER USER … PASSWORD as well.
+    environment: POSTGRES_PASSWORD
 
 volumes:
   pgdata:

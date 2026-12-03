@@ -1,6 +1,11 @@
 import "server-only"
 
+import { cookies } from "next/headers"
 import { cache } from "react"
+
+import { db } from "@/lib/db"
+
+import { SESSION_COOKIE, verifySessionToken } from "./session-cookie"
 
 /**
  * The signed-in admin, as passed to admin queries and mutations.
@@ -21,14 +26,31 @@ export class UnauthorizedError extends Error {
 }
 
 /**
- * Current admin from the session, or null.
+ * Current admin from the session cookie, or null. Re-checks the user still
+ * exists and is active on every request (so deactivating a user revokes
+ * access immediately, even though the cookie itself is stateless).
  * Wrapped in React `cache()`, so an action and the mutation it calls share one
  * lookup per request.
- * TODO(auth): read the session cookie and load the active user from `users`.
- * Until then it always returns null, so every admin action is refused (safe default).
  */
 export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
-  return null
+  const store = await cookies()
+  const token = store.get(SESSION_COOKIE)?.value
+  if (!token) return null
+
+  const payload = verifySessionToken(token)
+  if (!payload) return null
+
+  let userId: bigint
+  try {
+    userId = BigInt(payload.userId)
+  } catch {
+    return null
+  }
+
+  const user = await db.user.findUnique({ where: { id: userId } })
+  if (!user || !user.isActive) return null
+
+  return { id: user.id, username: user.username }
 })
 
 /** For admin pages, queries and mutations: throws when nobody is signed in. */

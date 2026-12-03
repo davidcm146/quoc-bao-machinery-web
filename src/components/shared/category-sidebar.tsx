@@ -1,20 +1,23 @@
-import Link from "next/link"
-import { ChevronRightIcon, MenuIcon, PhoneIcon } from "lucide-react"
+import { Link } from "@/i18n/navigation"
+import { ChevronRightIcon, MenuIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
 
-import { productCategoryNav, siteConfig } from "@/config/site"
+import { getProductCategoryNav } from "@/config/site"
+import { useTypedLocale } from "@/i18n/get-locale"
 import { cn } from "@/lib/utils"
 
-/**
- * "Danh mục sản phẩm" panel + consult box from the mockups (category, product
- * and article pages). Pass the current category href to highlight it.
- */
+/** "Danh mục sản phẩm" panel + consult box (category, product and article pages). */
 export function CategorySidebar({ activeHref }: { activeHref?: string }) {
+  const t = useTranslations("CategorySidebar")
+  const locale = useTypedLocale()
+  const productCategoryNav = getProductCategoryNav(locale)
+
   return (
-    <aside className="flex flex-col gap-4">
-      <nav aria-label="Danh mục sản phẩm" className="overflow-hidden rounded-lg border bg-card">
+    <aside className="hidden flex-col gap-4 lg:flex">
+      <nav aria-label={t("categoriesLabel")} className="overflow-hidden rounded-lg border bg-card">
         <p className="flex items-center gap-2 bg-brand-dark px-4 py-3 text-sm font-bold text-brand-dark-foreground">
           <MenuIcon className="size-4" aria-hidden />
-          Danh mục sản phẩm
+          {t("categoriesLabel")}
         </p>
         <ul className="divide-y">
           {productCategoryNav.map((category) => {
@@ -37,14 +40,6 @@ export function CategorySidebar({ activeHref }: { activeHref?: string }) {
           })}
         </ul>
       </nav>
-
-      <div className="flex flex-col gap-1 rounded-lg bg-primary p-4 text-primary-foreground">
-        <p className="font-bold">Cần tư vấn chọn máy?</p>
-        <a href={siteConfig.contact.hotlineHref} className="flex items-center gap-1.5 text-sm">
-          <PhoneIcon className="size-3.5" aria-hidden />
-          Gọi kỹ sư: {siteConfig.contact.hotline}
-        </a>
-      </div>
     </aside>
   )
 }

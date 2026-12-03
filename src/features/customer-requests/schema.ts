@@ -37,11 +37,22 @@ export const customerRequestFormSchema = z.object({
   type: customerRequestTypeSchema.default("BUY"),
   customerName: z.string().trim().min(2, "Vui lòng nhập họ tên").max(100),
   phone: vnPhoneSchema,
-  email: z.email("Email không hợp lệ").max(255).optional(),
+  // An empty text input registers as `""`, not `undefined`; without the
+  // `z.literal("")` branch, a blank (optional) field fails its own validator.
+  email: z
+    .union([z.literal(""), z.email("Email không hợp lệ").max(255)])
+    .optional()
+    .transform((value) => value || undefined),
   companyName: z.string().trim().max(200).optional(),
-  message: z.string().trim().max(1000).optional(),
-  /** Auto-attached when sent from a product page. */
-  productId: idSchema.optional(),
+  // 1200, not 1000: some forms (rental) prepend a details line (date/duration/
+  // location) to whatever the visitor typed, so the raw textarea needs headroom.
+  message: z.string().trim().max(1200, "Nội dung quá dài, vui lòng rút gọn").optional(),
+  /** Auto-attached when sent from a product page, or picked from a <select> that
+   * also offers "chưa rõ" as `""`. */
+  productId: z
+    .union([z.literal(""), idSchema])
+    .optional()
+    .transform((value) => value || undefined),
 })
 export type CustomerRequestFormInput = z.input<typeof customerRequestFormSchema>
 export type CustomerRequestFormData = z.output<typeof customerRequestFormSchema>
@@ -52,3 +63,26 @@ export const customerRequestStatusInputSchema = z.object({
   status: customerRequestStatusSchema,
 })
 export type CustomerRequestStatusInput = z.infer<typeof customerRequestStatusInputSchema>
+
+/** Admin list filters. */
+export const customerRequestListFilterSchema = z.object({
+  status: customerRequestStatusSchema.optional(),
+  type: customerRequestTypeSchema.optional(),
+  /** Matches name, phone or company, case-insensitive. */
+  search: z.string().trim().max(100).optional(),
+  page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce.number().int().min(1).max(100).default(20),
+})
+export type CustomerRequestListFilter = z.input<typeof customerRequestListFilterSchema>
+
+/** One row of the Admin leads table, with the product name resolved (vi) for display. */
+export type CustomerRequestListItem = CustomerRequest & {
+  productName: string | null
+}
+
+export type CustomerRequestList = {
+  items: CustomerRequestListItem[]
+  total: number
+  page: number
+  pageSize: number
+}

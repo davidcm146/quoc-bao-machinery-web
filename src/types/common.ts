@@ -1,5 +1,7 @@
 import { z } from "zod"
 
+import { imageKeySchema, videoKeySchema } from "@/lib/storage/rules"
+
 /*
  * Building blocks shared by the entity schemas in src/features/*.
  * Each entity schema mirrors one database table (camelCase field names, as in
@@ -34,40 +36,83 @@ export const faqItemSchema = z.object({
 })
 export type FaqItem = z.infer<typeof faqItemSchema>
 
-/**
- * One item of an `images` JSONB column. The file lives in object storage; only
- * its URL is stored. Alt text is required in Vietnamese (accessibility + image SEO)
- * and optional in English (falls back to Vietnamese on English pages).
- * Width/height let next/image reserve space and avoid layout shift.
- */
 export const imageSchema = z.object({
-  url: z.string().trim().min(1),
+  key: imageKeySchema,
   altVi: z.string().trim().min(1, "Vui lòng nhập mô tả ảnh (alt)").max(200),
   altEn: z
     .string()
     .trim()
     .max(200)
-    .nullable()
-    .default(null)
+    .nullish()
     .transform((value) => value || null),
-  width: z.number().int().positive().nullable().default(null),
-  height: z.number().int().positive().nullable().default(null),
+  width: z
+    .number()
+    .int()
+    .positive()
+    .nullish()
+    .transform((value) => value ?? null),
+  height: z
+    .number()
+    .int()
+    .positive()
+    .nullish()
+    .transform((value) => value ?? null),
 })
 export type StoredImage = z.output<typeof imageSchema>
 
-/** One item of a `videos` JSONB column: a YouTube link or an uploaded file URL. */
-export const videoSchema = z.object({
-  url: z.url("Link video không hợp lệ"),
-})
+const YOUTUBE_HOSTS = new Set([
+  "youtube.com",
+  "www.youtube.com",
+  "m.youtube.com",
+  "youtube-nocookie.com",
+  "www.youtube-nocookie.com",
+])
+const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/
+
+export function youtubeId(link: string): string | null {
+  let url: URL
+  try {
+    url = new URL(link)
+  } catch {
+    return null
+  }
+  const id =
+    url.hostname === "youtu.be"
+      ? url.pathname.slice(1)
+      : YOUTUBE_HOSTS.has(url.hostname)
+        ? url.pathname === "/watch"
+          ? url.searchParams.get("v")
+          : url.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/)?.[1]
+        : null
+  return id && YOUTUBE_ID.test(id) ? id : null
+}
+
+export const videoSchema = z.discriminatedUnion("kind", [
+  z.object({
+    kind: z.literal("YOUTUBE"),
+    url: z
+      .string()
+      .trim()
+      .refine((value) => youtubeId(value) !== null, "Link YouTube không hợp lệ"),
+  }),
+  z.object({
+    kind: z.literal("FILE"),
+    key: videoKeySchema,
+  }),
+])
 export type StoredVideo = z.infer<typeof videoSchema>
 
-/** An image as a page renders it: alt already resolved for the page's locale. */
+/** An image as a page renders it: URL built from the key, alt resolved for the page's locale. */
 export type ImageView = {
   url: string
   alt: string
   width: number | null
   height: number | null
 }
+
+/** A video as a page renders it: an embedded YouTube player, or a <video> element. */
+export type VideoView =
+  { kind: "YOUTUBE"; youtubeId: string; url: string } | { kind: "FILE"; url: string; contentType: string }
 
 /** Vietnamese phone: 0xxxxxxxxx or +84xxxxxxxxx; spaces, dots and dashes are stripped. */
 export const vnPhoneSchema = z

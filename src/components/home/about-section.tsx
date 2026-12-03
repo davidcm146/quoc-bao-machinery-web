@@ -1,0 +1,86 @@
+import { Link } from "@/i18n/navigation"
+import { ArrowRightIcon, CalendarIcon, DownloadIcon, SettingsIcon, TruckIcon, WrenchIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
+
+import { Button } from "@/components/ui/button"
+import { StackedPhotos } from "@/components/shared/stacked-photos"
+import { siteConfig } from "@/config/site"
+
+const FEATURE_ICONS = [SettingsIcon, TruckIcon, WrenchIcon, CalendarIcon]
+
+/** design-spec "Trang chủ" §5 "Về chúng tôi": stacked photos + rotating badge + tabs. */
+export function AboutSection() {
+  const t = useTranslations("About")
+  const features = FEATURE_ICONS.map((icon, i) => ({
+    icon,
+    title: t(`features.${i}.title`),
+    text: t(`features.${i}.text`),
+  }))
+
+  return (
+    <section
+      aria-labelledby="about-title"
+      className="container-page grid gap-10 py-14 md:py-20 lg:grid-cols-2"
+    >
+      <div data-reveal className="relative">
+        <StackedPhotos
+          photos={[
+            { label: t("photoLabel"), src: "/brand/site/cnc-laser-cutting.jpg" },
+            { label: t("sitePhotoLabel"), src: "/brand/site/crane-lifting-tank-site.jpg" },
+          ]}
+        />
+        <div className="absolute -bottom-5 -left-5 flex size-24 items-center justify-center rounded-full bg-primary">
+          {/* Only the dashed ring spins — the text inside stays upright and readable */}
+          <span
+            aria-hidden
+            className="animate-spin-slow absolute inset-0 rounded-full border-2 border-dashed border-gold"
+          />
+          <div className="flex flex-col text-center text-primary-foreground">
+            <span className="text-lg font-extrabold">9+</span>
+            <span className="px-2 text-[10px] leading-tight">{t("yearsExperience")}</span>
+          </div>
+        </div>
+      </div>
+
+      <div data-reveal className="flex flex-col gap-5">
+        <span className="flex items-center gap-2.5 text-xs font-extrabold tracking-[0.1em] text-primary uppercase">
+          <span aria-hidden className="h-0.75 w-7 rounded-full bg-primary" />
+          {t("eyebrow")}
+        </span>
+        <h2 id="about-title" className="text-2xl font-bold md:text-[2rem]">
+          {t("title")}
+        </h2>
+        <p className="text-muted-foreground">{t("description", { name: siteConfig.name })}</p>
+
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {features.map(({ icon: Icon, title, text }, index) => (
+            <li key={index} className="flex items-start gap-3">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-primary">
+                <Icon className="size-4.5" aria-hidden />
+              </span>
+              <div className="flex flex-col">
+                <strong className="text-sm font-bold text-brand-dark">{title}</strong>
+                <span className="text-xs text-muted-foreground">{text}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex flex-wrap gap-3 pt-1">
+          <Button asChild size="lg" className="h-11 px-5">
+            <Link href="/gioi-thieu">
+              {t("ctaAbout")}
+              <ArrowRightIcon data-icon="inline-end" />
+            </Link>
+          </Button>
+          <Button asChild size="lg" variant="outline" className="h-11 px-5">
+            <a href="#" data-event="download_catalog" data-event-file="ho-so-nang-luc">
+              <DownloadIcon data-icon="inline-start" />
+              {t("ctaCatalog")}
+            </a>
+          </Button>
+        </div>
+      </div>
+    </section>
+  )
+}

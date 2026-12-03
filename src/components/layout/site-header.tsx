@@ -1,6 +1,6 @@
 import { PhoneIcon } from "lucide-react"
+import { useTranslations } from "next-intl"
 
-import { Button } from "@/components/ui/button"
 import { HeaderSearch } from "@/components/layout/header-search"
 import { Logo } from "@/components/layout/logo"
 import { MainNav } from "@/components/layout/main-nav"
@@ -9,40 +9,34 @@ import { TopBar } from "@/components/layout/top-bar"
 import { siteConfig } from "@/config/site"
 
 export function SiteHeader() {
+  const t = useTranslations("Common")
   const { contact } = siteConfig
 
   return (
-    <header className="sticky top-0 z-40 bg-background shadow-xs lg:static lg:shadow-none">
+    <header className="sticky top-0 z-40 border-b bg-background shadow-xs">
       <TopBar />
 
-      <div className="container-page flex h-16 items-center gap-3 md:h-20 md:gap-6">
-        <MobileNav />
-        <Logo className="mr-auto lg:mr-0" />
-
-        <HeaderSearch className="hidden max-w-2xl flex-1 md:flex" />
-
-        <a
-          href={contact.hotlineHref}
-          className="hidden shrink-0 items-center gap-2.5 lg:flex"
-          aria-label={`Gọi hotline ${contact.hotline}`}
-        >
-          <span className="flex size-10 items-center justify-center rounded-full bg-accent text-primary">
-            <PhoneIcon className="size-4" aria-hidden />
-          </span>
-          <span className="flex flex-col leading-tight">
-            <span className="text-xs text-muted-foreground">Hotline 24/7</span>
-            <span className="text-lg font-bold text-primary">{contact.hotline}</span>
-          </span>
-        </a>
-
-        <Button asChild size="icon-lg" className="lg:hidden" aria-label="Gọi hotline">
-          <a href={contact.hotlineHref}>
-            <PhoneIcon />
-          </a>
-        </Button>
+      <div className="container-page hidden items-center gap-6 lg:flex">
+        <Logo />
+        <MainNav />
+        <HeaderSearch className="w-65 shrink-0" />
       </div>
 
-      <MainNav />
+      <div className="container-page flex h-16 items-center gap-3 lg:hidden">
+        <MobileNav />
+        <Logo className="mr-auto" />
+        <a
+          href={contact.hotlineHref}
+          aria-label={t("callHotlineLabel", { phone: contact.hotline })}
+          className="relative flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"
+        >
+          <span className="absolute inset-0 animate-ping rounded-full bg-primary/40 motion-reduce:hidden" />
+          <PhoneIcon className="relative size-5" aria-hidden />
+        </a>
+      </div>
+      <div className="container-page pb-2.5 lg:hidden">
+        <HeaderSearch />
+      </div>
     </header>
   )
 }

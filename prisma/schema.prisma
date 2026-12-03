@@ -60,6 +60,9 @@ model Product {
   faqsEn           Json     @default("[]") @map("faqs_en")
   images           Json     @default("[]") // [{ url, altVi, altEn, width, height }]; first = main image
   videos           Json     @default("[]") // [{ url }]: YouTube link or uploaded file URL
+  rentable         Boolean  @default(false) // shown on /cho-thue-may-ep-bun when true
+  rentalStatus     String?  @map("rental_status") @db.VarChar(20) // AVAILABLE | RENTED | MAINTENANCE; null when not rentable
+  published        Boolean  @default(true) // false hides the product from the whole public site (Admin toggle, next to Edit)
   createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt        DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 
@@ -68,6 +71,8 @@ model Product {
   @@index([slugVi])
   @@index([slugEn])
   @@index([category])
+  @@index([rentable])
+  @@index([published])
   @@map("products")
 }
 

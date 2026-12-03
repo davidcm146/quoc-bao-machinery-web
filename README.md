@@ -37,10 +37,10 @@ One Next.js app serves both parts:
    cp .env.example .env.local
    ```
 
-3. Start a local database (skip this if PostgreSQL is already installed and `DATABASE_URL` points to it):
+3. Start a local database (skip this if PostgreSQL is already installed and `DATABASE_URL` points to it). It uses `POSTGRES_PASSWORD` from `.env.local`, so set that first and put the same password in `DATABASE_URL`:
 
    ```bash
-   docker compose up -d
+   pnpm db:up
    ```
 
 4. Create the tables:
@@ -65,6 +65,8 @@ One Next.js app serves both parts:
 | `pnpm lint`       | Lint                                                            |
 | `pnpm typecheck`  | Type check                                                      |
 | `pnpm format`     | Format all files                                                |
+| `pnpm db:up`      | Start the local PostgreSQL container (reads `.env.local`)       |
+| `pnpm db:down`    | Stop it (data is kept in the `pgdata` volume)                   |
 | `pnpm db:migrate` | Apply migrations locally (and create one after a schema change) |
 | `pnpm db:deploy`  | Apply migrations in production / CI, before `pnpm start`        |
 | `pnpm db:reset`   | Drop the local database and rebuild it from the migrations      |
@@ -122,12 +124,3 @@ Defined in `src/app/globals.css`:
 | Dark green #0f3d22  | Headings, table headers, dark sections |
 | Light green #eef6ef | Top bar, alternate sections, footer    |
 | Blue #0068ff        | Zalo button                            |
-
-## To do
-
-- [ ] Admin sign-in
-- [ ] Image and video uploads
-- [ ] Connect the public pages to the database (products, articles, projects) and add them to the sitemap
-- [ ] Replace the placeholder company details, logo and photos
-- [ ] Product, article and FAQ structured data on the detail pages
-- [ ] Analytics events (quote submitted, call, Zalo, catalog download)

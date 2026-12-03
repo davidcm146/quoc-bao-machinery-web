@@ -7,7 +7,12 @@ import { env } from "@/lib/env"
 
 function createPrismaClient() {
   return new PrismaClient({
-    adapter: new PrismaPg({ connectionString: env.DATABASE_URL }),
+    adapter: new PrismaPg({
+      connectionString: env.DATABASE_URL,
+      // The adapter sends dates as UTC without an offset; a server set to another
+      // timezone (e.g. Asia/Ho_Chi_Minh) would store them hours off.
+      options: "-c timezone=UTC",
+    }),
     log: env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
   })
 }

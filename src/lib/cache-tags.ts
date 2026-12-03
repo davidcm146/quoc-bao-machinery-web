@@ -8,4 +8,5 @@
 export const cacheTags = {
   products: "products",
   articles: "articles",
+  customerRequests: "customer-requests",
 } as const
