@@ -1,7 +1,7 @@
 import Link from "next/link"
 import type { Metadata } from "next"
 import { ArrowRightIcon, FileTextIcon, InboxIcon, MailIcon, TruckIcon } from "lucide-react"
-
+import { connection } from "next/server"
 import { LeadStatusPill, LeadTypePill } from "@/components/admin/pill"
 import { siteConfig } from "@/config/site"
 import { getArticleCount } from "@/features/articles/queries"
@@ -23,6 +23,7 @@ export const metadata: Metadata = {
 export const instant = false
 
 export default async function AdminDashboardPage() {
+  await connection()
   const sevenDaysAgo = new Date()
   sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7)
   const startOfToday = new Date()
