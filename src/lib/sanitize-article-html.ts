@@ -43,7 +43,7 @@ export function sanitizeArticleHtml(html: string): string {
     allowedAttributes: {
       a: ["href", "target", "rel"],
       img: ["src", "alt", "width", "height"],
-      video: ["src", "controls"],
+      video: ["src", "controls", "preload", "playsinline"],
       iframe: ["src", "class", "allowfullscreen", "frameborder"],
       div: ["data-type", "data-src", "data-slug", "data-category-slug", "data-name", "class"],
       span: ["class"],

@@ -603,7 +603,7 @@
     "videoLabel": "Video sản phẩm",
     "mainImageLabel": "Ảnh chính sản phẩm",
     "photoLabel": "Ảnh {n}",
-    "watchVideoLabel": "Xem video sản phẩm"
+    "videoThumbLabel": "Video {n}"
   },
   "NotFoundPage": {
     "metaTitle": "Không tìm thấy trang",

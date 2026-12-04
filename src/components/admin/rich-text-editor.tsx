@@ -17,6 +17,7 @@ import {
   ListIcon,
   PackageIcon,
   QuoteIcon,
+  SquarePlayIcon,
   TableIcon,
   VideoIcon,
 } from "lucide-react"
@@ -30,6 +31,7 @@ import { uploadFile } from "@/lib/storage/upload"
 import { cn } from "@/lib/utils"
 
 const IMAGE_ACCEPT = Object.keys(uploadKinds.image.types).join(",")
+const VIDEO_ACCEPT = Object.keys(uploadKinds.video.types).join(",")
 
 /** Parses a YouTube URL into its embeddable `/embed/VIDEO_ID` form, or null if it isn't one. */
 function youtubeEmbedUrl(url: string): string | null {
@@ -63,6 +65,9 @@ export function RichTextEditor({
   const [pickingProduct, setPickingProduct] = useState(false)
   const [uploadingImage, setUploadingImage] = useState(false)
   const imageInputRef = useRef<HTMLInputElement>(null)
+  // Upload progress 0–1 while a video file is uploading, null otherwise.
+  const [videoProgress, setVideoProgress] = useState<number | null>(null)
+  const videoInputRef = useRef<HTMLInputElement>(null)
 
   const editor = useEditor({
     immediatelyRender: false,
@@ -89,7 +94,7 @@ export function RichTextEditor({
           "[&_blockquote]:my-2 [&_blockquote]:border-l-2 [&_blockquote]:border-primary [&_blockquote]:pl-3 [&_blockquote]:italic " +
           "[&_a]:text-primary [&_a]:underline " +
           "[&_table]:my-2 [&_table]:border-collapse [&_td]:border [&_td]:border-[#D3E6D9] [&_td]:p-2 [&_th]:border [&_th]:border-[#D3E6D9] [&_th]:bg-[#F8FBF9] [&_th]:p-2 " +
-          "[&_img]:my-2 [&_img]:max-w-full [&_img]:rounded-lg",
+          "[&_img]:my-2 [&_img]:max-w-full [&_img]:rounded-lg [&_video]:my-2 [&_video]:max-h-96 [&_video]:bg-black",
       },
     },
   })
@@ -141,7 +146,20 @@ export function RichTextEditor({
     editor.chain().focus().setImage({ src: result.file.url, alt }).run()
   }
 
-  function handleVideo() {
+  /** Uploads an MP4/WebM to R2 and inserts it as a <video> player in the content. */
+  async function handleVideoFileSelected(file: File) {
+    if (!editor) return
+    setVideoProgress(0)
+    const result = await uploadFile(file, { folder: "articles", kind: "video", onProgress: setVideoProgress })
+    setVideoProgress(null)
+    if (!result.ok) {
+      toast.error(result.error)
+      return
+    }
+    editor.chain().focus().insertContent({ type: "videoEmbed", attrs: { src: result.file.url, embedUrl: null } }).run()
+  }
+
+  function handleVideoLink() {
     if (!editor) return
     const src = window.prompt("Link video (YouTube hoặc URL tệp .mp4)")
     if (!src) return
@@ -208,7 +226,24 @@ export function RichTextEditor({
             if (file) void handleImageFileSelected(file)
           }}
         />
-        <AddBlockButton label="Video" icon={VideoIcon} onClick={handleVideo} />
+        <AddBlockButton
+          label={videoProgress === null ? "Video" : `Đang tải ${Math.round(videoProgress * 100)}%`}
+          icon={VideoIcon}
+          onClick={() => videoInputRef.current?.click()}
+          disabled={videoProgress !== null}
+        />
+        <input
+          ref={videoInputRef}
+          type="file"
+          accept={VIDEO_ACCEPT}
+          hidden
+          onChange={(event) => {
+            const file = event.target.files?.[0]
+            event.target.value = ""
+            if (file) void handleVideoFileSelected(file)
+          }}
+        />
+        <AddBlockButton label="YouTube" icon={SquarePlayIcon} onClick={handleVideoLink} />
         <AddBlockButton label="Bảng" icon={TableIcon} onClick={handleTable} />
         <div className="relative">
           <AddBlockButton label="Sản phẩm" icon={PackageIcon} onClick={() => setPickingProduct((v) => !v)} />
