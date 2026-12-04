@@ -33,7 +33,7 @@ import {
  * Used by: public pages: latest articles, articles by category, article page by slug_vi / slug_en; Admin: article list.
  *
  * Public reads: cached with "use cache", tagged `articles`. Every article write
- * calls updateTag(cacheTags.articles), so pages refresh right after an Admin
+ * calls refreshPublicPages(cacheTags.articles), so pages refresh right after an Admin
  * edit; articles only change through Admin, hence cacheLife("max"). `locale` is
  * always required so an English page can never get Vietnamese data by accident.
  *

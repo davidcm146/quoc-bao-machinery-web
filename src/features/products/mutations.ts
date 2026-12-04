@@ -35,8 +35,9 @@ import type { ProductInputData } from "./schema"
  *                                after the response (only once the transaction committed)
  *
  * Input is already validated by productInputSchema (./actions). Callers refresh
- * the cache afterwards: updateTag(cacheTags.products) in a Server Action,
- * revalidateTag(cacheTags.products, "max") anywhere else.
+ * the cache afterwards: refreshPublicPages(cacheTags.products) in a Server Action;
+ * anywhere else revalidateTag(cacheTags.products, "max") plus
+ * revalidatePath("/[locale]", "layout") (see src/lib/refresh-public-pages.ts).
  */
 
 const NOT_FOUND = "Không tìm thấy sản phẩm"
