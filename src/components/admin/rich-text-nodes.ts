@@ -49,7 +49,8 @@ export const VideoEmbed = Node.create({
         ["iframe", { src: embedUrl, class: "aspect-video w-full rounded-lg", allowfullscreen: "true", frameborder: "0" }],
       ]
     }
-    return ["div", wrapperAttrs, ["video", { src, controls: "true", class: "w-full rounded-lg" }]]
+    // preload=metadata: fetch only the first frame and duration until the reader presses play.
+    return ["div", wrapperAttrs, ["video", { src, controls: "true", preload: "metadata", playsinline: "true", class: "w-full rounded-lg" }]]
   },
 })
 

@@ -30,10 +30,10 @@ export type UploadContentType = {
   [K in UploadKind]: keyof (typeof uploadKinds)[K]["types"]
 }[UploadKind]
 
-/** Which kinds each folder accepts (articles have images only; videos are YouTube links there). */
+/** Which kinds each folder accepts. Article videos go inside the content HTML (rich-text editor). */
 export const uploadFolders = {
   products: ["image", "video"],
-  articles: ["image"],
+  articles: ["image", "video"],
 } as const satisfies Record<string, readonly UploadKind[]>
 
 export type UploadFolder = keyof typeof uploadFolders
