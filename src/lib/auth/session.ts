@@ -1,6 +1,7 @@
 import "server-only"
 
 import { cookies } from "next/headers"
+import { connection } from "next/server"
 import { cache } from "react"
 
 import { db } from "@/lib/db"
@@ -37,6 +38,9 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
   const token = store.get(SESSION_COOKIE)?.value
   if (!token) return null
 
+  // The expiry check reads the clock; a prefetch may already see cookies but must
+  // not read the time, so this part waits for the real request.
+  await connection()
   const payload = verifySessionToken(token)
   if (!payload) return null
 

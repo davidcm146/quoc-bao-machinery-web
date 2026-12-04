@@ -14,6 +14,7 @@ import { JsonLd } from "@/components/seo/json-ld"
 import { PageHeader } from "@/components/shared/page-header"
 import { siteConfig } from "@/config/site"
 import type { FaqItem } from "@/types/common"
+import { getTypedLocale } from "@/i18n/get-locale"
 import { createMetadata, faqJsonLd } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
@@ -27,6 +28,7 @@ const DEPARTMENT_NAMES = [
 export async function generateMetadata() {
   const t = await getTranslations("ContactPage")
   return createMetadata({
+    locale: await getTypedLocale(),
     title: t("metaTitle", { name: siteConfig.name }),
     description: t("metaDescription", { name: siteConfig.name }),
     path: "/lien-he",

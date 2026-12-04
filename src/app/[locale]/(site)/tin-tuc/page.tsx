@@ -19,6 +19,7 @@ const GROUPS: ArticleCategory[] = ["PRODUCT", "EVENT", "PROJECT"]
 export async function generateMetadata() {
   const t = await getTranslations("NewsPage")
   return createMetadata({
+    locale: await getTypedLocale(),
     title: t("metaTitle", { name: siteConfig.name }),
     description: t("metaDescription", { name: siteConfig.name }),
     path: routes.news(),
@@ -83,6 +84,8 @@ export default async function NewsPage() {
               <ImagePlaceholder
                 label={latest.image?.alt ?? t("latestImageLabel")}
                 src={latest.image?.url}
+                sizes="(min-width: 1024px) 55vw, 100vw"
+                priority
                 className="aspect-video rounded-none"
               />
               <div className="flex flex-col gap-2 p-5">
@@ -110,6 +113,7 @@ export default async function NewsPage() {
                     <ImagePlaceholder
                       label={article.image?.alt ?? t("imageLabel")}
                       src={article.image?.url}
+                      sizes="80px"
                       className="aspect-square w-20 shrink-0 [&>span]:hidden"
                     />
                     <div className="flex flex-col gap-1">
@@ -144,6 +148,7 @@ export default async function NewsPage() {
                     <ImagePlaceholder
                       label={article.image?.alt ?? t("imageLabel")}
                       src={article.image?.url}
+                      sizes="96px"
                       className="h-17 w-24 shrink-0 rounded-md [&>span]:hidden"
                     />
                     <div className="flex flex-col gap-1">
@@ -192,6 +197,7 @@ export default async function NewsPage() {
                     <ImagePlaceholder
                       label={article.image?.alt ?? t("imageLabel")}
                       src={article.image?.url}
+                      sizes="112px"
                       className="h-20 w-28 shrink-0 rounded-md [&>span]:hidden"
                     />
                     <div className="flex flex-col gap-1.5">

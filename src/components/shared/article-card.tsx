@@ -15,7 +15,12 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border bg-card">
-      <ImagePlaceholder label={t("articleImageLabel")} className="aspect-video rounded-none" />
+      <ImagePlaceholder
+        label={article.image?.alt || t("articleImageLabel")}
+        src={article.image?.url}
+        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+        className="aspect-video rounded-none"
+      />
       <div className="flex flex-1 flex-col gap-2 p-5">
         <div className="flex items-center gap-2">
           <NewsCategoryBadge category={article.category} />

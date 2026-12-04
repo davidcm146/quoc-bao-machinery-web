@@ -21,7 +21,12 @@ export function RentalCard({ machine }: { machine: RentalMachine }) {
   return (
     <article className="group relative flex h-full gap-3 rounded-lg border bg-card p-3 transition-shadow hover:shadow-md sm:flex-col sm:gap-2">
       <div className="relative w-28 shrink-0 sm:w-full">
-        <ImagePlaceholder label={image?.alt ?? t("imageLabel")} src={image?.url} className="aspect-[4/3] w-full" />
+        <ImagePlaceholder
+          label={image?.alt ?? t("imageLabel")}
+          src={image?.url}
+          sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
+          className="aspect-[4/3] w-full"
+        />
         <span
           className={cn(
             "absolute top-2 left-2 rounded-md px-2 py-1 text-xs font-bold",

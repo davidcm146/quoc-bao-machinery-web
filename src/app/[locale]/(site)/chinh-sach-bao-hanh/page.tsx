@@ -2,11 +2,13 @@ import { getTranslations } from "next-intl/server"
 
 import { PageHeader } from "@/components/shared/page-header"
 import { siteConfig } from "@/config/site"
+import { getTypedLocale } from "@/i18n/get-locale"
 import { createMetadata } from "@/lib/seo"
 
 export async function generateMetadata() {
   const t = await getTranslations("WarrantyPolicyPage")
   return createMetadata({
+    locale: await getTypedLocale(),
     title: t("metaTitle", { name: siteConfig.name }),
     description: t("metaDescription", { name: siteConfig.name }),
     path: "/chinh-sach-bao-hanh",

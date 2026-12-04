@@ -11,6 +11,7 @@ import {
   type ImageView,
   type VideoView,
 } from "@/types/common"
+import type { LocalePaths } from "@/lib/seo"
 import type { Locale } from "@/types/i18n"
 
 import { productCategoryCodes, type ProductCategoryCode } from "./categories"
@@ -197,4 +198,6 @@ export type ProductPath = {
   categorySlug: string
   slug: string
   updatedAt: Date
+  /** The same product in every locale it is translated into (hreflang in the sitemap). */
+  paths: LocalePaths
 }

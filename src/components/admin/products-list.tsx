@@ -140,7 +140,7 @@ export function ProductsList({
                 <tr key={product.id} className="border-b border-[#EEF4F0] last:border-0 hover:bg-[#F4FAF6]">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
-                      <ImagePlaceholder label="Ảnh" src={product.image?.url} className="size-13 shrink-0" />
+                      <ImagePlaceholder label="Ảnh" src={product.image?.url} sizes="52px" className="size-13 shrink-0" />
                       <div className="flex flex-col gap-0.5">
                         <strong className="line-clamp-1 text-sm font-bold text-brand-dark">
                           {product.nameVi}

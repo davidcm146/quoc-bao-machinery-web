@@ -4,12 +4,13 @@ import { getTranslations } from "next-intl/server"
 
 import { Button } from "@/components/ui/button"
 import { siteConfig } from "@/config/site"
+import { getTypedLocale } from "@/i18n/get-locale"
 import { createMetadata } from "@/lib/seo"
 
 // Next.js adds `noindex` to 404 responses automatically.
 export async function generateMetadata() {
   const t = await getTranslations("NotFoundPage")
-  return createMetadata({ title: t("metaTitle") })
+  return createMetadata({ locale: await getTypedLocale(), title: t("metaTitle") })
 }
 
 /** Catches every `notFound()` call inside `[locale]/(site)` (product, category,

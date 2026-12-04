@@ -20,7 +20,7 @@ import { getTypedLocale } from "@/i18n/get-locale"
 import { routing } from "@/i18n/routing"
 import { cn } from "@/lib/utils"
 import { routes } from "@/lib/routes"
-import { createMetadata, faqJsonLd, itemListJsonLd } from "@/lib/seo"
+import { categoryPaths, createMetadata, faqJsonLd, itemListJsonLd } from "@/lib/seo"
 import type { FaqItem } from "@/types/common"
 import type { Locale } from "@/types/i18n"
 
@@ -79,9 +79,11 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/san-pham
 
   const { title } = await getCategoryContent(category)
   return createMetadata({
+    locale,
     title: title ?? category.name,
     description: category.description,
     path: routes.category(category.slug),
+    paths: categoryPaths(category.code),
   })
 }
 

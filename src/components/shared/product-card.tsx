@@ -16,6 +16,7 @@ export function ProductCard({ product }: { product: ProductSummary }) {
       <ImagePlaceholder
         label={image?.alt ?? t("productImageLabel")}
         src={image?.url}
+        sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
         className="aspect-[4/3] w-full"
       />
       <h3 className="line-clamp-2 text-sm font-bold md:text-base">

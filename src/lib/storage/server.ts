@@ -35,7 +35,8 @@ import { detectFileType, SNIFF_BYTES } from "./sniff"
 
 const UPLOAD_URL_TTL_SECONDS = 5 * 60
 
-export const STORAGE_NOT_CONFIGURED = "Chưa cấu hình Cloudflare R2 (R2_*), không thể tải lên"
+export const STORAGE_NOT_CONFIGURED =
+  "Chưa cấu hình Cloudflare R2 (R2_* và NEXT_PUBLIC_MEDIA_URL), không thể tải lên"
 
 type Storage = { client: S3Client; bucket: string }
 
@@ -45,8 +46,11 @@ function getStorage(): Storage | null {
   if (storage !== undefined) return storage
 
   const { R2_ACCOUNT_ID, R2_BUCKET, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY } = env
+  // Without the public URL an upload would succeed but never display (mediaUrl
+  // would point at this site), so it counts as part of the configuration.
+  const hasPublicUrl = Boolean(process.env.NEXT_PUBLIC_MEDIA_URL)
   storage =
-    R2_ACCOUNT_ID && R2_BUCKET && R2_ACCESS_KEY_ID && R2_SECRET_ACCESS_KEY
+    R2_ACCOUNT_ID && R2_BUCKET && R2_ACCESS_KEY_ID && R2_SECRET_ACCESS_KEY && hasPublicUrl
       ? {
           bucket: R2_BUCKET,
           client: new S3Client({
@@ -61,6 +65,18 @@ function getStorage(): Storage | null {
           }),
         }
       : null
+  if (!storage && (R2_ACCOUNT_ID || R2_BUCKET || R2_ACCESS_KEY_ID || R2_SECRET_ACCESS_KEY)) {
+    const missing = Object.entries({
+      R2_ACCOUNT_ID,
+      R2_BUCKET,
+      R2_ACCESS_KEY_ID,
+      R2_SECRET_ACCESS_KEY,
+      NEXT_PUBLIC_MEDIA_URL: process.env.NEXT_PUBLIC_MEDIA_URL,
+    })
+      .filter(([, value]) => !value)
+      .map(([name]) => name)
+    console.error(`[storage] uploads disabled, missing: ${missing.join(", ")} (see .env.example)`)
+  }
   return storage
 }
 

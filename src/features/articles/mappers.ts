@@ -2,6 +2,7 @@ import type { Prisma, Article as ArticleRow } from "@/generated/prisma/client"
 
 import { mainImageView, parseImages, toImageView } from "@/lib/media"
 import { sanitizeArticleHtml } from "@/lib/sanitize-article-html"
+import { articlePaths } from "@/lib/seo"
 import { faqItemSchema } from "@/types/common"
 import { pickLocale, type Locale } from "@/types/i18n"
 
@@ -137,5 +138,9 @@ export function toArticlePath(row: ArticlePathRow, locale: Locale): ArticlePath 
   const page = pageIn(row, locale)
   if (!page) return null
 
-  return { slug: page.slug, updatedAt: row.updatedAt }
+  return {
+    slug: page.slug,
+    updatedAt: row.updatedAt,
+    paths: articlePaths({ vi: row.slugVi, en: hasEnglishPage(row) ? row.slugEn : null }),
+  }
 }

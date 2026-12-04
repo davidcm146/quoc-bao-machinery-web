@@ -17,7 +17,7 @@ import { getProductBySlug, getProductPaths, getProductSummaries } from "@/featur
 import { getTypedLocale } from "@/i18n/get-locale"
 import { routing } from "@/i18n/routing"
 import { routes } from "@/lib/routes"
-import { createMetadata, faqJsonLd, productJsonLd } from "@/lib/seo"
+import { createMetadata, faqJsonLd, productJsonLd, productPaths } from "@/lib/seo"
 import { parseSpecRows } from "@/lib/specs"
 
 /**
@@ -29,9 +29,12 @@ export const instant = false
 
 export async function generateStaticParams() {
   const paths = await Promise.all(routing.locales.map((locale) => getProductPaths(locale)))
-  return routing.locales.flatMap((locale, i) =>
+  const params = routing.locales.flatMap((locale, i) =>
     paths[i].map((p) => ({ locale, category: p.categorySlug, slug: p.slug }))
   )
+  // Cache Components needs at least one entry; with an empty database (first
+  // deploy) a placeholder is used, which the page answers with notFound().
+  return params.length > 0 ? params : [{ locale: routing.defaultLocale, category: "_", slug: "_" }]
 }
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/san-pham/[category]/[slug]">) {
@@ -42,9 +45,11 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/san-pham
 
   const t = await getTranslations("ProductPage")
   return createMetadata({
+    locale,
     title: t("metaTitle", { name: product.name }),
     description: t("metaDescription", { name: product.name, months: siteConfig.warrantyMonths }),
     path: routes.product(product.categorySlug, product.slug),
+    paths: productPaths(product.category, product.slugs),
   })
 }
 

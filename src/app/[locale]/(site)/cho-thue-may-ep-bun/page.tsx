@@ -21,6 +21,7 @@ const path = routes.rental()
 export async function generateMetadata() {
   const t = await getTranslations("RentalPage")
   return createMetadata({
+    locale: await getTypedLocale(),
     title: t("metaTitle", { name: siteConfig.name }),
     description: t("metaDescription"),
     path,

@@ -7,6 +7,16 @@
 FROM node:24-alpine AS base
 RUN corepack enable
 WORKDIR /app
+# Secrets are mounted as files (/run/secrets/<NAME>, see deploy/compose.yml) so
+# they never show in `docker inspect`; this turns each into an environment
+# variable for the process it starts.
+COPY --chmod=755 <<'EOF' /usr/local/bin/load-secrets
+#!/bin/sh
+for file in /run/secrets/*; do
+  [ -f "$file" ] && export "$(basename "$file")=$(cat "$file")"
+done
+exec "$@"
+EOF
 
 # ---- Dependencies (also generates the Prisma client) ----------------
 FROM base AS deps
@@ -17,6 +27,7 @@ RUN pnpm install --frozen-lockfile
 
 # ---- Migrations --------------------------------------------------------
 FROM deps AS migrator
+ENTRYPOINT ["load-secrets"]
 CMD ["pnpm", "exec", "prisma", "migrate", "deploy"]
 
 # ---- Build ---------------------------------------------------------------
@@ -32,17 +43,17 @@ ARG NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=
 # Public URL of the R2 bucket (src/lib/storage/rules.ts `mediaUrl()`) — uploaded
 # product/article images 404 at runtime if this is missing from the build.
 ARG NEXT_PUBLIC_MEDIA_URL=
-# Pages that read the database are prerendered during the build.
-ARG DATABASE_URL
 ARG DEPLOYMENT_ID=
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
     NEXT_PUBLIC_APP_ENV=$NEXT_PUBLIC_APP_ENV \
     NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=$NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION \
     NEXT_PUBLIC_MEDIA_URL=$NEXT_PUBLIC_MEDIA_URL \
-    DATABASE_URL=$DATABASE_URL \
     DEPLOYMENT_ID=$DEPLOYMENT_ID \
     NEXT_TELEMETRY_DISABLED=1
-RUN pnpm build
+# Pages that read the database are prerendered during the build. The connection
+# string (it holds the password) is a build secret: available to this step
+# only, never stored in an image layer or its history.
+RUN --mount=type=secret,id=database_url,env=DATABASE_URL pnpm build
 
 # ---- Runtime -------------------------------------------------------------
 FROM node:24-alpine AS runner
@@ -51,6 +62,7 @@ ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
     HOSTNAME=0.0.0.0
+COPY --from=base /usr/local/bin/load-secrets /usr/local/bin/load-secrets
 RUN addgroup -S -g 1001 nodejs && adduser -S -u 1001 -G nodejs nextjs \
  && mkdir -p .next/cache && chown -R nextjs:nodejs .next
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
@@ -58,4 +70,5 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 USER nextjs
 EXPOSE 3000
+ENTRYPOINT ["load-secrets"]
 CMD ["node", "server.js"]

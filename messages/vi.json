@@ -688,6 +688,7 @@
     "zaloChat": "Chat Zalo",
     "skipToContent": "Bỏ qua đến nội dung chính",
     "languageSwitcher": { "vi": "Tiếng Việt", "en": "English" },
-    "formInvalid": "Vui lòng kiểm tra lại thông tin đã nhập"
+    "formInvalid": "Vui lòng kiểm tra lại thông tin đã nhập",
+    "loading": "Đang tải…"
   }
 }
