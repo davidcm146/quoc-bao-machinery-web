@@ -6,7 +6,7 @@ import { siteConfig } from "@/config/site"
 import { createMetadata } from "@/lib/seo"
 
 // Next.js adds `noindex` to 404 responses automatically.
-export const metadata = createMetadata({ title: "Không tìm thấy trang" })
+export const metadata = createMetadata({ locale: "vi", title: "Không tìm thấy trang" })
 
 /**
  * Global 404 — only reached for a request that doesn't match the `[locale]`

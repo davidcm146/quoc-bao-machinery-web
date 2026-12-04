@@ -117,6 +117,7 @@ export function PostsList({
                       <ImagePlaceholder
                         label="Ảnh tin"
                         src={mainImageView(post.images, "vi")?.url}
+                        sizes="64px"
                         className="h-11 w-16 shrink-0"
                       />
                       <div className="flex flex-col gap-0.5">

@@ -4,6 +4,7 @@ import type { Metadata } from "next"
 import { LoginForm } from "@/components/admin/login-form"
 import { siteConfig } from "@/config/site"
 import { getSessionUser } from "@/lib/auth/session"
+import { getCurrentYear } from "@/lib/current-year"
 
 export const metadata: Metadata = {
   title: `Đăng nhập – Quản trị ${siteConfig.name}`,
@@ -17,6 +18,7 @@ export const instant = false
 export default async function AdminLoginPage() {
   const user = await getSessionUser()
   if (user) redirect("/admin")
+  const year = await getCurrentYear()
 
   return (
     <div className="flex min-h-screen flex-wrap">
@@ -59,7 +61,7 @@ export default async function AdminLoginPage() {
           </p>
         </div>
 
-        <p className="relative text-sm text-[#9CC4AA]">© {new Date().getFullYear()} {siteConfig.legalName}</p>
+        <p className="relative text-sm text-[#9CC4AA]">© {year} {siteConfig.legalName}</p>
       </div>
 
       <div className="flex flex-1 basis-120 items-center justify-center bg-[#F4F7F5] p-8">

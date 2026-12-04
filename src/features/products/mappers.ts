@@ -2,6 +2,7 @@ import { z } from "zod"
 
 import type { Prisma, Product as ProductRow } from "@/generated/prisma/client"
 import { mainImageView, parseImages, parseVideos, toImageView, toVideoView } from "@/lib/media"
+import { productPaths } from "@/lib/seo"
 import { faqItemSchema } from "@/types/common"
 import { pickLocale, type Locale } from "@/types/i18n"
 
@@ -196,5 +197,10 @@ export function toProductPath(row: ProductPathRow, locale: Locale): ProductPath 
   const page = pageIn(row, locale)
   if (!category || !page) return null
 
-  return { categorySlug: category.slug[locale], slug: page.slug, updatedAt: row.updatedAt }
+  return {
+    categorySlug: category.slug[locale],
+    slug: page.slug,
+    updatedAt: row.updatedAt,
+    paths: productPaths(category.code, { vi: row.slugVi, en: hasEnglishPage(row) ? row.slugEn : null }),
+  }
 }

@@ -21,6 +21,7 @@ const PRODUCTS_PER_GROUP = 4
 export async function generateMetadata() {
   const t = await getTranslations("ProductsPage")
   return createMetadata({
+    locale: await getTypedLocale(),
     title: t("metaTitle", { name: siteConfig.name }),
     description: t("metaDescription"),
     path: "/san-pham",

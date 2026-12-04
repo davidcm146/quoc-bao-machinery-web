@@ -13,7 +13,7 @@ import { getArticleBySlug, getArticlePaths, getArticleSummaries } from "@/featur
 import { getTypedLocale } from "@/i18n/get-locale"
 import { routing } from "@/i18n/routing"
 import { routes } from "@/lib/routes"
-import { articleJsonLd, createMetadata, faqJsonLd } from "@/lib/seo"
+import { articleJsonLd, articlePaths, createMetadata, faqJsonLd } from "@/lib/seo"
 
 /**
  * Every value is pre-rendered via `generateStaticParams` and the page has no
@@ -24,7 +24,10 @@ export const instant = false
 
 export async function generateStaticParams() {
   const paths = await Promise.all(routing.locales.map((locale) => getArticlePaths(locale)))
-  return routing.locales.flatMap((locale, i) => paths[i].map((p) => ({ locale, slug: p.slug })))
+  const params = routing.locales.flatMap((locale, i) => paths[i].map((p) => ({ locale, slug: p.slug })))
+  // Cache Components needs at least one entry; with an empty database (first
+  // deploy) a placeholder is used, which the page answers with notFound().
+  return params.length > 0 ? params : [{ locale: routing.defaultLocale, slug: "_" }]
 }
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/tin-tuc/[slug]">) {
@@ -34,9 +37,11 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/tin-tuc/
   if (!article) return {}
 
   return createMetadata({
+    locale,
     title: article.title,
     description: article.excerpt ?? undefined,
     path: routes.article(slug),
+    paths: articlePaths(article.slugs),
     type: "article",
   })
 }
@@ -81,7 +86,13 @@ export default async function ArticlePage({ params }: PageProps<"/[locale]/tin-t
           {article.excerpt && <p className="font-bold text-brand-dark">{article.excerpt}</p>}
 
           {coverImage && (
-            <ImagePlaceholder label={coverImage.alt} src={coverImage.url} className="h-72 w-full md:h-96" />
+            <ImagePlaceholder
+              label={coverImage.alt}
+              src={coverImage.url}
+              sizes="(min-width: 1024px) 65vw, 100vw"
+              priority
+              className="h-72 w-full md:h-96"
+            />
           )}
 
           {/* Admin-authored HTML from the rich-text editor; images/videos/product embeds live inside it. */}

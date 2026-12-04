@@ -12,43 +12,116 @@ import type {
 } from "schema-dts"
 
 import { siteConfig } from "@/config/site"
+import { getProductCategoryByCode } from "@/features/products/categories"
+import { routing } from "@/i18n/routing"
+import { routes } from "@/lib/routes"
 import type { FaqItem } from "@/types/common"
+import type { Locale } from "@/types/i18n"
 import type { PageLink } from "@/types/seo"
 
 export function absoluteUrl(path = "/") {
   return new URL(path, siteConfig.url).toString()
 }
 
+/** Path of the same page in each locale it exists in (without the `/en` prefix). */
+export type LocalePaths = Partial<Record<Locale, string>>
+
+/** `/san-pham` → `/en/san-pham` for English; Vietnamese (default) keeps no prefix. */
+export function localizedPath(path: string, locale: Locale): string {
+  if (locale === routing.defaultLocale) return path
+  return path === "/" ? `/${locale}` : `/${locale}${path}`
+}
+
+/**
+ * hreflang links: one per locale the page exists in, plus `x-default` (the
+ * Vietnamese page) for visitors whose language matches neither. Tells Google the
+ * /en page is the English version of the same page, not a duplicate.
+ */
+export function languageAlternates(paths: LocalePaths): Record<string, string> {
+  const languages: Record<string, string> = {}
+  for (const locale of routing.locales) {
+    const path = paths[locale]
+    if (path) languages[locale] = localizedPath(path, locale)
+  }
+  const fallback = paths[routing.defaultLocale]
+  if (fallback) languages["x-default"] = localizedPath(fallback, routing.defaultLocale)
+  return languages
+}
+
+/** A product category page in each locale (each has its own slug). */
+export function categoryPaths(code: string): LocalePaths {
+  const category = getProductCategoryByCode(code)
+  if (!category) return {}
+  return Object.fromEntries(routing.locales.map((l) => [l, routes.category(category.slug[l])]))
+}
+
+/** A product page in each locale it is translated into (`slugs.en` is null when not). */
+export function productPaths(categoryCode: string, slugs: Record<Locale, string | null>): LocalePaths {
+  const category = getProductCategoryByCode(categoryCode)
+  if (!category) return {}
+  const paths: LocalePaths = {}
+  for (const locale of routing.locales) {
+    const slug = slugs[locale]
+    if (slug) paths[locale] = routes.product(category.slug[locale], slug)
+  }
+  return paths
+}
+
+/** An article page in each locale it is translated into. */
+export function articlePaths(slugs: Record<Locale, string | null>): LocalePaths {
+  const paths: LocalePaths = {}
+  for (const locale of routing.locales) {
+    const slug = slugs[locale]
+    if (slug) paths[locale] = routes.article(slug)
+  }
+  return paths
+}
+
+const openGraphLocale: Record<Locale, string> = { vi: "vi_VN", en: "en_US" }
+
 type PageMetadataInput = {
+  /** Locale of the page being rendered. */
+  locale: Locale
   title?: string
   description?: string
+  /** This page's path, without the locale prefix. Omit for pages that should have no canonical (404). */
   path?: string
+  /**
+   * The page's path in every locale, when slugs differ per locale (products,
+   * articles, categories). Defaults to `path` in every locale (fixed pages).
+   */
+  paths?: LocalePaths
   images?: { url: string; alt?: string; width?: number; height?: number }[]
   type?: "website" | "article"
   noIndex?: boolean
 }
 
 export function createMetadata({
+  locale,
   title,
   description = siteConfig.description,
-  path = "/",
+  path,
+  paths,
   images,
   type = "website",
   noIndex = false,
-}: PageMetadataInput = {}): Metadata {
+}: PageMetadataInput): Metadata {
   const socialTitle = title ?? `${siteConfig.name} – ${siteConfig.tagline}`
+  const url = path ? localizedPath(path, locale) : undefined
+  const alternatePaths = paths ?? (path ? Object.fromEntries(routing.locales.map((l) => [l, path])) : {})
+
   return {
     // Omit the key entirely when not set, otherwise it overrides the layout default title.
     ...(title && { title }),
     description,
-    alternates: { canonical: path },
+    ...(url && { alternates: { canonical: url, languages: languageAlternates(alternatePaths) } }),
     openGraph: {
       type,
-      url: path,
+      ...(url && { url }),
       title: socialTitle,
       description,
       siteName: siteConfig.name,
-      locale: siteConfig.locale,
+      locale: openGraphLocale[locale],
       ...(images && { images }),
     },
     twitter: {

@@ -25,6 +25,7 @@ import { Marquee } from "@/components/shared/marquee"
 import { PageHeader } from "@/components/shared/page-header"
 import { StackedPhotos } from "@/components/shared/stacked-photos"
 import { siteConfig } from "@/config/site"
+import { getTypedLocale } from "@/i18n/get-locale"
 import { createMetadata } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
@@ -94,6 +95,7 @@ const customerLogos: { name: string; logo?: string }[] = [
 export async function generateMetadata() {
   const t = await getTranslations("AboutPage")
   return createMetadata({
+    locale: await getTypedLocale(),
     title: t("metaTitle", { name: siteConfig.name }),
     description: t("metaDescription", { name: siteConfig.name }),
     path: "/gioi-thieu",

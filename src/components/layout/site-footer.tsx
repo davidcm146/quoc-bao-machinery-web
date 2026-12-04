@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation"
 import { MapEmbed } from "@/components/contact/map-embed"
 import { getFooterNav, siteConfig } from "@/config/site"
 import { getTypedLocale } from "@/i18n/get-locale"
+import { getCurrentYear } from "@/lib/current-year"
 
 type ResolvedLink = { href: string; label: string }
 
@@ -22,13 +23,6 @@ function FooterLinks({ title, items }: { title: string; items: ResolvedLink[] })
       </ul>
     </nav>
   )
-}
-
-/** Isolated in its own cached function so reading the date doesn't force the
- *  rest of the footer to opt out of static rendering (Cache Components). */
-async function getCurrentYear() {
-  "use cache"
-  return new Date().getFullYear()
 }
 
 export async function SiteFooter() {

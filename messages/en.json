@@ -688,6 +688,7 @@
     "zaloChat": "Zalo Chat",
     "skipToContent": "Skip to main content",
     "languageSwitcher": { "vi": "Tiếng Việt", "en": "English" },
-    "formInvalid": "Please check the information you entered"
+    "formInvalid": "Please check the information you entered",
+    "loading": "Loading…"
   }
 }

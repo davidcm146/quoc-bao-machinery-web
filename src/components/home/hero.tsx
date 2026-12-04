@@ -83,6 +83,8 @@ export function Hero() {
                 tone="dark"
                 label={t("slideLabel", { n: index + 1 })}
                 src={SLIDE_IMAGES[index]}
+                sizes="100vw"
+                priority={index === 0}
                 className="absolute inset-0 size-full rounded-none"
               />
 

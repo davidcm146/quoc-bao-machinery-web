@@ -3,18 +3,21 @@
 #   app      the website
 #   db       PostgreSQL; its data is kept in the `pgdata` volume
 #   migrate  applies database migrations before each release, then exits
+#
+# Passwords and keys are passed as Docker secrets: files under /run/secrets/ inside
+# the container, never environment values, so `docker inspect` and
+# `docker compose config` do not show them.
 name: quoc-bao
-
-x-database: &database
-  POSTGRES_USER: ${POSTGRES_USER:-quocbao}
-  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in deploy/.env}
-  POSTGRES_DB: ${POSTGRES_DB:-quoc_bao_machinery}
 
 services:
   db:
     image: postgres:18-alpine
     restart: unless-stopped
-    environment: *database
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-quocbao}
+      POSTGRES_DB: ${POSTGRES_DB:-quoc_bao_machinery}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
     # Reachable from the VPS itself only (the build and backups use it), never from the internet.
     ports:
       - "127.0.0.1:${DB_PORT:-5432}:5432"
@@ -30,8 +33,9 @@ services:
     build:
       context: ..
       target: migrator
-    environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-quocbao}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-quoc_bao_machinery}
+    secrets:
+      - source: database_url
+        target: DATABASE_URL
     depends_on:
       db:
         condition: service_healthy
@@ -44,17 +48,20 @@ services:
     pull_policy: never
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-quocbao}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-quoc_bao_machinery}
-      # Required (src/lib/env.ts) — the app refuses to start without it.
-      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in deploy/.env}
-      CRON_SECRET: ${CRON_SECRET:-}
-      # Server-only, read at request time (unlike NEXT_PUBLIC_MEDIA_URL, which is
-      # baked into the build by deploy.sh's --build-arg) — needed here too, or
-      # every upload fails with "Chưa cấu hình Cloudflare R2".
+      # Not secret: which bucket, and the account it belongs to.
       R2_ACCOUNT_ID: ${R2_ACCOUNT_ID:-}
       R2_BUCKET: ${R2_BUCKET:-}
-      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
-      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
+    secrets:
+      - source: database_url
+        target: DATABASE_URL
+      - source: session_secret
+        target: SESSION_SECRET
+      - source: r2_access_key_id
+        target: R2_ACCESS_KEY_ID
+      - source: r2_secret_access_key
+        target: R2_SECRET_ACCESS_KEY
+      - source: cron_secret
+        target: CRON_SECRET
     volumes:
       # Pages and optimized images regenerated after Admin edits survive restarts.
       - nextcache:/app/.next/cache
@@ -78,9 +85,9 @@ services:
     image: caddy:2-alpine
     restart: unless-stopped
     ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp"
     environment:
       SITE_DOMAIN: ${SITE_DOMAIN:?Set SITE_DOMAIN in deploy/.env}
       SITE_DOMAIN_ALIAS: ${SITE_DOMAIN_ALIAS:?Set SITE_DOMAIN_ALIAS in deploy/.env}
@@ -91,6 +98,22 @@ services:
     depends_on:
       app:
         condition: service_healthy
+
+# Each secret is read from a variable deploy.sh loads from deploy/.env
+# (APP_DATABASE_URL is put together by deploy.sh from the POSTGRES_* values).
+secrets:
+  postgres_password:
+    environment: POSTGRES_PASSWORD
+  database_url:
+    environment: APP_DATABASE_URL
+  session_secret:
+    environment: SESSION_SECRET
+  r2_access_key_id:
+    environment: R2_ACCESS_KEY_ID
+  r2_secret_access_key:
+    environment: R2_SECRET_ACCESS_KEY
+  cron_secret:
+    environment: CRON_SECRET
 
 volumes:
   pgdata:

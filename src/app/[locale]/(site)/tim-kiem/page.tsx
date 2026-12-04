@@ -6,6 +6,7 @@ import { getTranslations } from "next-intl/server"
 import { ArticleCard } from "@/components/shared/article-card"
 import { PageHeader } from "@/components/shared/page-header"
 import { ProductCard } from "@/components/shared/product-card"
+import { Skeleton } from "@/components/ui/skeleton"
 import { getProductCategoryNav } from "@/config/site"
 import { searchArticles } from "@/features/articles/queries"
 import { searchProducts } from "@/features/products/queries"
@@ -14,7 +15,7 @@ import { createMetadata } from "@/lib/seo"
 
 export async function generateMetadata() {
   const t = await getTranslations("SearchPage")
-  return createMetadata({ title: t("title"), path: "/tim-kiem", noIndex: true })
+  return createMetadata({ locale: await getTypedLocale(), title: t("title"), path: "/tim-kiem", noIndex: true })
 }
 
 /** Reads `searchParams`, so it renders inside its own Suspense boundary (Cache Components). */
@@ -97,7 +98,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/[locale]/
       />
 
       <div className="container-page flex flex-col gap-8 py-16">
-        <Suspense fallback={<div className="h-44 animate-pulse rounded-xl border border-dashed" />}>
+        <Suspense fallback={<Skeleton className="h-44 rounded-xl" />}>
           <SearchResult searchParams={searchParams} />
         </Suspense>
 

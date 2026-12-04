@@ -34,6 +34,8 @@ export function ProductGallery({ images, videos }: { images: ImageView[]; videos
           <ImagePlaceholder
             label={activeImage?.alt ?? t("mainImageLabel")}
             src={activeImage?.url}
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            priority={active === 0}
             className="aspect-square w-full rounded-xl sm:aspect-[4/3]"
           />
         )}
@@ -57,7 +59,12 @@ export function ProductGallery({ images, videos }: { images: ImageView[]; videos
               active === index && "border-2 border-primary"
             )}
           >
-            <ImagePlaceholder label={image.alt} src={image.url} className="size-full rounded-none [&>span]:hidden" />
+            <ImagePlaceholder
+              label={image.alt}
+              src={image.url}
+              sizes="96px"
+              className="size-full rounded-none [&>span]:hidden"
+            />
           </button>
         ))}
         {hasVideo && (

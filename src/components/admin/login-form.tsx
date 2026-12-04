@@ -7,6 +7,7 @@ import { EyeIcon, EyeOffIcon, LockIcon, UserIcon } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 
+import { Spinner } from "@/components/ui/spinner"
 import { loginAction } from "@/features/auth/actions"
 import { loginSchema, type LoginInput } from "@/features/auth/schema"
 
@@ -92,8 +93,9 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="h-12.5 rounded-xl bg-primary text-base font-bold text-primary-foreground hover:bg-primary/90 disabled:opacity-60"
+        className="flex h-12.5 items-center justify-center gap-2 rounded-xl bg-primary text-base font-bold text-primary-foreground hover:bg-primary/90 disabled:opacity-60"
       >
+        {isSubmitting && <Spinner aria-hidden />}
         {isSubmitting ? "Đang đăng nhập…" : "Đăng nhập"}
       </button>
     </form>

@@ -11,13 +11,17 @@ import { StatsBand } from "@/components/home/stats-band"
 import { TrustStrip } from "@/components/home/trust-strip"
 import { JsonLd } from "@/components/seo/json-ld"
 import { siteConfig } from "@/config/site"
+import { getTypedLocale } from "@/i18n/get-locale"
 import { createMetadata, websiteJsonLd } from "@/lib/seo"
 
-export const metadata = createMetadata({
-  // Homepage uses the root default title (brand first), so no `title` here.
-  description: siteConfig.description,
-  path: "/",
-})
+export async function generateMetadata() {
+  return createMetadata({
+    locale: await getTypedLocale(),
+    // Homepage uses the root default title (brand first), so no `title` here.
+    description: siteConfig.description,
+    path: "/",
+  })
+}
 
 export default function HomePage() {
   return (

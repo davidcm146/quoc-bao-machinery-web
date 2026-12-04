@@ -1,6 +1,8 @@
 import Link from "next/link"
 import { ArrowLeftIcon, CheckIcon, ExternalLinkIcon, Trash2Icon } from "lucide-react"
 
+import { Spinner } from "@/components/ui/spinner"
+
 /** Header for an Admin edit form. The save button is `type="submit"`, so it
  * must be rendered inside the form's `<form>` element. */
 export function EditHeader({
@@ -61,7 +63,7 @@ export function EditHeader({
             disabled={deleting}
             className="flex h-10.5 items-center gap-1.5 rounded-[10px] border border-destructive/30 bg-white px-3.5 text-sm font-bold text-destructive disabled:opacity-60"
           >
-            <Trash2Icon className="size-4" aria-hidden />
+            {deleting ? <Spinner aria-hidden /> : <Trash2Icon className="size-4" aria-hidden />}
             {deleting ? "Đang xóa…" : "Xóa"}
           </button>
         )}
@@ -70,7 +72,7 @@ export function EditHeader({
           disabled={saving}
           className="flex h-10.5 items-center gap-1.5 rounded-[10px] bg-primary px-3.5 text-sm font-bold text-white disabled:opacity-60"
         >
-          <CheckIcon className="size-4" aria-hidden />
+          {saving ? <Spinner aria-hidden /> : <CheckIcon className="size-4" aria-hidden />}
           {saving ? "Đang lưu…" : saveLabel}
         </button>
       </div>

@@ -9,6 +9,7 @@ import { toast } from "sonner"
 import { z } from "zod"
 
 import { Button } from "@/components/ui/button"
+import { Spinner } from "@/components/ui/spinner"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -231,7 +232,7 @@ export function RentalForm({ rentalMachines }: { rentalMachines: RentalMachine[]
           className="h-12 w-fit justify-self-start text-base sm:col-span-2"
           disabled={isSubmitting}
         >
-          <SendIcon data-icon="inline-start" />
+          {isSubmitting ? <Spinner data-icon="inline-start" aria-hidden /> : <SendIcon data-icon="inline-start" />}
           {t("submit")}
         </Button>
       </FieldGroup>

@@ -14,6 +14,7 @@ import { getTypedLocale } from "@/i18n/get-locale"
 import { routes } from "@/lib/routes"
 import { createMetadata, itemListJsonLd } from "@/lib/seo"
 import type { Locale } from "@/types/i18n"
+import { CardGridSkeleton } from "@/components/shared/loading-skeletons"
 
 function isArticleCategory(value: string): value is ArticleCategory {
   return articleCategorySchema.safeParse(value).success
@@ -38,6 +39,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/tin-tuc/
   const t = await getTranslations("NewsCategoryPage")
   const categoryLabel = getArticleCategoryByCode(category)?.name[locale] ?? category
   return createMetadata({
+    locale,
     title: t("metaTitle", { category: categoryLabel }),
     path: routes.newsCategory(category),
   })
@@ -115,7 +117,7 @@ export default async function NewsCategoryPage({
           {t("backToAll")}
         </Link>
 
-        <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-surface" />}>
+        <Suspense fallback={<CardGridSkeleton count={4} />}>
           <CategoryArticleList category={category} locale={locale} searchParams={searchParams} />
         </Suspense>
       </div>

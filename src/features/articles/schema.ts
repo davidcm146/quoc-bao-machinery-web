@@ -9,6 +9,7 @@ import {
   type FaqItem,
   type ImageView,
 } from "@/types/common"
+import type { LocalePaths } from "@/lib/seo"
 import type { Locale } from "@/types/i18n"
 
 import { articleCategoryDefinitions, articleCategoryCodes } from "./categories"
@@ -165,4 +166,6 @@ export type ArticleDetail = Pick<Article, "id" | "category" | "createdAt" | "upd
 export type ArticlePath = {
   slug: string
   updatedAt: Date
+  /** The same article in every locale it is translated into (hreflang in the sitemap). */
+  paths: LocalePaths
 }
