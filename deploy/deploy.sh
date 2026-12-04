@@ -30,6 +30,7 @@ docker build .. \
   --build-arg NEXT_PUBLIC_SITE_URL="$NEXT_PUBLIC_SITE_URL" \
   --build-arg NEXT_PUBLIC_APP_ENV="${NEXT_PUBLIC_APP_ENV:-production}" \
   --build-arg NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION="${NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION:-}" \
+  --build-arg NEXT_PUBLIC_MEDIA_URL="${NEXT_PUBLIC_MEDIA_URL:-}" \
   --build-arg DATABASE_URL="postgresql://${POSTGRES_USER:-quocbao}:${POSTGRES_PASSWORD}@127.0.0.1:${DB_PORT:-5432}/${POSTGRES_DB:-quoc_bao_machinery}" \
   --build-arg DEPLOYMENT_ID="$DEPLOYMENT_ID"
 

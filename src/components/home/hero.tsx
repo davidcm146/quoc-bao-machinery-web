@@ -38,8 +38,8 @@ const SLIDE_IMAGES: (string | undefined)[] = [
  * round" animation on wrap) are exactly what Embla is for, instead of
  * hand-rolling clone-slide and drag-tracking logic ourselves.
  * `stopOnInteraction: false` is the autoplay pause behavior: dragging, or
- * using the dots/prev/next, resets the 5s timer instead of stopping it for
- * good.
+ * using prev/next, resets the 5s timer instead of stopping it for good.
+ * No dot indicators (dropped — they sat awkwardly over the info bar below).
  */
 export function Hero() {
   const t = useTranslations("Hero")
@@ -158,19 +158,6 @@ export function Hero() {
       >
         <ChevronRightIcon className="size-5" aria-hidden />
       </button>
-
-      <div className="absolute inset-x-0 bottom-5 z-20 flex justify-center gap-2">
-        {slides.map((_, index) => (
-          <button
-            key={index}
-            type="button"
-            onClick={() => emblaApi?.scrollTo(index)}
-            aria-label={t("slideLabel", { n: index + 1 })}
-            aria-current={index === selectedIndex}
-            className={`size-2.5 rounded-full ${index === selectedIndex ? "bg-gold" : "bg-white/40 hover:bg-white/60"}`}
-          />
-        ))}
-      </div>
     </section>
   )
 }

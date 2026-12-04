@@ -45,6 +45,16 @@ services:
     restart: unless-stopped
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:-quocbao}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-quoc_bao_machinery}
+      # Required (src/lib/env.ts) — the app refuses to start without it.
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in deploy/.env}
+      CRON_SECRET: ${CRON_SECRET:-}
+      # Server-only, read at request time (unlike NEXT_PUBLIC_MEDIA_URL, which is
+      # baked into the build by deploy.sh's --build-arg) — needed here too, or
+      # every upload fails with "Chưa cấu hình Cloudflare R2".
+      R2_ACCOUNT_ID: ${R2_ACCOUNT_ID:-}
+      R2_BUCKET: ${R2_BUCKET:-}
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
     volumes:
       # Pages and optimized images regenerated after Admin edits survive restarts.
       - nextcache:/app/.next/cache

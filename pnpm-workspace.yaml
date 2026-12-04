@@ -4,3 +4,6 @@ allowBuilds:
   # Prisma downloads its migration engine at install time
   "@prisma/engines": true
   prisma: true
+  "@parcel/watcher": true
+  "@swc/core": true
+  esbuild: true

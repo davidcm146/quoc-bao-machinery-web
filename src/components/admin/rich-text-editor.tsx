@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { EditorContent, useEditor } from "@tiptap/react"
 import { Image } from "@tiptap/extension-image"
 import { Placeholder } from "@tiptap/extension-placeholder"
@@ -20,11 +20,16 @@ import {
   TableIcon,
   VideoIcon,
 } from "lucide-react"
+import { toast } from "sonner"
 
 import { ProductPicker } from "@/components/admin/product-picker"
 import { ProductEmbed, VideoEmbed } from "@/components/admin/rich-text-nodes"
 import type { ProductSearchResult } from "@/features/products/actions"
+import { uploadKinds } from "@/lib/storage/rules"
+import { uploadFile } from "@/lib/storage/upload"
 import { cn } from "@/lib/utils"
+
+const IMAGE_ACCEPT = Object.keys(uploadKinds.image.types).join(",")
 
 /** Parses a YouTube URL into its embeddable `/embed/VIDEO_ID` form, or null if it isn't one. */
 function youtubeEmbedUrl(url: string): string | null {
@@ -56,6 +61,8 @@ export function RichTextEditor({
   locale?: "vi" | "en"
 }) {
   const [pickingProduct, setPickingProduct] = useState(false)
+  const [uploadingImage, setUploadingImage] = useState(false)
+  const imageInputRef = useRef<HTMLInputElement>(null)
 
   const editor = useEditor({
     immediatelyRender: false,
@@ -75,7 +82,7 @@ export function RichTextEditor({
     editorProps: {
       attributes: {
         class:
-          "min-h-45 p-5.5 text-[15px] leading-relaxed text-[#3D5446] outline-none " +
+          "h-100 overflow-y-auto p-5.5 text-[15px] leading-relaxed text-[#3D5446] outline-none " +
           "[&_h2]:mt-2 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-brand-dark " +
           "[&_h3]:mt-2 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-brand-dark " +
           "[&_p]:my-2 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 " +
@@ -116,16 +123,22 @@ export function RichTextEditor({
     }
   }
 
+  /** Opens the file picker — same upload flow as the cover-image gallery, not a pasted URL. */
   function handleImage() {
+    imageInputRef.current?.click()
+  }
+
+  async function handleImageFileSelected(file: File) {
     if (!editor) return
-    const src = window.prompt("URL ảnh (https://…)")
-    if (!src) return
-    if (!isSafeHref(src)) {
-      window.alert("URL ảnh không hợp lệ: chỉ chấp nhận http(s)://")
+    setUploadingImage(true)
+    const result = await uploadFile(file, { folder: "articles", kind: "image" })
+    setUploadingImage(false)
+    if (!result.ok) {
+      toast.error(result.error)
       return
     }
     const alt = window.prompt("Mô tả ảnh (alt)") ?? ""
-    editor.chain().focus().setImage({ src, alt }).run()
+    editor.chain().focus().setImage({ src: result.file.url, alt }).run()
   }
 
   function handleVideo() {
@@ -178,7 +191,23 @@ export function RichTextEditor({
         <ToolIcon icon={ListIcon} label="Danh sách" active={editor.isActive("bulletList")} onClick={() => editor.chain().focus().toggleBulletList().run()} />
         <ToolIcon icon={QuoteIcon} label="Trích dẫn" active={editor.isActive("blockquote")} onClick={() => editor.chain().focus().toggleBlockquote().run()} />
         <span className="mx-1 h-5 w-px bg-[#E1ECE4]" aria-hidden />
-        <AddBlockButton label="Ảnh" icon={ImageIcon} onClick={handleImage} />
+        <AddBlockButton
+          label={uploadingImage ? "Đang tải…" : "Ảnh"}
+          icon={ImageIcon}
+          onClick={handleImage}
+          disabled={uploadingImage}
+        />
+        <input
+          ref={imageInputRef}
+          type="file"
+          accept={IMAGE_ACCEPT}
+          hidden
+          onChange={(event) => {
+            const file = event.target.files?.[0]
+            event.target.value = ""
+            if (file) void handleImageFileSelected(file)
+          }}
+        />
         <AddBlockButton label="Video" icon={VideoIcon} onClick={handleVideo} />
         <AddBlockButton label="Bảng" icon={TableIcon} onClick={handleTable} />
         <div className="relative">
@@ -217,12 +246,23 @@ function ToolIcon({
   )
 }
 
-function AddBlockButton({ label, icon: Icon, onClick }: { label: string; icon: typeof ImageIcon; onClick: () => void }) {
+function AddBlockButton({
+  label,
+  icon: Icon,
+  onClick,
+  disabled,
+}: {
+  label: string
+  icon: typeof ImageIcon
+  onClick: () => void
+  disabled?: boolean
+}) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className="flex h-8 items-center gap-1 rounded-md border border-primary/40 bg-[#F4FAF6] px-2.5 text-xs font-bold text-primary"
+      disabled={disabled}
+      className="flex h-8 items-center gap-1 rounded-md border border-primary/40 bg-[#F4FAF6] px-2.5 text-xs font-bold text-primary disabled:opacity-60"
     >
       <Icon className="size-3.5" aria-hidden />+ {label}
     </button>

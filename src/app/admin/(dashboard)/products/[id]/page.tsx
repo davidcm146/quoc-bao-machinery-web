@@ -4,6 +4,7 @@ import type { Metadata } from "next"
 import { ProductEditForm } from "@/components/admin/product-edit-form"
 import { getProductById } from "@/features/products/queries"
 import { siteConfig } from "@/config/site"
+import { connection } from "next/server"
 
 /** `id` comes from the database and isn't enumerable at build time; this is an
  * authenticated Admin page with no static shell, so it blocks instead of
@@ -22,6 +23,7 @@ export async function generateMetadata({
 }
 
 export default async function AdminEditProductPage({ params }: PageProps<"/admin/products/[id]">) {
+  await connection()
   const { id } = await params
   const product = await getProductById(id)
   if (!product) notFound()

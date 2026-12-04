@@ -46,3 +46,6 @@ next-env.d.ts
 
 # database dumps made on the VPS by deploy/backup.sh
 /deploy/backups/
+
+# local database dump/import scratch files
+/*.sql
