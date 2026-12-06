@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 
 /** design-spec §1 "Nhãn tin": one background/text pair per news category. */
 const STYLE_BY_CATEGORY: Record<ArticleCategory, string> = {
-  PRODUCT: "bg-accent text-primary-deep",
+  PRODUCT: "bg-accent text-[#0F3966]",
   EVENT: "bg-[#FEF3C7] text-[#7A4B00]",
   PROJECT: "bg-[#E3EEFF] text-[#1D4683]",
 }

@@ -20,19 +20,20 @@ export function PartnersMarquee() {
   const t = useTranslations("PartnersMarquee")
 
   return (
-    <section aria-labelledby="partners-title" className="bg-surface py-14 md:py-20">
+    <section aria-labelledby="partners-title" className="border-t bg-white py-14 md:py-20">
       <div className="container-page flex flex-col gap-8">
-        <div data-reveal className="flex flex-col gap-2">
-          <span className="flex items-center gap-2.5 text-xs font-extrabold tracking-[0.1em] text-primary uppercase">
-            <span aria-hidden className="h-0.75 w-7 rounded-full bg-primary" />
-            {t("eyebrow")}
-          </span>
-          <h2 id="partners-title" className="text-2xl font-bold md:text-[2rem]">
+        <div data-reveal suppressHydrationWarning className="flex flex-col items-center gap-2 text-center">
+          <h2
+            id="partners-title"
+            className="text-2xl font-extrabold tracking-tight text-primary uppercase md:text-[2rem]"
+          >
             {t("title")}
           </h2>
+          <span aria-hidden className="h-1 w-16 rounded-full bg-gold" />
+          <p className="mt-1 text-base text-muted-foreground">{t("description")}</p>
         </div>
 
-        <Marquee className="overflow-hidden" trackClassName="gap-5">
+        <Marquee className="overflow-hidden" trackClassName="gap-6">
           {[...PARTNERS, ...PARTNERS].map((partner, index) => (
             <CustomerLogoCard key={`${partner.name}-${index}`} name={partner.name} logo={partner.logo} />
           ))}

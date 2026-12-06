@@ -33,7 +33,7 @@ export default async function OpengraphImage() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: 72,
-        background: "linear-gradient(135deg, #0f3d22 0%, #15803d 100%)",
+        background: "linear-gradient(135deg, #00234a 0%, #003261 100%)",
         color: "white",
         fontFamily: "Be Vietnam Pro",
       }}

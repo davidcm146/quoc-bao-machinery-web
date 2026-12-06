@@ -108,8 +108,8 @@ export default async function NewsCategoryPage({
           { name: tNav("news"), path: routes.news() },
           { name: categoryLabel, path },
         ]}
-        eyebrow={tNav("news")}
         title={categoryLabel}
+        image={{ src: "/brand/site/project-daf-thuysan-cuulong.jpg" }}
       />
 
       <div className="container-page flex flex-col gap-6 py-16">

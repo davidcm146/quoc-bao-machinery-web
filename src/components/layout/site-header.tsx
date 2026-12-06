@@ -2,6 +2,7 @@ import { PhoneIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 
 import { HeaderSearch } from "@/components/layout/header-search"
+import { HeaderSearchToggle } from "@/components/layout/header-search-toggle"
 import { Logo } from "@/components/layout/logo"
 import { MainNav } from "@/components/layout/main-nav"
 import { MobileNav } from "@/components/layout/mobile-nav"
@@ -16,10 +17,10 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b bg-background shadow-xs">
       <TopBar />
 
-      <div className="container-page hidden items-center gap-6 lg:flex">
+      <div className="container-page hidden items-center gap-8 lg:flex">
         <Logo />
         <MainNav />
-        <HeaderSearch className="w-65 shrink-0" />
+        <HeaderSearchToggle />
       </div>
 
       <div className="container-page flex h-16 items-center gap-3 lg:hidden">
@@ -27,6 +28,8 @@ export function SiteHeader() {
         <Logo className="mr-auto" />
         <a
           href={contact.hotlineHref}
+          target="_blank"
+          rel="noopener noreferrer"
           aria-label={t("callHotlineLabel", { phone: contact.hotline })}
           className="relative flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"
         >

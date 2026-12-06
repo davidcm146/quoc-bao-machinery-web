@@ -9,7 +9,15 @@ import { cn } from "@/lib/utils"
  * Plain GET form → /tim-kiem?q=… so search works without JavaScript and
  * matches the SearchAction declared in the WebSite JSON-LD.
  */
-export function HeaderSearch({ className, id = "site-search" }: { className?: string; id?: string }) {
+export function HeaderSearch({
+  className,
+  id = "site-search",
+  autoFocus,
+}: {
+  className?: string
+  id?: string
+  autoFocus?: boolean
+}) {
   const t = useTranslations("HeaderSearch")
   return (
     <form
@@ -29,6 +37,7 @@ export function HeaderSearch({ className, id = "site-search" }: { className?: st
         name="q"
         type="search"
         placeholder={t("placeholder")}
+        autoFocus={autoFocus}
         className="h-full flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0"
       />
       <Button type="submit" size="icon" className="size-8.5 shrink-0 rounded-full" aria-label={t("submit")}>

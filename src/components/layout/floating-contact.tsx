@@ -23,6 +23,8 @@ export function FloatingContact() {
       </a>
       <a
         href={contact.hotlineHref}
+        target="_blank"
+        rel="noopener noreferrer"
         aria-label={t("callLabel", { phone: contact.hotline })}
         className="relative flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105"
       >

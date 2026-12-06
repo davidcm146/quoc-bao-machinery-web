@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { Fragment, useState } from "react"
 import { useLocale, useTranslations } from "next-intl"
 
 import { usePathname, useRouter } from "@/i18n/navigation"
@@ -9,6 +9,8 @@ import { cn } from "@/lib/utils"
 import type { Locale } from "@/types/i18n"
 
 const FLAG_BY_LOCALE: Record<Locale, string> = { vi: "🇻🇳", en: "🇬🇧" }
+/** design-spec "Header" top bar: small rectangle flag swatch (not the emoji flag). */
+const FLAG_SWATCH_BY_LOCALE: Record<Locale, string> = { vi: "bg-[#DA251D]", en: "bg-[#1E3A8A]" }
 
 /**
  * Switches between `/` (vi) and `/en/...`. Product, category and article URLs
@@ -17,7 +19,13 @@ const FLAG_BY_LOCALE: Record<Locale, string> = { vi: "🇻🇳", en: "🇬🇧" 
  * fallback listing page when the entity has no page in the target locale)
  * before navigating.
  */
-export function LanguageSwitcher({ className }: { className?: string }) {
+export function LanguageSwitcher({
+  className,
+  variant = "default",
+}: {
+  className?: string
+  variant?: "default" | "topbar"
+}) {
   const t = useTranslations("Common")
   const locale = useLocale()
   const pathname = usePathname()
@@ -39,6 +47,40 @@ export function LanguageSwitcher({ className }: { className?: string }) {
     } finally {
       setPending(null)
     }
+  }
+
+  if (variant === "topbar") {
+    return (
+      <div className={cn("flex items-center gap-2", className)} role="group" aria-label="Ngôn ngữ / Language">
+        {routing.locales.map((candidate, index) => {
+          const active = candidate === locale
+          return (
+            <Fragment key={candidate}>
+              {index > 0 && (
+                <span aria-hidden className="text-white/40">
+                  |
+                </span>
+              )}
+              <button
+                type="button"
+                title={t(`languageSwitcher.${candidate}`)}
+                aria-label={t(`languageSwitcher.${candidate}`)}
+                aria-current={active ? "true" : undefined}
+                disabled={pending !== null}
+                onClick={() => switchTo(candidate)}
+                className={cn(
+                  "flex items-center gap-1.5 font-bold uppercase disabled:opacity-60",
+                  active ? "text-white" : "text-on-dark-muted hover:text-white"
+                )}
+              >
+                <span aria-hidden className={cn("h-3.5 w-5 rounded-[2px]", FLAG_SWATCH_BY_LOCALE[candidate])} />
+                {candidate}
+              </button>
+            </Fragment>
+          )
+        })}
+      </div>
+    )
   }
 
   return (

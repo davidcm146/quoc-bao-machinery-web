@@ -12,7 +12,7 @@ import { Pagination } from "@/components/shared/pagination"
 import { PageHeader } from "@/components/shared/page-header"
 import { ProductCard } from "@/components/shared/product-card"
 import { QuoteForm } from "@/components/home/quote-form"
-import { getProductCategory, getProductCategoryNav, siteConfig } from "@/config/site"
+import { getProductCategory, getProductCategoryNav } from "@/config/site"
 import { productCategoryDefinitions } from "@/features/products/categories"
 import { getProductCount, getProductSummaries } from "@/features/products/queries"
 import type { CategorySummary } from "@/features/products/schema"
@@ -120,18 +120,10 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
           { name: tNav("products"), path: "/san-pham" },
           { name: category.name, path },
         ]}
-        eyebrow={tNav("products")}
         // One H1 per page, containing the category's primary keyword
         title={category.name}
         description={intro}
-        actions={
-          <a
-            href={siteConfig.contact.hotlineHref}
-            className="hidden items-center gap-2 rounded-xl bg-gold px-5 py-3.5 font-bold text-gold-foreground sm:flex"
-          >
-            {t("ctaConsult")}
-          </a>
-        }
+        image={{ src: "/brand/site/product-screw-press.jpg" }}
       />
 
       <div className="-mt-px no-scrollbar flex gap-2 overflow-x-auto border-b bg-card px-4 py-3 lg:hidden">

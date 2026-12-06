@@ -1,11 +1,8 @@
-import { Link } from "@/i18n/navigation"
-import { PhoneIcon } from "lucide-react"
 import { getTranslations } from "next-intl/server"
 
-import { Button } from "@/components/ui/button"
 import { JsonLd } from "@/components/seo/json-ld"
 import { FaqList } from "@/components/shared/faq-list"
-import { PageHeader, PageHeaderChip } from "@/components/shared/page-header"
+import { PageHeader } from "@/components/shared/page-header"
 import { SpecTable } from "@/components/shared/spec-table"
 import { RentalForm } from "@/components/rental/rental-form"
 import { RentalList } from "@/components/rental/rental-list"
@@ -43,7 +40,7 @@ export default async function RentalPage() {
     value: t(`conditions.${i}.value`),
   }))
   const faqs: FaqItem[] = [
-    { question: t("faqMinDuration"), answer: t("faqPlaceholderAnswer") },
+    { question: t("faqMinDuration"), answer: t("faqMinDurationAnswer") },
     { question: t("faqDeposit"), answer: t("faqPlaceholderAnswer") },
     { question: t("faqPricing"), answer: t("faqPlaceholderAnswer") },
     { question: t("faqLiability"), answer: t("faqLiabilityAnswer") },
@@ -57,38 +54,9 @@ export default async function RentalPage() {
           { name: tNav("home"), path: "/" },
           { name: tNav("rental"), path },
         ]}
-        eyebrow={t("eyebrow")}
         title={t("title")}
         description={t("heroDescription")}
-        chips={
-          <>
-            <PageHeaderChip>✓ {t("chipMinDuration")}</PageHeaderChip>
-            <PageHeaderChip>✓ {t("chipDelivery")}</PageHeaderChip>
-            <PageHeaderChip>✓ {t("chipSupport")}</PageHeaderChip>
-          </>
-        }
-        actions={
-          <>
-            <Button
-              asChild
-              size="lg"
-              className="h-12 w-full bg-gold px-6 text-base text-gold-foreground hover:bg-gold/85 sm:w-auto"
-            >
-              <Link href="#yeu-cau-thue">{t("ctaSendRequest")}</Link>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="hidden h-12 border-white/85 bg-transparent px-6 text-base text-white hover:bg-white/10 hover:text-white sm:inline-flex"
-            >
-              <a href={siteConfig.contact.hotlineHref}>
-                <PhoneIcon data-icon="inline-start" />
-                {siteConfig.contact.hotline}
-              </a>
-            </Button>
-          </>
-        }
+        image={{ src: "/brand/site/truck-delivery-banner.jpg" }}
       />
 
       <div className="container-page flex flex-col gap-12 py-16">

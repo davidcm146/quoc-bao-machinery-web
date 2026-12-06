@@ -149,7 +149,7 @@ export function MobileNav() {
         <div className="mt-auto flex flex-col gap-2 p-4">
           <LanguageSwitcher className="mb-1 justify-center gap-3" />
           <Button asChild size="lg" className="h-11">
-            <a href={siteConfig.contact.hotlineHref}>
+            <a href={siteConfig.contact.hotlineHref} target="_blank" rel="noopener noreferrer">
               <PhoneIcon data-icon="inline-start" />
               {tCommon("callLabel", { phone: siteConfig.contact.hotline })}
             </a>

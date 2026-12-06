@@ -1,14 +1,13 @@
 import { AboutSection } from "@/components/home/about-section"
 import { ContactCta } from "@/components/home/contact-cta"
 import { FeaturedProducts } from "@/components/home/featured-products"
+import { FeaturedProjects } from "@/components/home/featured-projects"
 import { Hero } from "@/components/home/hero"
-import { IndustriesGrid } from "@/components/home/industries-grid"
+import { ManufacturingCapability } from "@/components/home/manufacturing-capability"
 import { NewsHighlight } from "@/components/home/news-highlight"
 import { PartnersMarquee } from "@/components/home/partners-marquee"
-import { ProcessSteps } from "@/components/home/process-steps"
-import { RentalPromo } from "@/components/home/rental-promo"
-import { StatsBand } from "@/components/home/stats-band"
-import { TrustStrip } from "@/components/home/trust-strip"
+import { ServicesGrid } from "@/components/home/services-grid"
+import { WhyChooseUs } from "@/components/home/why-choose-us"
 import { JsonLd } from "@/components/seo/json-ld"
 import { siteConfig } from "@/config/site"
 import { getTypedLocale } from "@/i18n/get-locale"
@@ -27,15 +26,14 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <TrustStrip />
       <AboutSection />
-      <StatsBand />
+      <ManufacturingCapability />
+      <ServicesGrid />
       <FeaturedProducts />
-      <RentalPromo />
-      <IndustriesGrid />
-      <PartnersMarquee />
-      <ProcessSteps />
+      <FeaturedProjects />
+      <WhyChooseUs />
       <NewsHighlight />
+      <PartnersMarquee />
       <ContactCta />
       <JsonLd data={websiteJsonLd()} />
     </>

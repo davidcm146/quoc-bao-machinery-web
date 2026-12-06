@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl"
 
 import { Button } from "@/components/ui/button"
 import { RentalCard } from "@/components/shared/rental-card"
+import { siteConfig } from "@/config/site"
 import type { RentalMachine, RentalStatus } from "@/features/products/schema"
 import { cn } from "@/lib/utils"
 
@@ -110,6 +111,13 @@ export function RentalList({ rentalMachines }: { rentalMachines: RentalMachine[]
             )}
           </div>
         </section>
+
+        <div className="flex flex-col gap-2 rounded-xl bg-primary p-5 text-primary-foreground">
+          <strong className="text-base">{t("urgentTitle")}</strong>
+          <span className="text-sm text-primary-foreground/85">
+            {t("urgentCallNow", { phone: siteConfig.contact.hotline })}
+          </span>
+        </div>
       </aside>
 
       <section aria-labelledby="danh-sach" className="flex flex-col gap-4">

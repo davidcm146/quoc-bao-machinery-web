@@ -11,11 +11,16 @@ export function Logo({ className }: { className?: string }) {
     <Link
       href="/"
       aria-label={`${siteConfig.name} – ${t("home")}`}
-      className={cn("flex shrink-0 items-center gap-2", className)}
+      className={cn("flex shrink-0 items-center", className)}
     >
-      {/* The file is 1280px wide; next/image serves a 36px (72px on retina) copy instead. */}
-      <Image src="/brand/logo.jpg" alt="" aria-hidden width={36} height={36} className="size-9 shrink-0 rounded-full" />
-      <span className="text-lg leading-tight font-bold text-brand-dark md:text-xl">{siteConfig.name}</span>
+      <Image
+        src="/brand/site/logo-wordmark.jpg"
+        alt={siteConfig.legalName}
+        width={192}
+        height={64}
+        priority
+        className="h-12 w-auto shrink-0 object-contain md:h-16"
+      />
     </Link>
   )
 }

@@ -25,10 +25,12 @@ export function MobileBottomBar() {
   return (
     <nav
       aria-label={t("ariaLabel")}
-      className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 gap-2 border-t bg-background p-2.5 shadow-[0_-4px_14px_rgba(15,61,35,.08)] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 gap-2 border-t bg-background p-2.5 shadow-[0_-4px_14px_rgba(0,50,97,.08)] md:hidden"
     >
       <a
         href={siteConfig.contact.hotlineHref}
+        target="_blank"
+        rel="noopener noreferrer"
         data-event="click_call"
         data-event-location="bottom_bar"
         className="flex h-13 flex-col items-center justify-center gap-0.5 rounded-lg bg-accent text-xs font-bold text-brand-dark"

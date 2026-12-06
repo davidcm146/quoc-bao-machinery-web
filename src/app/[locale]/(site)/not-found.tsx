@@ -32,7 +32,7 @@ export default async function NotFound() {
           </Link>
         </Button>
         <Button asChild size="lg" variant="outline" className="h-11 px-5">
-          <a href={siteConfig.contact.hotlineHref}>
+          <a href={siteConfig.contact.hotlineHref} target="_blank" rel="noopener noreferrer">
             <PhoneIcon data-icon="inline-start" />
             {siteConfig.contact.hotline}
           </a>

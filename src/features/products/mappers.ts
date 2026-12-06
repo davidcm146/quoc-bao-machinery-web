@@ -120,6 +120,7 @@ export const productSummarySelect = {
   slugVi: true,
   slugEn: true,
   images: true,
+  rentable: true,
 } satisfies Prisma.ProductSelect
 type ProductSummaryRow = Prisma.ProductGetPayload<{ select: typeof productSummarySelect }>
 
@@ -128,7 +129,12 @@ export function toProductSummary(row: ProductSummaryRow, locale: Locale): Produc
   const page = pageIn(row, locale)
   if (!category || !page) return null
 
-  return { ...page, categorySlug: category.slug[locale], image: mainImageView(row.images, locale) }
+  return {
+    ...page,
+    categorySlug: category.slug[locale],
+    image: mainImageView(row.images, locale),
+    rentable: row.rentable,
+  }
 }
 
 export function toProductDetail(row: ProductRow, locale: Locale): ProductDetail | null {
@@ -178,6 +184,7 @@ export function toRentalMachine(row: RentalMachineRow, locale: Locale): RentalMa
     categoryName: category.name[locale],
     categorySlug: category.slug[locale],
     image: mainImageView(row.images, locale),
+    rentable: true,
     rentalStatus: row.rentalStatus as RentalMachine["rentalStatus"],
   }
 }

@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
  * Striped placeholder matching the mockup. Pass a real `src` (from a product's
  * or article's `images`) to render that photo instead — keep the same
  * aspect-ratio className either way to avoid layout shift (CLS). `tone="dark"`
- * is for placeholders sitting on a green/dark section (footer map, PageHeader media).
+ * is for placeholders sitting on a navy/dark section (footer map, PageHeader media).
  *
  * Photos go through next/image: resized to the width actually shown, served as
  * AVIF/WebP and lazy-loaded, which keeps pages fast on phones (a ranking factor).

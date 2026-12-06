@@ -1,74 +1,82 @@
 {
   "About": {
-    "photoLabel": "Office / team photo",
-    "sitePhotoLabel": "Equipment on-site photo",
-    "yearsExperience": "years of manufacturing experience",
     "eyebrow": "About us",
-    "title": "Sludge dewatering equipment manufacturer & supplier",
-    "description": "{name} was founded in 2017 in Ho Chi Minh City, operates its own workshop and has completed 219 contracts for over 120 corporate customers across more than 25 provinces. We design, manufacture and install multi-disc screw press dewaterers, DAF flotation units and other environmental equipment.",
-    "ctaAbout": "About us",
-    "ctaCatalog": "Download company profile",
-    "features": [
-      { "title": "Sludge press manufacturing", "text": "Plate-and-frame, belt, screw types" },
-      { "title": "Installation & test run", "text": "On-site, nationwide" },
-      { "title": "Maintenance & repair", "text": "Parts & filter cloth in stock" },
-      { "title": "Equipment rental", "text": "By day or by project" }
-    ]
+    "title": "Quoc Bao – Technology solutions, building a greener environment",
+    "description": "Quoc Bao Environmental Machinery Co., Ltd. was founded on 14/02/2017 in Ho Chi Minh City, specializing in the design and manufacture of multi-disc screw press dewaterers, DAF flotation units, screens and manure separators made of 304 stainless steel. After more than 9 years, {name} has completed 219 supply, rental and repair contracts for over 120 customers across more than 25 provinces.",
+    "stat1Value": "219",
+    "stat1Label": "Contracts completed",
+    "stat2Value": "120+",
+    "stat2Label": "Customers across 25+ provinces",
+    "cta": "About us",
+    "posterImageLabel": "Multi-disc screw press rental – Quoc Bao"
   },
-  "StatsBand": {
-    "ariaLabel": "Key figures",
-    "labels": ["Years of experience", "Projects completed", "Corporate customers", "Workshop floor area"]
+  "ManufacturingCapability": {
+    "eyebrow": "Capability",
+    "title": "Manufacturing Capability",
+    "description": "Quoc Bao equipment is designed and machined at our own workshop: CNC laser cutting, bending, rolling, 304 stainless steel welding, through to assembly, electrical cabinet wiring and test runs. Owning our own production lets us deliver within 30 days (2 days for in-stock units) and always keep spare parts on hand.",
+    "cta": "Learn more",
+    "imageLabel": "Quoc Bao machining workshop"
   },
   "FeaturedProducts": {
     "eyebrow": "Products",
-    "title": "Featured Products",
-    "viewAllProducts": "View all products",
-    "mostChosen": "Most popular equipment",
-    "viewAllInCategory": "View all {category}"
+    "title": "Products",
+    "description": "304 stainless steel equipment designed, manufactured and test-run at our workshop before shipping.",
+    "viewAllProducts": "View all products"
   },
-  "RentalPromo": {
-    "eyebrow": "Service",
-    "title": "Sludge Press Rental",
-    "description": "Rent a sludge press and accessory equipment for dredging phases, system breakdowns or short-term projects.",
-    "benefits": ["Plate-and-frame, belt and screw types", "Flexible rental terms", "Technical support during the rental period"],
-    "ctaView": "See rental equipment",
-    "ctaRequest": "Send rental request",
-    "imageLabel": "Rental equipment on-site photo"
+  "Services": {
+    "eyebrow": "Services",
+    "title": "Our Services",
+    "description": "From survey, consulting and manufacturing to installation, lifetime maintenance and sludge press rental.",
+    "linkText": "Learn more",
+    "items": [
+      {
+        "title": "Equipment Manufacturing",
+        "text": "Design and fabrication of sludge presses, DAF flotation units, screens and manure separators sized to each plant's capacity."
+      },
+      {
+        "title": "Wastewater Treatment Systems",
+        "text": "Design, construction, installation, renovation and upgrade of wastewater, exhaust gas and water supply treatment systems."
+      },
+      {
+        "title": "Maintenance & Repair",
+        "text": "Periodic maintenance, repair and parts replacement for sludge presses – including machines not manufactured by Quoc Bao."
+      },
+      {
+        "title": "Equipment Rental",
+        "text": "Multi-disc screw press rental: handling sludge backlog, standing in for a broken machine, or a trial run before purchase."
+      }
+    ]
   },
-  "IndustriesGrid": {
+  "FeaturedProjects": {
     "eyebrow": "Projects",
-    "title": "Projects by Industry",
-    "viewAll": "View all projects",
-    "imageLabel": "Industry photo",
-    "industries": [
-      "Food & Beverage",
-      "Rubber",
-      "Water Supply & Municipal Wastewater",
-      "Livestock & Slaughterhouse",
-      "Textile Dyeing",
-      "Paper & Printing",
-      "Chemicals & Cosmetics",
-      "Industrial Parks"
+    "title": "Featured Projects",
+    "viewAll": "View all projects"
+  },
+  "WhyChooseUs": {
+    "kicker": "The reasons",
+    "title": "Why Choose Us as Your Partner",
+    "description": "Quoc Bao is committed to building long-term partnerships with customers based on quality, schedule, reliability and support throughout the operating lifetime of the equipment.",
+    "reasons": [
+      {
+        "title": "Quality",
+        "text": "Body, base, pipes and beam rails in 304 stainless steel with protective epoxy coating; motors, pneumatic valves and electrical cabinets test-run at the workshop before shipping; 18-month warranty."
+      },
+      {
+        "title": "Dedication",
+        "text": "On-site survey and configuration advice based on flow rate and budget; technicians on-site within 48 hours, 24/7 hotline, lifetime maintenance support."
+      },
+      {
+        "title": "Professionalism",
+        "text": "219 real contracts since 2017; over 35 customers have reordered two or more times – one as many as 10 times."
+      }
     ]
   },
   "PartnersMarquee": {
-    "eyebrow": "Partners",
-    "title": "Trusted Customers & Partners"
-  },
-  "ProcessSteps": {
-    "eyebrow": "Process",
-    "title": "From Survey to Operation",
-    "steps": [
-      { "title": "Requirement intake", "text": "Flow rate, sludge type, site layout." },
-      { "title": "On-site survey", "text": "Engineer visits on-site, free of charge." },
-      { "title": "Consulting & quote", "text": "Suitable equipment proposal and same-day quote." },
-      { "title": "Manufacturing & installation", "text": "Installation, chemical dosing setup, test run, training." },
-      { "title": "Warranty & maintenance", "text": "Periodic technical support and spare parts supply." }
-    ]
+    "title": "Partners & Customers",
+    "description": "Over 120 businesses, environmental contractors and industrial parks trust Quoc Bao equipment."
   },
   "NewsHighlight": {
-    "eyebrow": "News",
-    "title": "Featured News"
+    "title": "Latest News"
   },
   "ContactCta": {
     "eyebrow": "Contact",
@@ -93,133 +101,97 @@
   "AboutPage": {
     "metaTitle": "About {name}",
     "metaDescription": "About {name} - a designer, manufacturer, installer and renter of sludge press equipment.",
-    "eyebrow": "About us",
-    "heroTitle": "About {name}",
-    "heroDescription": "Founded in 2017, {name} specializes in designing, manufacturing, installing and renting multi-disc screw press dewaterers, DAF flotation units and other environmental equipment.",
-    "ctaDownloadShort": "Company profile",
-    "ctaDownloadFull": "Download company profile",
-    "ctaVideoShort": "Video",
-    "ctaVideoFull": "Watch video",
-    "stats": ["Years of experience", "Projects completed", "Corporate customers", "Workshop floor area"],
-    "officePhotoLabel": "Office / team photo",
-    "sitePhotoLabel": "Project site photo",
-    "foundedYearLabel": "Founding year",
-    "storyEyebrow": "Our Story",
-    "storyTitle": "From a small machine shop to a sludge press manufacturer",
-    "storyParagraph1": "{name} was founded on February 14, 2017 in Ho Chi Minh City by mechanical engineer Mr. Duong Thanh Hai, with a focus on designing and building wastewater treatment machinery in-house rather than simply distributing imported equipment.",
-    "storyParagraph2": "Over 9+ years, the company has focused on multi-disc screw press dewaterers, DAF flotation units, screens and manure separators, serving seafood, food, dairy, pharmaceutical and livestock plants as well as centralized wastewater treatment stations at industrial parks nationwide.",
-    "storyPoints": ["Custom design", "Made in Vietnam", "Nationwide installation", "Sale & rental"],
-    "orientationEyebrow": "Direction",
-    "orientationTitle": "Vision, Mission & Values",
-    "orientation": [
-      {
-        "title": "Vision",
-        "text": "To become Vietnam's leading environmental machinery manufacturer, bringing \"Made in Vietnam\" wastewater treatment equipment to a quality level on par with imports."
-      },
-      {
-        "title": "Mission",
-        "text": "To provide durable, simple-to-operate, cost-effective equipment that helps businesses meet wastewater treatment standards and build a greener, cleaner living environment."
-      },
-      { "title": "Core Values", "text": "Quality, integrity, dedication and innovation in every project." }
+    "eyebrow": "About",
+    "heroTitle": "About Quoc Bao",
+    "heroDescription": "Quoc Bao – Environmental Machinery: designing, manufacturing and supplying \"Made in Vietnam\" wastewater and sludge treatment equipment since 2017.",
+    "introImageLabel": "Quoc Bao machining workshop",
+    "introParagraph1": "Quoc Bao Environmental Machinery Co., Ltd. (Tax ID {taxId}) was founded on 14/02/2017 in Ho Chi Minh City, operating as a single-member limited company led by mechanical engineer Duong Thanh Hai as Director. Quoc Bao directly owns design, fabrication, assembly, test runs and maintenance; our main customers are environmental EPC contractors, manufacturing plants and industrial parks nationwide.",
+    "introParagraph2": "With the motto \"Customer satisfaction – the measure of success\", {name} always starts with a survey and consultation to propose the configuration best suited to each customer's flow rate, wastewater characteristics and budget.",
+    "introParagraph3Prefix": "We build our business on four criteria: ",
+    "introParagraph3Criteria": "quality – integrity – dedication – innovation",
+    "readyTitle": "Ready to Deliver",
+    "readyParagraph": "With our own machine shop and a team of 16 — 4 engineers, 5 welders, grade-3/7 lathe operators — {name} has steadily built up manufacturing and installation capability to meet diverse requirements in flow rate, sludge type and technical standards.",
+    "readyLines": [
+      { "title": "Multi-Disc Screw Press", "text": "Capacity 0.5 – 20 m³/h, self-cleaning; 87 units supplied and 42 rentals to date." },
+      { "title": "Belt Filter Press", "text": "500 – 2000 mm belt width, continuous operation for large sludge volumes." },
+      { "title": "DAF Flotation", "text": "Super-shallow 23 – 100 m³/h and deep-pressurized 1 – 22 m³/h; 35 systems supplied." },
+      { "title": "Installation – Maintenance – Rental", "text": "18-month warranty, lifetime maintenance, technicians on-site within 48 hours." }
     ],
-    "strengthsEyebrow": "Why Choose Quoc Bao",
-    "strengthsTitle": "What Sets Us Apart",
-    "strengths": [
+    "equipmentTitle": "Equipment Systems",
+    "equipmentParagraph": "{name} invests in machinery covering cutting, bending, rolling and welding of 304 stainless steel, screw machining, assembly, electrical cabinet wiring and test runs.",
+    "equipmentListIntro": "Our equipment systems are organized around:",
+    "equipmentList": [
+      "CNC laser cutting machines – cutting stainless steel and steel sheets to drawing.",
+      "Press brakes and plate rolling machines for stainless steel.",
+      "Welding equipment for tank bodies, frames and 304 stainless steel piping – grade-3/7 welders.",
+      "Lathes for machining screws, shafts and mechanical parts.",
+      "Crane-mounted trucks for transport and lifting on-site.",
+      "Test runs for motors, scraper beams, pneumatic valves and electrical cabinets at the workshop."
+    ],
+    "equipmentImageLabel": "304 stainless steel machining workshop",
+    "tabsLabel": "Information",
+    "tabVision": "Vision",
+    "tabMission": "Mission",
+    "tabProcess": "Manufacturing & Installation Process",
+    "visionText1": "Quoc Bao aims to become Vietnam's leading environmental machinery manufacturer, bringing \"Made in Vietnam\" wastewater treatment equipment to a quality level on par with imports, while steadily building professional manufacturing and installation capability to meet the diverse needs of factories, industrial parks and municipal wastewater treatment stations.",
+    "visionText2": "As we grow, {name} aims for a professional, modern, efficient and sustainable operation, with equipment quality, service capability and customer trust as the foundation for long-term growth.",
+    "missionText1": "To provide durable, simple-to-operate, cost-effective equipment that helps businesses meet wastewater treatment standards and build a greener, cleaner living environment.",
+    "missionText2": "{name} stands by customers from survey and consultation through lifetime equipment maintenance, on the basis of quality – integrity – dedication – innovation.",
+    "processText1": "Taking in requirements, surveying the site and advising on the configuration best suited to each customer's flow rate, sludge type and budget.",
+    "processText2": "Fabrication and assembly at our workshop, on-site installation and test run, handover with operating instructions and an 18-month warranty.",
+    "coreValuesTitle": "Core Values",
+    "coreValuesPrev": "Previous value",
+    "coreValuesNext": "Next value",
+    "coreValues": [
       {
-        "title": "In-house manufacturing",
-        "text": "Our own machine shop with CNC laser cutting, lathes, and grade-3/7 welders and machinists — we control our own schedule and spare parts."
+        "title": "Reliability",
+        "text": "Clear quotes, transparent specifications, schedules kept as promised. Quoc Bao sees reliability as the foundation of every customer relationship."
       },
       {
-        "title": "Real-world experience",
-        "text": "219 contracts since 2017; our equipment is running at seafood, food, dairy, pharmaceutical and packaging plants, livestock farms, and centralized industrial-park treatment stations."
+        "title": "Quality",
+        "text": "Continuously improving equipment and service quality. 304 stainless steel, precise machining, every machine test-run before shipment — on spec, on quality, on schedule."
       },
       {
-        "title": "Trusted by contractors",
-        "text": "Many environmental companies and EPC contractors choose Quoc Bao as their long-term equipment supplier, returning to order again and again."
+        "title": "Safety",
+        "text": "Prioritizing safety in manufacturing, transport, installation and operation; complying with relevant regulations and standards."
       },
       {
-        "title": "Rent first, buy later",
-        "text": "42 sludge press rentals let customers trial the machine on their own sludge and clear a backlog before committing to a purchase."
+        "title": "Professionalism",
+        "text": "A capable engineering team with a professional manner and clear, effective working processes."
       },
       {
-        "title": "Lifetime service",
-        "text": "18-month warranty, lifetime maintenance, technicians on-site within 48 hours, and repairs/parts even for machines Quoc Bao didn't build."
+        "title": "Partnership",
+        "text": "Building long-term relationships with customers, partners and employees on the basis of quality – schedule – reliability – support."
+      },
+      {
+        "title": "Sustainability",
+        "text": "Improving designs to save energy and installation footprint, reduce environmental impact, and work toward sustainable development."
       }
     ],
-    "worldValidationEyebrow": "Proven Technology",
-    "worldValidationTitle": "Multi-Disc Screw Press Technology – Proven Worldwide",
-    "worldValidationIntro": "The multi-disc screw press (also known as the Volute dewatering press) was developed in Japan and has since been adopted in Japan, the Philippines, the US and other countries. Some reference figures from international sources:",
-    "worldValidationFacts": [
+    "capabilityTitle": "Manufacturing & Installation Capability",
+    "capabilityCtaMore": "Learn more",
+    "capabilityItems": [
       {
-        "title": "In operation since 1995",
-        "text": "The first municipal wastewater plant to use this technology (Shinma, Gunma, Japan) has run continuously 24/7, reaching about 140,000 operating hours (2017 figures)."
+        "title": "DAF Flotation Manufacturing",
+        "text": "Fabrication of tank bodies, bases and scraper beam rails in 304 stainless steel; super-shallow 23 – 100 m³/h and deep-pressurized 1 – 22 m³/h lines."
       },
       {
-        "title": "No thickening tank needed",
-        "text": "Dewaters sludge at concentrations from 0.03% to 15%; solids recovery above 99%."
+        "title": "Belt Filter Press",
+        "text": "Supplying belt filter presses with 500 – 2000 mm belt width for high sludge volumes."
       },
       {
-        "title": "Energy efficient",
-        "text": "Lower power use than centrifuges and belt filter presses; a JICA pilot test in Cebu (Philippines) recorded about 20% energy savings versus other equipment."
+        "title": "Multi-Disc Screw Press",
+        "text": "Machining screws, rotating/static rings and the flocculation tank in 304 stainless steel combined with plastic."
       },
       {
-        "title": "Far lower power draw",
-        "text": "Tests at 3 Orange County (US) plants found screw presses use 6–14 kWh/ton versus 53–98 kWh/ton for centrifuges, with comparable cake dryness."
+        "title": "Installation & Maintenance",
+        "text": "Installation guidance, test runs and technology handover; repair and maintenance of sludge presses on-site."
       }
-    ],
-    "worldValidationSource": "Sources: B. LaPorte (Envirep), “Volute Dewatering Press as a New Technology”, 2017; JICA, summary report on a septage dewatering pilot in Cebu City, 2016; R. Gillette et al., PNCWA Webinar 2009; AMCON E-mail Magazine No. 43, 2012; L. Moss, “Trends in Sludge Dewatering”, WEAT Webinar 2012. These figures are industry reference data, not Quoc Bao's own project results.",
-    "milestonesEyebrow": "Journey",
-    "milestonesTitle": "Development Milestones",
-    "milestones": [
-      {
-        "title": "{name} founded",
-        "text": "Founded on 14 February 2017 in Ho Chi Minh City. First contract: multi-disc screw press and DAF flotation unit for LG Vina."
-      },
-      {
-        "title": "Market expansion",
-        "text": "Delivered a 100 m³/h DAF unit; expanded to customers in Hanoi, Hue, Hung Yen and Phu Yen."
-      },
-      {
-        "title": "Sludge press rental service launched",
-        "text": "Delivered a 120–150 m³/h static screen for the centralized wastewater treatment station at Tan Duc Industrial Park (Long An)."
-      },
-      {
-        "title": "Peak year, 36 contracts",
-        "text": "400 m³/h rotary drum screen; 2000 mm belt filter press."
-      },
-      {
-        "title": "QUOC BAO brand identity launched",
-        "text": "QBCDAF deep pressurized flotation line; bilingual Vietnamese–English company profile."
-      }
-    ],
-    "factoryEyebrow": "Manufacturing Capability",
-    "factoryTitle": "Workshop & Technical Team",
-    "factoryParagraph": "{name} equipment is designed and fabricated in our own workshop, from cutting, bending, rolling and welding 304 stainless steel to assembly, electrical cabinet wiring and test runs before shipment.",
-    "factoryPoints": [
-      "Workshop floor area 400 m²",
-      "16 skilled engineers and workers",
-      "Delivery within 30 days, 2 days if in stock",
-      "Test run inspection before shipment"
-    ],
-    "factoryGallery": ["Fabrication area", "Assembly area", "Parts warehouse", "Test run", "Technical team"],
-    "factoryOverviewLabel": "Workshop overview",
-    "quoteAriaLabel": "Director's message",
-    "directorPhotoLabel": "Director portrait photo",
-    "quoteText": "Every piece of equipment bearing the {name} name is a commitment: durable, simple to operate, and we're always by your side.",
-    "quoteAuthorRole": "Director of {name}, Mechanical Engineer",
-    "leadersEyebrow": "Team",
-    "leadersTitle": "Leadership",
-    "portraitLabel": "Portrait photo",
-    "partnersEyebrow": "Partners",
-    "partnersTitle": "Featured Customers",
-    "closingCtaTitle": "Let's find the right sludge press solution for your plant",
-    "closingCtaDescription": "Free site survey, same-day quote.",
-    "closingCtaContact": "Contact us"
+    ]
   },
   "ProductsPage": {
     "metaTitle": "Products - Sludge Presses, Flotation & Wastewater Treatment Equipment | {name}",
     "metaDescription": "The full catalog of multi-disc screw press and belt dewaterers, flotation units and accompanying wastewater treatment equipment.",
-    "eyebrow": "Products",
     "title": "Products",
     "description": "Multi-disc screw press and belt dewaterers, flotation and wastewater treatment equipment manufactured, supplied and rented by {name}.",
     "accessoriesTitle": "Accessory Equipment & Spare Parts",
@@ -234,9 +206,9 @@
       "columnTruc": "Multi-Disc Screw",
       "columnBangTai": "Belt",
       "rows": [
-        { "criterion": "Sludge dryness / separation efficiency", "truc": "[High]", "bangTai": "[Medium]" },
+        { "criterion": "Sludge dryness / separation efficiency", "truc": "Good", "bangTai": "Medium" },
         { "criterion": "Operating mode", "truc": "Continuous, automatic", "bangTai": "Continuous" },
-        { "criterion": "Installation footprint", "truc": "[Compact]", "bangTai": "[Medium]" },
+        { "criterion": "Installation footprint", "truc": "Compact", "bangTai": "Large" },
         { "criterion": "Suited for", "truc": "Small stations, low staffing", "bangTai": "High flow rate, biological sludge" }
       ]
     }
@@ -251,7 +223,6 @@
     "faqMaintenance": "How often does it need periodic maintenance?",
     "faqPlaceholderAnswer": "[Answer provided by the business.]",
     "titleTag": "{category} - Quote, specifications, nationwide installation",
-    "ctaConsult": "Get equipment advice",
     "foundCount": "Found {count} products",
     "noProductsYet": "No products in this category yet.",
     "sortLabel": "Sort",
@@ -374,13 +345,8 @@
   "RentalPage": {
     "metaTitle": "Sludge Press Rental - Plate-and-Frame, Belt, Screw | {name}",
     "metaDescription": "Rental of plate-and-frame, belt and screw sludge presses for short-term or project-based sludge treatment needs. On-site delivery, installation and technical support.",
-    "eyebrow": "Service",
     "title": "Sludge Press Rental",
     "heroDescription": "Rent a plate-and-frame, belt or screw sludge press for short-term or project-based sludge treatment needs.",
-    "chipMinDuration": "Minimum rental [__] days",
-    "chipDelivery": "On-site delivery & installation",
-    "chipSupport": "Technical support during rental",
-    "ctaSendRequest": "Send rental request",
     "processEyebrow": "Process",
     "processTitle": "Rental Process",
     "steps": [
@@ -405,12 +371,12 @@
     "conditionsEyebrow": "Conditions",
     "conditionsTitle": "Rental Conditions",
     "conditions": [
-      { "label": "Minimum rental duration", "value": "[__] days" },
-      { "label": "Deposit", "value": "[Deposit amount, payment method]" },
-      { "label": "Rental price", "value": "Quoted by machine type, rental duration and project location" },
+      { "label": "Minimum rental duration", "value": "1 month; 3, 6 and 12-month plans available, extended via contract addendum. Billed from day 7 after handover." },
+      { "label": "Deposit", "value": "50% advance within 3 days of signing; the remaining 50% after the test-run acceptance check." },
+      { "label": "Rental price", "value": "Quoted by machine type, rental duration and project location. Excludes 8% VAT, installation, sludge/chemical pumps and process piping." },
       {
         "label": "Delivery coverage",
-        "value": "Ho Chi Minh City and within a 300 km radius: transport and lifting cost support (site must accommodate a 10-ton crane truck). Beyond 300 km: truck transport support, lifting not included."
+        "value": "Ho Chi Minh City and within a 300 km radius: transport and lifting cost support (site must accommodate a 10-ton crane truck). Beyond 300 km: truck transport support, lifting not included. 1-month rentals: customer covers round-trip transport; 3-12 month rentals: Quoc Bao covers the outbound leg."
       },
       {
         "label": "Installation & test run",
@@ -430,6 +396,7 @@
     "faqPricing": "How is the rental price calculated?",
     "faqLiability": "Who is responsible if the machine breaks down?",
     "faqPlaceholderAnswer": "[Answer provided by the business.]",
+    "faqMinDurationAnswer": "A minimum of 1 month, with 3, 6 and 12-month plans, extended via contract addendum.",
     "faqLiabilityAnswer": "Quoc Bao is responsible for maintenance throughout the rental period; a technician is on-site within 48 hours of a breakdown, with 24/7 hotline support."
   },
   "RentalForm": {
@@ -489,10 +456,12 @@
     ],
     "callDepartmentLabel": "Call {name}",
     "zaloDepartmentLabel": "Zalo chat {name}",
+    "zaloBadge": "Zalo",
     "faqEyebrow": "FAQ",
     "faqTitle": "Frequently Asked Questions /nBefore Contacting Us",
     "faqNotFoundPrefix": "Didn't find your answer? Call",
     "faqQuoteTime": "How long until I receive a quote?",
+    "faqQuoteTimeAnswer": "Within the same business day once we have the flow rate, sludge type and site details.",
     "faqPlaceholderAnswer": "[Answer provided by the business.]",
     "faqSiteSurvey": "Do you offer on-site surveys?",
     "faqSiteSurveyAnswer": "Yes. {name}'s engineer surveys the site, advises on technology and proposes a configuration suited to flow rate, wastewater characteristics and budget before quoting.",
@@ -587,9 +556,7 @@
   },
   "TopBar": {
     "mobileStrip": "Free site survey · {months}-month warranty",
-    "workingHours": "Hours: {hours} · Free nationwide site survey",
-    "zaloLabel": "Zalo: {zalo}",
-    "hotlineLabel": "Hotline: {phone}"
+    "welcomeMessage": "Welcome to {name}"
   },
   "Pagination": {
     "ariaLabel": "Pagination",
@@ -645,9 +612,9 @@
   },
   "Nav": {
     "home": "Home",
-    "about": "About",
+    "about": "About Us",
     "products": "Products",
-    "rental": "Equipment Rental",
+    "rental": "Services",
     "news": "News",
     "contact": "Contact",
     "mainMenuLabel": "Main menu",
@@ -656,16 +623,11 @@
     "allProducts": "All products",
     "serviceBadge": "Service"
   },
-  "TrustStrip": {
-    "ariaLabel": "Service commitments",
-    "survey": { "title": "Free site survey", "text": "Engineer visits on-site" },
-    "quote": { "title": "Same-day quote", "text": "Call {hotline}" },
-    "installation": { "title": "Nationwide installation", "text": "Test run & handover" },
-    "warranty": { "title": "{months}-month warranty", "text": "Spare parts in stock" }
-  },
   "Footer": {
+    "slogan": "Technology solutions – Building a greener environment. Designing and manufacturing wastewater and sludge treatment equipment since 2017.",
+    "aboutHeading": "About Us",
+    "contactHeading": "Contact",
     "productsHeading": "Products",
-    "supportHeading": "Support",
     "taxId": "Tax ID",
     "hotline": "Hotline",
     "email": "Email",
@@ -683,6 +645,7 @@
     "articleImageLabel": "Article photo",
     "productImageLabel": "Product photo",
     "priceOnRequest": "Contact us",
+    "rentableBadge": "FOR RENT",
     "callLabel": "Call {phone}",
     "callHotlineLabel": "Call hotline {phone}",
     "zaloChat": "Zalo Chat",

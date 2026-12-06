@@ -18,7 +18,7 @@ export function MainNav() {
   return (
     <nav
       aria-label={t("mainMenuLabel")}
-      className="hidden min-w-0 flex-1 flex-wrap gap-x-1 text-[15px] font-semibold lg:flex"
+      className="hidden min-w-0 flex-1 flex-wrap justify-end gap-x-[30px] lg:flex"
     >
       {mainNav.map((item) => {
         const active = isActivePath(pathname, item.href)
@@ -28,8 +28,10 @@ export function MainNav() {
             href={item.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "px-3 py-6.25 whitespace-nowrap text-brand-dark hover:text-primary",
-              active && "text-primary shadow-[inset_0_-3px_0_var(--primary)]"
+              "relative px-0.5 py-7 text-[14px] font-bold tracking-[0.05em] whitespace-nowrap text-primary uppercase",
+              "after:absolute after:inset-x-0 after:bottom-5 after:h-0.5 after:scale-x-0 after:bg-primary after:transition-transform after:duration-200",
+              "hover:after:scale-x-100",
+              active && "after:scale-x-100"
             )}
           >
             {t(item.title)}

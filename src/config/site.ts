@@ -42,14 +42,16 @@ export const siteConfig = {
     address: "122/2 Đường TL41, Khu phố 1, Phường An Phú Đông, TP. Hồ Chí Minh",
     mapsDirectionsHref: "https://maps.app.goo.gl/cNMDykUDJngMEyEo8",
     taxId: "0314228598",
-    workingHours: "Thứ 2 - Thứ 7: 7:30 - 17:30",
+    workingHours: "Thứ 2 - Thứ 7: 7:30 - 17:00",
   },
 
   warrantyMonths: "18",
 
   social: {
     facebook: "",
-    youtube: "",
+    tiktok: "https://www.tiktok.com/@quocbaomachinery",
+    zalo: "",
+    linkedin: "",
   },
 } as const
 

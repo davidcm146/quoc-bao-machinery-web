@@ -37,6 +37,7 @@ export default async function WarrantyPolicyPage() {
         ]}
         eyebrow={t("eyebrow")}
         title={tFooter("policyWarranty")}
+        image={{ src: "/brand/site/factory-exterior.jpg" }}
       />
 
       <div className="container-page flex flex-col gap-5 py-16">

@@ -166,6 +166,8 @@ export type ProductSummary = {
   categorySlug: string
   /** Main image, or null to show a placeholder. */
   image: ImageView | null
+  /** Shows the "CÓ CHO THUÊ" badge. */
+  rentable: boolean
 }
 
 /** Rentable product as shown on /cho-thue-may-ep-bun. A machine under

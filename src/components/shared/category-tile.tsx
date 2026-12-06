@@ -31,48 +31,44 @@ export const CATEGORY_ICON_BY_CODE: Record<string, LucideIcon> = {
   MECHANICAL_BAR_SCREEN: RowsIcon,
 }
 
-/** design-spec §4 "CategoryTile": icon in a tint square, name + product count. */
+/** design-spec "Sản phẩm" §2 "Danh mục sản phẩm": icon circle, name + product count pill,
+ * gold underline bar on hover. */
 export function CategoryTile({
   category,
   count,
   className,
-  highlightFeatured = true,
 }: {
   category: CategorySummary
   count?: number
   className?: string
-  /** Set false where every tile should look the same (e.g. the flat row on /san-pham). */
-  highlightFeatured?: boolean
 }) {
   const Icon = CATEGORY_ICON_BY_CODE[category.code] ?? SettingsIcon
   const t = useTranslations("Common")
-  const featured = highlightFeatured && category.featured
 
   return (
     <Link
       href={routes.category(category.slug)}
       className={cn(
-        "group flex h-full flex-col items-center gap-2.5 rounded-xl border bg-card p-4 text-center transition-all hover:-translate-y-1 hover:border-primary hover:shadow-md",
-        // `ring`/`bg` instead of `border`/`shadow`: some callers reset those with
-        // their own `className` (e.g. the flat tiles on /san-pham), which would
-        // otherwise cancel this highlight out.
-        featured && "bg-accent/60 ring-2 ring-primary/60",
+        "group relative flex h-full flex-col items-center gap-2.5 px-2.5 py-6.5 text-center transition-colors hover:bg-[#F6F8FA]",
         className
       )}
     >
-      <span
-        className={cn(
-          "flex size-13 shrink-0 items-center justify-center rounded-xl text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground",
-          featured ? "bg-primary/15" : "bg-accent"
-        )}
-      >
-        <Icon className="size-6" strokeWidth={1.9} aria-hidden />
+      <span className="flex size-17 shrink-0 items-center justify-center rounded-full bg-[#EEF1F4] text-primary transition-all duration-300 group-hover:-translate-y-1 group-hover:scale-105 group-hover:bg-primary group-hover:text-gold group-hover:shadow-[0_12px_24px_rgba(0,50,97,.25)]">
+        <Icon className="size-7.5" strokeWidth={1.9} aria-hidden />
       </span>
       {/* Fixed to 2 lines' worth of height so 1-line and 2-line names don't make tiles uneven */}
-      <span className="flex min-h-10 items-center text-sm font-bold line-clamp-2">{category.name}</span>
+      <span className="flex min-h-10 items-center text-base font-bold text-primary line-clamp-2">
+        {category.name}
+      </span>
       {count !== undefined && (
-        <span className="text-xs text-muted-foreground">{t("productCount", { count })}</span>
+        <span className="rounded-full bg-[#F4F5F7] px-2.5 py-1 text-xs font-semibold text-muted-foreground transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+          {t("productCount", { count })}
+        </span>
       )}
+      <span
+        aria-hidden
+        className="absolute inset-x-[24%] bottom-0 h-0.75 origin-center scale-x-0 rounded-sm bg-gold transition-transform duration-300 group-hover:scale-x-100"
+      />
     </Link>
   )
 }

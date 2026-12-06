@@ -93,8 +93,8 @@ export default async function SearchPage({ searchParams }: PageProps<"/[locale]/
           { name: tNav("home"), path: "/" },
           { name: t("title"), path: "/tim-kiem" },
         ]}
-        eyebrow={t("title")}
         title={t("title")}
+        image={{ src: "/brand/site/factory-exterior.jpg" }}
       />
 
       <div className="container-page flex flex-col gap-8 py-16">

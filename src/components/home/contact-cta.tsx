@@ -10,7 +10,7 @@ export function ContactCta() {
 
   return (
     <section id="bao-gia" className="scroll-mt-20 bg-primary py-14 text-primary-foreground md:py-20">
-      <div data-reveal className="container-page grid items-center gap-10 lg:grid-cols-2">
+      <div data-reveal suppressHydrationWarning className="container-page grid items-center gap-10 lg:grid-cols-2">
         <div className="flex flex-col gap-4">
           <span className="flex items-center gap-2.5 text-xs font-extrabold tracking-[0.1em] text-gold uppercase">
             <span aria-hidden className="h-0.75 w-7 rounded-full bg-gold" />
@@ -18,7 +18,12 @@ export function ContactCta() {
           </span>
           <h2 className="text-2xl text-white font-bold md:text-[2rem]">{t("title")}</h2>
           <p className="max-w-md text-primary-foreground/85">{t("description")}</p>
-          <a href={siteConfig.contact.hotlineHref} className="flex w-fit items-center gap-3">
+          <a
+            href={siteConfig.contact.hotlineHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex w-fit items-center gap-3"
+          >
             <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-gold text-gold-foreground">
               <PhoneIcon className="size-5" aria-hidden />
             </span>

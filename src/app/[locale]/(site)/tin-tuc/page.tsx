@@ -3,6 +3,7 @@ import { ArrowRightIcon } from "lucide-react"
 import { getTranslations } from "next-intl/server"
 
 import { JsonLd } from "@/components/seo/json-ld"
+import { ArticleCard } from "@/components/shared/article-card"
 import { ImagePlaceholder } from "@/components/shared/image-placeholder"
 import { NewsCategoryBadge } from "@/components/shared/news-category-badge"
 import { PageHeader } from "@/components/shared/page-header"
@@ -53,9 +54,9 @@ export default async function NewsPage() {
             { name: tNav("home"), path: "/" },
             { name: tNav("news"), path: routes.news() },
           ]}
-          eyebrow={tNav("news")}
           title={tNav("news")}
           description={t("heroDescription", { name: siteConfig.name })}
+          image={{ src: "/brand/site/project-daf-thuysan-cuulong.jpg" }}
         />
         <div className="container-page py-16">
           <p className="text-muted-foreground">{t("empty")}</p>
@@ -71,16 +72,19 @@ export default async function NewsPage() {
           { name: tNav("home"), path: "/" },
           { name: tNav("news"), path: routes.news() },
         ]}
-        eyebrow={tNav("news")}
         title={tNav("news")}
         description={t("heroDescription", { name: siteConfig.name })}
+        image={{ src: "/brand/site/project-daf-thuysan-cuulong.jpg" }}
       />
 
       <div className="container-page flex flex-col gap-16 py-16">
         <section aria-label={t("latestAndOthersLabel")} className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
           <div className="flex flex-col gap-5">
-            <h2 className="border-b-2 border-primary pb-2.5 text-xl font-bold md:text-2xl">{t("latestTitle")}</h2>
-            <article className="group relative flex flex-col overflow-hidden rounded-xl border bg-card">
+            <h2 className="flex items-center gap-2.5 border-b-2 border-primary pb-2.5 text-xl font-bold md:text-2xl">
+              <span aria-hidden className="h-5.5 w-1 rounded-full bg-primary" />
+              {t("latestTitle")}
+            </h2>
+            <article className="group relative flex flex-col overflow-hidden rounded-[16px] border border-input bg-card">
               <ImagePlaceholder
                 label={latest.image?.alt ?? t("latestImageLabel")}
                 src={latest.image?.url}
@@ -140,11 +144,14 @@ export default async function NewsPage() {
 
           {otherRecent.length > 0 && (
             <div className="flex flex-col gap-4 rounded-xl bg-surface p-5">
-              <h2 className="border-b-2 border-primary pb-2.5 text-xl font-bold md:text-2xl">{t("otherTitle")}</h2>
-              <ol className="flex flex-col divide-y">
+              <h2 className="flex items-center gap-2.5 border-b-2 border-gold pb-2.5 text-xl font-bold md:text-2xl">
+                <span aria-hidden className="h-5.5 w-1 rounded-full bg-hot" />
+                {t("otherTitle")}
+              </h2>
+              <ol className="flex flex-col divide-y divide-input">
                 {otherRecent.map((article, index) => (
-                  <li key={article.slug} className="group relative flex items-center gap-3 py-3.5">
-                    <span className="w-6 shrink-0 text-xl font-extrabold text-primary">{index + 1}</span>
+                  <li key={article.slug} className="group relative flex items-center gap-3.5 py-3">
+                    <span className="w-7.5 shrink-0 text-2xl leading-none font-extrabold text-hot">{index + 1}</span>
                     <ImagePlaceholder
                       label={article.image?.alt ?? t("imageLabel")}
                       src={article.image?.url}
@@ -178,8 +185,8 @@ export default async function NewsPage() {
           if (items.length === 0) return null
           return (
             <section key={category} aria-labelledby={`group-${category}`} className="flex flex-col gap-5">
-              <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-primary pb-2.5">
-                <h2 id={`group-${category}`} className="flex items-center gap-2.5 text-xl font-bold md:text-2xl">
+              <div className="flex flex-wrap items-end justify-between gap-4 border-b border-input pb-2.5">
+                <h2 id={`group-${category}`} className="flex items-center gap-2.5 text-xl font-bold text-primary md:text-2xl">
                   <span aria-hidden className="h-5.5 w-1 rounded-full bg-primary" />
                   {label}
                 </h2>
@@ -191,26 +198,10 @@ export default async function NewsPage() {
                   <ArrowRightIcon className="size-4" aria-hidden />
                 </Link>
               </div>
-              <ul className="flex flex-col divide-y">
+              <ul className="grid gap-6 md:grid-cols-3">
                 {items.map((article) => (
-                  <li key={article.slug} className="group relative flex items-center gap-3.5 py-3.5">
-                    <ImagePlaceholder
-                      label={article.image?.alt ?? t("imageLabel")}
-                      src={article.image?.url}
-                      sizes="112px"
-                      className="h-20 w-28 shrink-0 rounded-md [&>span]:hidden"
-                    />
-                    <div className="flex flex-col gap-1.5">
-                      <NewsCategoryBadge category={article.category} />
-                      <h3 className="line-clamp-2 text-base font-bold">
-                        <Link
-                          href={routes.article(article.slug)}
-                          className="group-hover:text-primary after:absolute after:inset-0"
-                        >
-                          {article.title}
-                        </Link>
-                      </h3>
-                    </div>
+                  <li key={article.slug}>
+                    <ArticleCard article={article} />
                   </li>
                 ))}
               </ul>

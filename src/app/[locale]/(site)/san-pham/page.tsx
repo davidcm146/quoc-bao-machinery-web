@@ -74,21 +74,16 @@ export default async function ProductCategoriesPage() {
           { name: tNav("home"), path: "/" },
           { name: tNav("products"), path: "/san-pham" },
         ]}
-        eyebrow={t("eyebrow")}
         title={t("title")}
         description={t("description", { name: siteConfig.name })}
+        image={{ src: "/brand/site/product-screw-press.jpg" }}
       />
 
       <div className="container-page flex flex-col gap-16 py-16">
-        <ul className="relative z-10 -mt-24 grid grid-cols-2 gap-3 rounded-2xl border bg-card p-4 shadow-[0_18px_44px_rgba(15,61,35,.14)] sm:grid-cols-4 lg:grid-cols-7">
+        <ul className="mt-12 grid grid-cols-2 overflow-hidden rounded-[18px] bg-card shadow-[0_20px_50px_rgba(0,50,97,.14)] sm:grid-cols-4 lg:grid-cols-7">
           {productCategories.map((category) => (
             <li key={category.slug}>
-              <CategoryTile
-                category={category}
-                count={categoryCounts[category.code]}
-                className="border-0 p-2 shadow-none hover:-translate-y-0"
-                highlightFeatured={false}
-              />
+              <CategoryTile category={category} count={categoryCounts[category.code]} />
             </li>
           ))}
         </ul>
@@ -102,13 +97,13 @@ export default async function ProductCategoriesPage() {
               aria-labelledby={`group-${category.slug}`}
               className="flex flex-col gap-5"
             >
-              <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-primary pb-2.5">
-                <div className="flex items-center gap-3">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-primary">
-                    <Icon className="size-5" strokeWidth={1.9} aria-hidden />
+              <div className="flex flex-wrap items-end justify-between gap-4 border-b border-input pb-3.5">
+                <div className="flex items-center gap-3.5">
+                  <span className="flex size-13 shrink-0 items-center justify-center rounded-[14px] bg-primary text-white">
+                    <Icon className="size-6.5" strokeWidth={1.9} aria-hidden />
                   </span>
                   <div>
-                    <h2 id={`group-${category.slug}`} className="text-xl font-bold md:text-2xl">
+                    <h2 id={`group-${category.slug}`} className="text-xl font-bold text-primary md:text-2xl">
                       {category.name}
                     </h2>
                     <p className="text-sm text-muted-foreground">
@@ -153,7 +148,7 @@ export default async function ProductCategoriesPage() {
                 <li key={category.slug}>
                   <Link
                     href={routes.category(category.slug)}
-                    className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-shadow hover:shadow-md"
+                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-input bg-card transition-colors hover:border-primary/30 hover:shadow-md"
                   >
                     <ImagePlaceholder
                       label={t("accessoryImageLabel", { category: category.name })}
@@ -183,39 +178,41 @@ export default async function ProductCategoriesPage() {
                 <span aria-hidden className="h-0.75 w-7 rounded-full bg-primary" />
                 {t("compare.eyebrow")}
               </span>
-              <h2 id="compare-title" className="text-2xl font-bold md:text-[2rem]">
+              <h2 id="compare-title" className="text-2xl font-bold text-primary md:text-[2rem]">
                 {t("compare.title")}
               </h2>
               <p className="max-w-xl text-muted-foreground">{t("compare.description")}</p>
             </div>
             <a
               href={siteConfig.contact.hotlineHref}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex h-12 shrink-0 items-center gap-2 rounded-xl bg-primary px-6 font-bold text-primary-foreground"
             >
               {t("compare.ctaAskEngineer")}
             </a>
           </div>
 
-          <div className="overflow-x-auto rounded-lg border">
+          <div className="overflow-x-auto rounded-[16px] border border-input">
             <table className="w-full min-w-[520px] border-collapse text-sm">
               <thead>
                 <tr className="bg-brand-dark text-brand-dark-foreground">
-                  <th className="px-4 py-3 text-left font-semibold">{t("compare.criterionHeader")}</th>
-                  <th className="px-4 py-3 text-left font-semibold">{t("compare.columnTruc")}</th>
-                  <th className="px-4 py-3 text-left font-semibold">{t("compare.columnBangTai")}</th>
+                  <th className="px-4.5 py-4 text-left font-semibold">{t("compare.criterionHeader")}</th>
+                  <th className="px-4.5 py-4 text-left font-semibold">{t("compare.columnTruc")}</th>
+                  <th className="px-4.5 py-4 text-left font-semibold">{t("compare.columnBangTai")}</th>
                 </tr>
               </thead>
               <tbody>
                 {compareRows.map((row, index) => (
-                  <tr key={index} className="border-t">
+                  <tr key={index} className="border-t border-input">
                     <th
                       scope="row"
-                      className="w-1/4 bg-surface px-4 py-3 text-left font-semibold text-brand-dark"
+                      className="w-1/4 bg-surface px-4.5 py-3.5 text-left font-semibold text-brand-dark"
                     >
                       {row.criterion}
                     </th>
-                    <td className="px-4 py-3 text-muted-foreground">{row.truc}</td>
-                    <td className="px-4 py-3 text-muted-foreground">{row.bangTai}</td>
+                    <td className="px-4.5 py-3.5 text-muted-foreground">{row.truc}</td>
+                    <td className="px-4.5 py-3.5 text-muted-foreground">{row.bangTai}</td>
                   </tr>
                 ))}
               </tbody>

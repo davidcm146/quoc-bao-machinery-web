@@ -9,15 +9,13 @@ import { LoadingStatus } from "./loading-status"
  * They copy the rough shape of the real page so nothing jumps when it arrives.
  */
 
-/** Same green band as PageHeader: breadcrumb, eyebrow, title. */
+/** Same photo banner shape as PageHeader: breadcrumb, eyebrow, title. */
 export function PageHeaderSkeleton() {
   return (
-    <div className="bg-primary-deep page-header-dots">
-      <div className="container-page flex flex-col gap-5 py-6 pb-12">
-        <Skeleton className="h-4 w-48 bg-white/15" />
-        <Skeleton className="h-4 w-24 bg-white/15" />
-        <Skeleton className="h-9 w-full max-w-md bg-white/20" />
-      </div>
+    <div className="flex h-90 flex-col items-center justify-center gap-3.5 bg-banner-overlay">
+      <Skeleton className="h-4 w-48 bg-white/60" />
+      <Skeleton className="h-4 w-24 bg-white/60" />
+      <Skeleton className="h-9 w-full max-w-md bg-white/70" />
     </div>
   )
 }

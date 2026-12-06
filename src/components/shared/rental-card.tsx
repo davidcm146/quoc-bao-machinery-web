@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
 
 const STATUS_BADGE_CLASS: Record<Exclude<RentalStatus, "MAINTENANCE">, string> = {
   AVAILABLE: "bg-primary text-primary-foreground",
-  RENTED: "bg-muted-foreground text-background",
+  RENTED: "bg-rented text-rented-foreground",
 }
 
 export function RentalCard({ machine }: { machine: RentalMachine }) {
@@ -19,13 +19,13 @@ export function RentalCard({ machine }: { machine: RentalMachine }) {
   const available = rentalStatus === "AVAILABLE"
 
   return (
-    <article className="group relative flex h-full gap-3 rounded-lg border bg-card p-3 transition-shadow hover:shadow-md sm:flex-col sm:gap-2">
+    <article className="group relative flex h-full gap-3 rounded-[12px] border border-input bg-card p-3 transition-shadow hover:shadow-md sm:flex-col sm:gap-2">
       <div className="relative w-28 shrink-0 sm:w-full">
         <ImagePlaceholder
           label={image?.alt ?? t("imageLabel")}
           src={image?.url}
           sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
-          className="aspect-[4/3] w-full"
+          className="aspect-[4/3] w-full rounded-lg"
         />
         <span
           className={cn(

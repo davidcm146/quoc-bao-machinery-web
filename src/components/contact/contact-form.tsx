@@ -95,8 +95,8 @@ export function ContactForm() {
                     className={cn(
                       "rounded-full border px-3.5 py-1.5 text-sm font-semibold",
                       field.value === value
-                        ? "border-primary bg-[#EAF6EE] text-primary"
-                        : "hover:border-primary"
+                        ? "border-2 border-primary bg-secondary text-primary"
+                        : "border-input text-[#3D4854] hover:border-primary"
                     )}
                   >
                     {label}

@@ -66,7 +66,10 @@ export function Hero() {
   }, [emblaApi])
 
   return (
-    <section aria-label={t("ariaLabel")} className="relative h-[420px] overflow-hidden bg-brand-dark md:h-145">
+    <section
+      aria-label={t("ariaLabel")}
+      className="relative h-70 overflow-hidden bg-brand-dark md:h-90 lg:h-105 xl:h-120"
+    >
       <div ref={emblaRef} className="h-full overflow-hidden">
         <div className="flex h-full">
           {slides.map((slide, index) => (

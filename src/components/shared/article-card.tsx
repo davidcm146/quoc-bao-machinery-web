@@ -14,7 +14,7 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
   const locale = useTypedLocale()
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border bg-card">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-[14px] border border-input bg-card">
       <ImagePlaceholder
         label={article.image?.alt || t("articleImageLabel")}
         src={article.image?.url}

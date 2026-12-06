@@ -1,74 +1,82 @@
 {
   "About": {
-    "photoLabel": "Ảnh văn phòng / đội ngũ",
-    "sitePhotoLabel": "Ảnh máy tại công trình",
-    "yearsExperience": "năm kinh nghiệm sản xuất",
     "eyebrow": "Về chúng tôi",
-    "title": "Đơn vị sản xuất và cung cấp máy ép bùn",
-    "description": "{name} thành lập năm 2017 tại TP. Hồ Chí Minh, có nhà xưởng riêng và đã thực hiện 219 hợp đồng cho hơn 120 khách hàng doanh nghiệp trên hơn 25 tỉnh, thành. Chúng tôi thiết kế, sản xuất và lắp đặt máy ép bùn trục vít đa đĩa, thiết bị tuyển nổi DAF cùng thiết bị cơ khí môi trường khác.",
-    "ctaAbout": "Về chúng tôi",
-    "ctaCatalog": "Tải hồ sơ năng lực",
-    "features": [
-      { "title": "Sản xuất máy ép bùn", "text": "Khung bản, băng tải, trục vít" },
-      { "title": "Lắp đặt, chạy thử", "text": "Tận nơi trên toàn quốc" },
-      { "title": "Bảo trì, sửa chữa", "text": "Linh kiện, vải lọc sẵn kho" },
-      { "title": "Cho thuê máy", "text": "Theo ngày hoặc theo dự án" }
-    ]
+    "title": "Quốc Bảo – Giải pháp công nghệ, kiến tạo môi trường xanh",
+    "description": "Công ty TNHH Cơ khí Môi trường Quốc Bảo thành lập ngày 14/02/2017 tại TP. Hồ Chí Minh, chuyên thiết kế và chế tạo máy ép bùn trục vít đa đĩa, tuyển nổi DAF, lược rác, máy tách phân bằng Inox 304. Sau hơn 9 năm, {name} đã thực hiện 219 hợp đồng cung cấp, cho thuê và sửa chữa thiết bị cho hơn 120 khách hàng tại hơn 25 tỉnh, thành.",
+    "stat1Value": "219",
+    "stat1Label": "Hợp đồng đã thực hiện",
+    "stat2Value": "120+",
+    "stat2Label": "Khách hàng tại 25+ tỉnh, thành",
+    "cta": "Về chúng tôi",
+    "posterImageLabel": "Cho thuê máy ép bùn trục vít đa đĩa – Quốc Bảo"
   },
-  "StatsBand": {
-    "ariaLabel": "Con số nổi bật",
-    "labels": ["Năm kinh nghiệm", "Dự án đã thực hiện", "Khách hàng doanh nghiệp", "Diện tích nhà xưởng"]
+  "ManufacturingCapability": {
+    "eyebrow": "Năng lực",
+    "title": "Năng lực sản xuất",
+    "description": "Thiết bị Quốc Bảo được thiết kế và gia công tại xưởng cơ khí riêng: cắt laser CNC, chấn, lốc, hàn Inox 304 đến lắp ráp, đấu nối tủ điện và chạy thử. Nhờ tự chủ sản xuất, chúng tôi giao hàng trong 30 ngày (02 ngày với hàng có sẵn) và luôn có linh kiện thay thế.",
+    "cta": "Xem thêm",
+    "imageLabel": "Xưởng cơ khí Quốc Bảo"
   },
   "FeaturedProducts": {
     "eyebrow": "Sản phẩm",
-    "title": "Sản phẩm nổi bật",
-    "viewAllProducts": "Xem tất cả sản phẩm",
-    "mostChosen": "Thiết bị được chọn nhiều nhất",
-    "viewAllInCategory": "Xem tất cả {category}"
+    "title": "Sản phẩm",
+    "description": "Thiết bị Inox 304 do Quốc Bảo thiết kế, chế tạo và chạy thử tại xưởng trước khi xuất xưởng.",
+    "viewAllProducts": "Xem tất cả sản phẩm"
   },
-  "RentalPromo": {
+  "Services": {
     "eyebrow": "Dịch vụ",
-    "title": "Cho thuê máy ép bùn",
-    "description": "Thuê máy ép bùn và thiết bị đi kèm cho giai đoạn nạo vét, sự cố hệ thống hoặc công trình ngắn hạn.",
-    "benefits": ["Khung bản, băng tải, trục vít", "Thời gian thuê linh hoạt", "Hỗ trợ kỹ thuật trong thời gian thuê"],
-    "ctaView": "Xem máy cho thuê",
-    "ctaRequest": "Gửi yêu cầu thuê",
-    "imageLabel": "Ảnh máy cho thuê tại công trình"
+    "title": "Dịch vụ của chúng tôi",
+    "description": "Từ khảo sát, tư vấn, chế tạo đến lắp đặt, bảo trì trọn đời và cho thuê máy ép bùn.",
+    "linkText": "Tìm hiểu thêm",
+    "items": [
+      {
+        "title": "Chế tạo thiết bị",
+        "text": "Thiết kế, gia công máy ép bùn, tuyển nổi DAF, lược rác, máy tách phân theo công suất từng nhà máy."
+      },
+      {
+        "title": "Hệ thống xử lý nước thải",
+        "text": "Thiết kế, thi công, lắp đặt, cải tạo và nâng cấp hệ thống xử lý nước thải, khí thải, nước cấp."
+      },
+      {
+        "title": "Bảo trì – sửa chữa",
+        "text": "Bảo trì định kỳ, sửa chữa, thay phụ kiện máy ép bùn – kể cả máy không do Quốc Bảo sản xuất."
+      },
+      {
+        "title": "Cho thuê máy",
+        "text": "Cho thuê máy ép bùn trục vít đa đĩa: xử lý bùn tồn, thay máy hỏng hoặc chạy thử trước khi mua."
+      }
+    ]
   },
-  "IndustriesGrid": {
+  "FeaturedProjects": {
     "eyebrow": "Dự án",
-    "title": "Dự án theo ngành",
-    "viewAll": "Xem tất cả dự án",
-    "imageLabel": "Ảnh ngành",
-    "industries": [
-      "Thực phẩm, đồ uống",
-      "Cao su",
-      "Nước cấp, nước thải đô thị",
-      "Chăn nuôi, giết mổ",
-      "Dệt nhuộm",
-      "Giấy, in ấn",
-      "Hóa chất, mỹ phẩm",
-      "Khu công nghiệp"
+    "title": "Dự án tiêu biểu",
+    "viewAll": "Xem tất cả dự án"
+  },
+  "WhyChooseUs": {
+    "kicker": "Những lý do",
+    "title": "Vì sao chọn chúng tôi trở thành đối tác",
+    "description": "Quốc Bảo cam kết xây dựng quan hệ hợp tác lâu dài với khách hàng và đối tác trên cơ sở chất lượng – tiến độ – uy tín – đồng hành trong suốt quá trình vận hành.",
+    "reasons": [
+      {
+        "title": "Chất lượng",
+        "text": "Thân, đáy, ống, ray dầm bằng Inox 304, sơn Epoxy bảo vệ; chạy thử mô tơ, van khí nén, tủ điện tại xưởng trước khi xuất xưởng; bảo hành 18 tháng."
+      },
+      {
+        "title": "Tận tâm",
+        "text": "Khảo sát, tư vấn cấu hình theo lưu lượng và ngân sách; kỹ thuật có mặt trong 48 giờ, hotline 24/7, bảo trì trọn đời thiết bị."
+      },
+      {
+        "title": "Chuyên nghiệp",
+        "text": "219 hợp đồng thực tế từ 2017; hơn 35 khách hàng quay lại đặt hàng từ 2 lần trở lên – có đơn vị đến 10 lần."
+      }
     ]
   },
   "PartnersMarquee": {
-    "eyebrow": "Đối tác",
-    "title": "Khách hàng & đối tác tin dùng"
-  },
-  "ProcessSteps": {
-    "eyebrow": "Quy trình",
-    "title": "Từ khảo sát đến vận hành",
-    "steps": [
-      { "title": "Tiếp nhận nhu cầu", "text": "Lưu lượng, loại bùn, mặt bằng." },
-      { "title": "Khảo sát hiện trường", "text": "Kỹ sư đến tận nơi, miễn phí." },
-      { "title": "Tư vấn & báo giá", "text": "Đề xuất máy phù hợp và báo giá trong ngày." },
-      { "title": "Sản xuất, lắp đặt", "text": "Lắp đặt, căn chỉnh hóa chất, chạy thử, hướng dẫn." },
-      { "title": "Bảo hành, bảo trì", "text": "Hỗ trợ kỹ thuật định kỳ và cung cấp phụ tùng." }
-    ]
+    "title": "Đối tác & khách hàng",
+    "description": "Hơn 120 doanh nghiệp, nhà thầu môi trường và khu công nghiệp đã tin dùng thiết bị Quốc Bảo."
   },
   "NewsHighlight": {
-    "eyebrow": "Tin tức",
-    "title": "Tin tức nổi bật"
+    "title": "Tin tức mới nhất"
   },
   "ContactCta": {
     "eyebrow": "Liên hệ",
@@ -93,133 +101,97 @@
   "AboutPage": {
     "metaTitle": "Giới thiệu {name}",
     "metaDescription": "Giới thiệu {name} - đơn vị thiết kế, sản xuất, lắp đặt và cho thuê máy ép bùn.",
-    "eyebrow": "Về chúng tôi",
-    "heroTitle": "Giới thiệu {name}",
-    "heroDescription": "Thành lập năm 2017, {name} chuyên thiết kế, sản xuất, lắp đặt và cho thuê máy ép bùn trục vít đa đĩa, thiết bị tuyển nổi DAF và các thiết bị cơ khí môi trường khác.",
-    "ctaDownloadShort": "Hồ sơ năng lực",
-    "ctaDownloadFull": "Tải hồ sơ năng lực",
-    "ctaVideoShort": "Video",
-    "ctaVideoFull": "Xem video",
-    "stats": ["Năm kinh nghiệm", "Dự án đã thực hiện", "Khách hàng doanh nghiệp", "Diện tích nhà xưởng"],
-    "officePhotoLabel": "Ảnh văn phòng / đội ngũ",
-    "sitePhotoLabel": "Ảnh công trình",
-    "foundedYearLabel": "Năm thành lập",
-    "storyEyebrow": "Câu chuyện",
-    "storyTitle": "Từ xưởng cơ khí nhỏ đến đơn vị sản xuất máy ép bùn",
-    "storyParagraph1": "{name} được thành lập ngày 14/02/2017 tại TP. Hồ Chí Minh bởi ông Dương Thanh Hải, kỹ sư cơ khí, với định hướng tự chủ thiết kế và chế tạo máy móc xử lý nước thải thay vì chỉ phân phối thiết bị nhập khẩu.",
-    "storyParagraph2": "Sau hơn 9 năm, công ty tập trung vào máy ép bùn trục vít đa đĩa, thiết bị tuyển nổi DAF, lược rác và máy tách phân, phục vụ các nhà máy thủy sản, thực phẩm, sữa, dược phẩm, chăn nuôi và trạm xử lý nước thải tập trung tại khu công nghiệp trên cả nước.",
-    "storyPoints": ["Thiết kế theo yêu cầu", "Sản xuất tại Việt Nam", "Lắp đặt toàn quốc", "Bán và cho thuê máy"],
-    "orientationEyebrow": "Định hướng",
-    "orientationTitle": "Tầm nhìn, sứ mệnh và giá trị",
-    "orientation": [
-      {
-        "title": "Tầm nhìn",
-        "text": "Trở thành nhà sản xuất thiết bị cơ khí môi trường hàng đầu Việt Nam, đưa thiết bị xử lý nước thải “Made in Vietnam” đạt chất lượng tương đương hàng nhập khẩu."
-      },
-      {
-        "title": "Sứ mệnh",
-        "text": "Cung cấp thiết bị bền bỉ, vận hành đơn giản, chi phí hợp lý, giúp doanh nghiệp xử lý nước thải đạt quy chuẩn và góp phần xây dựng môi trường sống xanh – sạch – đẹp."
-      },
-      { "title": "Giá trị cốt lõi", "text": "Chất lượng, trung thực, tận tâm và đổi mới trong từng dự án." }
+    "eyebrow": "Giới thiệu",
+    "heroTitle": "Giới thiệu Quốc Bảo",
+    "heroDescription": "Quốc Bảo – Environmental Machinery: thiết kế, chế tạo và cung cấp thiết bị xử lý nước thải, xử lý bùn “Made in Vietnam” từ năm 2017.",
+    "introImageLabel": "Xưởng cơ khí Quốc Bảo",
+    "introParagraph1": "Công ty TNHH Cơ khí Môi trường Quốc Bảo (MST {taxId}) được thành lập ngày 14/02/2017 tại TP. Hồ Chí Minh, hoạt động theo mô hình công ty TNHH một thành viên, do Kỹ sư Cơ khí Dương Thanh Hải làm Giám đốc. Quốc Bảo trực tiếp làm chủ thiết kế, gia công, lắp ráp, chạy thử và bảo trì; khách hàng chính là các nhà thầu môi trường (EPC), nhà máy sản xuất và khu công nghiệp trên cả nước.",
+    "introParagraph2": "Với phương châm “Sự hài lòng của khách hàng – thước đo của thành công”, {name} luôn bắt đầu từ khảo sát và tư vấn để đề xuất cấu hình phù hợp nhất với lưu lượng, đặc tính nước thải và ngân sách của từng khách hàng.",
+    "introParagraph3Prefix": "Chúng tôi xây dựng doanh nghiệp theo bốn tiêu chí: ",
+    "introParagraph3Criteria": "chất lượng – trung thực – tận tâm – đổi mới",
+    "readyTitle": "Sẵn sàng đáp ứng",
+    "readyParagraph": "Với xưởng cơ khí riêng và đội ngũ 16 nhân sự – 4 kỹ sư, 5 thợ hàn, thợ tiện bậc 3/7 – {name} từng bước xây dựng năng lực sản xuất và lắp đặt, đáp ứng các yêu cầu đa dạng về lưu lượng, loại bùn và tiêu chuẩn kỹ thuật.",
+    "readyLines": [
+      { "title": "Máy ép bùn trục vít đa đĩa", "text": "Công suất 0,5 – 20 m³/giờ, tự làm sạch, đã cung cấp 87 máy và 42 lượt cho thuê." },
+      { "title": "Máy ép bùn băng tải", "text": "Khổ băng 500 – 2000 mm, vận hành liên tục cho lượng bùn lớn." },
+      { "title": "Tuyển nổi DAF", "text": "Siêu nông 23 – 100 m³/giờ và áp lực sâu 1 – 22 m³/giờ, 35 hệ thống đã cung cấp." },
+      { "title": "Lắp đặt – bảo trì – cho thuê", "text": "Bảo hành 18 tháng, bảo trì trọn đời, kỹ thuật có mặt trong 48 giờ." }
     ],
-    "strengthsEyebrow": "Vì sao chọn Quốc Bảo",
-    "strengthsTitle": "Thế mạnh khác biệt",
-    "strengths": [
+    "equipmentTitle": "Hệ thống thiết bị",
+    "equipmentParagraph": "{name} đầu tư hệ thống máy móc phục vụ các công đoạn cắt – chấn – lốc – hàn Inox 304, gia công trục vít, lắp ráp, đấu nối tủ điện và chạy thử.",
+    "equipmentListIntro": "Hệ thống thiết bị được tổ chức đồng bộ, chú trọng:",
+    "equipmentList": [
+      "Máy cắt laser CNC – cắt tấm Inox, thép theo bản vẽ.",
+      "Máy chấn, máy lốc tấm Inox.",
+      "Thiết bị hàn thân bồn, khung, ống Inox 304 – thợ hàn bậc 3/7.",
+      "Máy tiện gia công trục vít, trục quay, chi tiết cơ khí.",
+      "Xe tải gắn cẩu vận chuyển, nâng hạ đến chân công trình.",
+      "Chạy thử mô tơ, dầm gạt, van khí nén, tủ điện tại xưởng."
+    ],
+    "equipmentImageLabel": "Xưởng gia công Inox 304",
+    "tabsLabel": "Thông tin",
+    "tabVision": "Tầm nhìn",
+    "tabMission": "Sứ mệnh",
+    "tabProcess": "Quy trình sản xuất & lắp đặt",
+    "visionText1": "Quốc Bảo định hướng trở thành nhà sản xuất thiết bị cơ khí môi trường hàng đầu Việt Nam, đưa thiết bị xử lý nước thải “Made in Vietnam” đạt chất lượng tương đương hàng nhập khẩu, từng bước xây dựng năng lực sản xuất và lắp đặt chuyên nghiệp, đáp ứng nhu cầu đa dạng của các nhà máy, khu công nghiệp và trạm xử lý nước thải đô thị.",
+    "visionText2": "Trong quá trình phát triển, {name} hướng đến một hệ thống hoạt động chuyên nghiệp, hiện đại, hiệu quả và bền vững, lấy chất lượng máy, năng lực phục vụ và sự tin cậy của khách hàng làm nền tảng cho tăng trưởng lâu dài.",
+    "missionText1": "Cung cấp thiết bị bền bỉ, vận hành đơn giản, chi phí hợp lý, giúp doanh nghiệp xử lý nước thải đạt quy chuẩn và góp phần xây dựng môi trường sống xanh – sạch – đẹp.",
+    "missionText2": "{name} đồng hành cùng khách hàng từ khảo sát, tư vấn đến bảo trì trọn đời thiết bị, trên cơ sở chất lượng – trung thực – tận tâm – đổi mới.",
+    "processText1": "Tiếp nhận nhu cầu, khảo sát hiện trường và tư vấn cấu hình phù hợp với lưu lượng, loại bùn và ngân sách của từng khách hàng.",
+    "processText2": "Gia công – lắp ráp tại xưởng, lắp đặt và chạy thử tận nơi, bàn giao kèm hướng dẫn vận hành và bảo hành 18 tháng.",
+    "coreValuesTitle": "Giá trị cốt lõi",
+    "coreValuesPrev": "Giá trị trước",
+    "coreValuesNext": "Giá trị sau",
+    "coreValues": [
       {
-        "title": "Tự chủ chế tạo",
-        "text": "Xưởng cơ khí riêng với máy cắt laser CNC, máy tiện, đội thợ hàn – thợ tiện bậc 3/7; chủ động tiến độ và linh kiện thay thế."
+        "title": "Uy tín",
+        "text": "Báo giá rõ ràng, thông số minh bạch, đúng cam kết tiến độ. Quốc Bảo coi uy tín là nền tảng của mọi mối quan hệ với khách hàng."
       },
       {
-        "title": "Kinh nghiệm thực tế",
-        "text": "219 hợp đồng từ 2017 đến nay; thiết bị đang vận hành tại nhà máy thủy sản, thực phẩm, sữa, dược phẩm, bao bì, chăn nuôi và trạm xử lý nước thải tập trung khu công nghiệp."
+        "title": "Chất lượng",
+        "text": "Không ngừng nâng cao chất lượng máy và dịch vụ. Inox 304, gia công chuẩn xác, mỗi máy được chạy thử trước khi xuất xưởng – đúng yêu cầu, đúng chất lượng, đúng tiến độ."
       },
       {
-        "title": "Đối tác của nhà thầu",
-        "text": "Nhiều công ty môi trường, nhà thầu EPC chọn Quốc Bảo làm nhà cung cấp thiết bị lâu dài, quay lại đặt hàng nhiều lần."
+        "title": "An toàn",
+        "text": "Đề cao an toàn trong sản xuất, vận chuyển, lắp đặt và vận hành; tuân thủ quy định và tiêu chuẩn liên quan."
       },
       {
-        "title": "Thuê trước – mua sau",
-        "text": "42 lượt cho thuê máy ép bùn, giúp khách hàng chạy thử trên bùn thực tế, xử lý sự cố bùn tồn mà không cần vốn đầu tư."
+        "title": "Chuyên nghiệp",
+        "text": "Đội ngũ kỹ sư có năng lực, tác phong chuyên nghiệp, quy trình làm việc rõ ràng, hiệu quả."
       },
       {
-        "title": "Dịch vụ trọn vòng đời",
-        "text": "Bảo hành 18 tháng, bảo trì trọn đời, kỹ thuật có mặt trong 48 giờ, sửa chữa – thay thế phụ kiện cả máy không do Quốc Bảo sản xuất."
+        "title": "Hợp tác",
+        "text": "Xây dựng quan hệ lâu dài với khách hàng, đối tác và người lao động trên cơ sở chất lượng – tiến độ – uy tín – đồng hành."
+      },
+      {
+        "title": "Bền vững",
+        "text": "Cải tiến thiết kế để tiết kiệm năng lượng và diện tích lắp đặt, giảm tác động môi trường, hướng tới phát triển bền vững."
       }
     ],
-    "worldValidationEyebrow": "Được kiểm chứng",
-    "worldValidationTitle": "Công nghệ ép bùn trục vít đa đĩa – đã được kiểm chứng trên thế giới",
-    "worldValidationIntro": "Máy ép bùn trục vít đa đĩa (còn gọi là máy ép bùn Volute) do Nhật Bản phát triển và đã được ứng dụng tại Nhật Bản, Philippines, Mỹ và nhiều quốc gia khác. Một số số liệu tham khảo từ tài liệu quốc tế:",
-    "worldValidationFacts": [
+    "capabilityTitle": "Năng lực sản xuất và lắp đặt",
+    "capabilityCtaMore": "Xem thêm",
+    "capabilityItems": [
       {
-        "title": "Vận hành từ năm 1995",
-        "text": "Nhà máy XLNT đô thị đầu tiên dùng công nghệ này (Shinma, Gunma, Nhật Bản) chạy liên tục 24/7, đạt khoảng 140.000 giờ vận hành (số liệu năm 2017)."
+        "title": "Chế tạo tuyển nổi DAF",
+        "text": "Gia công thân bể, đáy, ray dầm gạt Inox 304; dòng siêu nông 23 – 100 m³/giờ và áp lực sâu 1 – 22 m³/giờ."
       },
       {
-        "title": "Không cần bể cô đặc",
-        "text": "Tách nước được bùn có nồng độ từ 0,03% đến 15%; tỷ lệ thu hồi chất rắn trên 99%."
+        "title": "Máy ép bùn băng tải",
+        "text": "Cung cấp máy ép bùn băng tải khổ 500 – 2000 mm cho lượng bùn phát sinh lớn."
       },
       {
-        "title": "Tiết kiệm năng lượng",
-        "text": "Tiêu thụ điện thấp hơn máy ly tâm và máy ép băng tải; thử nghiệm của JICA tại Cebu (Philippines) ghi nhận tiết kiệm khoảng 20% năng lượng so với thiết bị khác."
+        "title": "Máy ép bùn trục vít đa đĩa",
+        "text": "Gia công trục vít, vòng động – vòng tĩnh và bể khuấy keo tụ bằng Inox 304 kết hợp nhựa."
       },
       {
-        "title": "Điện năng thấp hơn nhiều lần",
-        "text": "Thử nghiệm tại 3 nhà máy của Orange County (Mỹ) cho thấy máy ép trục vít tiêu thụ 6–14 kWh/tấn, máy ly tâm 53–98 kWh/tấn; độ khô bánh bùn tương đương máy ly tâm."
+        "title": "Lắp đặt & bảo trì",
+        "text": "Hướng dẫn lắp đặt, chạy thử, chuyển giao công nghệ; sửa chữa, bảo trì máy ép bùn tại công trình."
       }
-    ],
-    "worldValidationSource": "Nguồn tham khảo: B. LaPorte (Envirep), “Volute Dewatering Press as a New Technology”, 2017; JICA, Báo cáo tóm tắt khảo sát thí điểm thiết bị tách nước bùn bể phốt tại TP. Cebu, 2016; R. Gillette và cộng sự, PNCWA Webinar 2009; AMCON E-mail Magazine số 43, 2012; L. Moss, “Xu hướng trong tách nước bùn”, WEAT Webinar 2012. Số liệu mang tính tham khảo về công nghệ, không phải số liệu công trình của Quốc Bảo.",
-    "milestonesEyebrow": "Hành trình",
-    "milestonesTitle": "Các cột mốc phát triển",
-    "milestones": [
-      {
-        "title": "Thành lập {name}",
-        "text": "Thành lập ngày 14/02/2017 tại TP.HCM. Hợp đồng đầu tiên: máy ép bùn trục vít đa đĩa, tuyển nổi DAF cho LG Vina."
-      },
-      {
-        "title": "Mở rộng thị trường",
-        "text": "Cung cấp thiết bị DAF công suất 100 m³/h; mở rộng khách hàng ra Hà Nội, Huế, Hưng Yên, Phú Yên."
-      },
-      {
-        "title": "Ra mắt dịch vụ cho thuê máy ép bùn",
-        "text": "Cung cấp lược rác tĩnh 120–150 m³/h cho trạm XLNT tập trung KCN Tân Đức (Long An)."
-      },
-      {
-        "title": "Năm cao điểm, 36 hợp đồng",
-        "text": "Lược rác trống quay 400 m³/h; máy ép bùn băng tải khổ 2000 mm."
-      },
-      {
-        "title": "Ra mắt nhận diện QUOC BAO",
-        "text": "Dòng tuyển nổi áp lực sâu QBCDAF; hồ sơ năng lực song ngữ Việt – Anh."
-      }
-    ],
-    "factoryEyebrow": "Năng lực sản xuất",
-    "factoryTitle": "Nhà xưởng và đội ngũ kỹ thuật",
-    "factoryParagraph": "Thiết bị {name} được thiết kế và gia công tại xưởng cơ khí riêng, từ cắt – chấn – lốc – hàn Inox 304 đến lắp ráp, đấu nối tủ điện và chạy thử trước khi xuất xưởng.",
-    "factoryPoints": [
-      "Diện tích nhà xưởng 400 m²",
-      "16 kỹ sư, công nhân lành nghề",
-      "Giao hàng trong 30 ngày, 2 ngày nếu có sẵn hàng tại xưởng",
-      "Kiểm tra chạy thử trước khi xuất xưởng"
-    ],
-    "factoryGallery": ["Khu gia công", "Khu lắp ráp", "Kho linh kiện", "Chạy thử máy", "Đội kỹ thuật"],
-    "factoryOverviewLabel": "Toàn cảnh xưởng",
-    "quoteAriaLabel": "Thông điệp giám đốc",
-    "directorPhotoLabel": "Ảnh chân dung giám đốc",
-    "quoteText": "Mỗi thiết bị mang tên {name} là một cam kết: bền bỉ, vận hành đơn giản và luôn có chúng tôi đồng hành.",
-    "quoteAuthorRole": "Giám đốc {name}, Kỹ sư Cơ khí",
-    "leadersEyebrow": "Đội ngũ",
-    "leadersTitle": "Ban lãnh đạo",
-    "portraitLabel": "Ảnh chân dung",
-    "partnersEyebrow": "Đối tác",
-    "partnersTitle": "Khách hàng tiêu biểu",
-    "closingCtaTitle": "Cùng tìm giải pháp ép bùn phù hợp cho nhà máy của bạn",
-    "closingCtaDescription": "Khảo sát miễn phí, báo giá trong ngày.",
-    "closingCtaContact": "Liên hệ tư vấn"
+    ]
   },
   "ProductsPage": {
     "metaTitle": "Sản phẩm - Máy ép bùn, thiết bị tuyển nổi và xử lý nước thải | {name}",
     "metaDescription": "Toàn bộ danh mục máy ép bùn trục vít đa đĩa, băng tải, thiết bị tuyển nổi và thiết bị xử lý nước thải đi kèm.",
-    "eyebrow": "Sản phẩm",
     "title": "Sản phẩm",
     "description": "Máy ép bùn trục vít đa đĩa, băng tải, thiết bị tuyển nổi và xử lý nước thải do {name} sản xuất, cung cấp và cho thuê.",
     "accessoriesTitle": "Thiết bị phụ trợ & phụ tùng",
@@ -234,9 +206,9 @@
       "columnTruc": "Trục vít đa đĩa",
       "columnBangTai": "Băng tải",
       "rows": [
-        { "criterion": "Độ khô bùn/hiệu suất tách", "truc": "[Cao]", "bangTai": "[Trung bình]" },
+        { "criterion": "Độ khô bùn/hiệu suất tách", "truc": "Khá", "bangTai": "Trung bình" },
         { "criterion": "Chế độ vận hành", "truc": "Liên tục, tự động", "bangTai": "Liên tục" },
-        { "criterion": "Diện tích lắp đặt", "truc": "[Nhỏ gọn]", "bangTai": "[Trung bình]" },
+        { "criterion": "Diện tích lắp đặt", "truc": "Nhỏ gọn", "bangTai": "Lớn" },
         { "criterion": "Phù hợp với", "truc": "Trạm nhỏ, ít người vận hành", "bangTai": "Lưu lượng lớn, bùn sinh học" }
       ]
     }
@@ -251,7 +223,6 @@
     "faqMaintenance": "Bao lâu thì cần bảo trì định kỳ?",
     "faqPlaceholderAnswer": "[Câu trả lời do doanh nghiệp cung cấp.]",
     "titleTag": "{category} - Báo giá, thông số, lắp đặt toàn quốc",
-    "ctaConsult": "Tư vấn chọn máy",
     "foundCount": "Tìm thấy {count} sản phẩm",
     "noProductsYet": "Chưa có sản phẩm nào trong danh mục này.",
     "sortLabel": "Sắp xếp",
@@ -374,13 +345,8 @@
   "RentalPage": {
     "metaTitle": "Cho thuê máy ép bùn - Khung bản, băng tải, trục vít | {name}",
     "metaDescription": "Cho thuê máy ép bùn khung bản, băng tải, trục vít cho công trình, nhà máy cần xử lý bùn ngắn hạn hoặc theo dự án. Giao máy, lắp đặt và hỗ trợ kỹ thuật tận nơi.",
-    "eyebrow": "Dịch vụ",
     "title": "Cho thuê máy ép bùn",
     "heroDescription": "Thuê máy ép bùn khung bản, băng tải, trục vít cho công trình, nhà máy cần xử lý bùn ngắn hạn hoặc theo dự án.",
-    "chipMinDuration": "Thuê tối thiểu [__] ngày",
-    "chipDelivery": "Giao máy, lắp đặt tận nơi",
-    "chipSupport": "Hỗ trợ kỹ thuật khi thuê",
-    "ctaSendRequest": "Gửi yêu cầu thuê",
     "processEyebrow": "Quy trình",
     "processTitle": "Quy trình thuê máy",
     "steps": [
@@ -405,12 +371,12 @@
     "conditionsEyebrow": "Điều kiện",
     "conditionsTitle": "Điều kiện thuê",
     "conditions": [
-      { "label": "Thời gian thuê tối thiểu", "value": "[__] ngày" },
-      { "label": "Đặt cọc", "value": "[Mức cọc, hình thức thanh toán]" },
-      { "label": "Giá thuê", "value": "Báo theo loại máy, thời gian thuê và vị trí công trình" },
+      { "label": "Thời gian thuê tối thiểu", "value": "01 tháng; có các gói 03, 06 và 12 tháng, gia hạn bằng phụ lục hợp đồng. Tính sau 07 ngày kể từ ngày bàn giao." },
+      { "label": "Đặt cọc", "value": "Tạm ứng 50% trong 03 ngày kể từ ngày ký hợp đồng; 50% còn lại sau khi chạy thử nghiệm thu đạt yêu cầu." },
+      { "label": "Giá thuê", "value": "Báo theo loại máy, thời gian thuê và vị trí công trình. Chưa bao gồm VAT 8%, chi phí lắp đặt, bơm bùn, bơm hóa chất, đường ống công nghệ." },
       {
         "label": "Phạm vi giao nhận",
-        "value": "TP.HCM và bán kính dưới 300 km: hỗ trợ chi phí vận chuyển, nâng hạ (cần mặt bằng đáp ứng xe cẩu 10 tấn). Ngoài 300 km: hỗ trợ xe tải vận chuyển, không gồm nâng hạ."
+        "value": "TP.HCM và bán kính dưới 300 km: hỗ trợ chi phí vận chuyển, nâng hạ (cần mặt bằng đáp ứng xe cẩu 10 tấn). Ngoài 300 km: hỗ trợ xe tải vận chuyển, không gồm nâng hạ. Thuê 01 tháng: khách hàng chịu chi phí vận chuyển 2 chiều; thuê 03-12 tháng: Quốc Bảo chịu chiều đi."
       },
       {
         "label": "Lắp đặt, chạy thử",
@@ -430,6 +396,7 @@
     "faqPricing": "Giá thuê được tính thế nào?",
     "faqLiability": "Ai chịu trách nhiệm khi máy gặp sự cố?",
     "faqPlaceholderAnswer": "[Câu trả lời do doanh nghiệp cung cấp.]",
+    "faqMinDurationAnswer": "Tối thiểu 01 tháng, có các gói 03, 06 và 12 tháng, gia hạn bằng phụ lục hợp đồng.",
     "faqLiabilityAnswer": "Quốc Bảo chịu trách nhiệm bảo trì trong suốt thời gian thuê; kỹ thuật có mặt tại công trình chậm nhất 48 giờ khi có sự cố, hỗ trợ qua hotline 24/7."
   },
   "RentalForm": {
@@ -489,10 +456,12 @@
     ],
     "callDepartmentLabel": "Gọi {name}",
     "zaloDepartmentLabel": "Chat Zalo {name}",
+    "zaloBadge": "Zalo",
     "faqEyebrow": "Hỏi đáp",
     "faqTitle": "Câu hỏi thường gặp \ntrước khi liên hệ",
     "faqNotFoundPrefix": "Chưa thấy câu trả lời? Gọi",
     "faqQuoteTime": "Bao lâu thì nhận được báo giá?",
+    "faqQuoteTimeAnswer": "Trong ngày làm việc khi có đủ thông tin lưu lượng, loại bùn và mặt bằng.",
     "faqPlaceholderAnswer": "[Câu trả lời do doanh nghiệp cung cấp.]",
     "faqSiteSurvey": "Có khảo sát tận nơi không?",
     "faqSiteSurveyAnswer": "Có. Kỹ sư {name} khảo sát hiện trạng, tư vấn công nghệ và đề xuất cấu hình phù hợp với lưu lượng, đặc tính nước thải và ngân sách trước khi báo giá.",
@@ -587,9 +556,7 @@
   },
   "TopBar": {
     "mobileStrip": "Khảo sát miễn phí · Bảo hành {months} tháng",
-    "workingHours": "Giờ làm việc: {hours} · Khảo sát miễn phí toàn quốc",
-    "zaloLabel": "Zalo: {zalo}",
-    "hotlineLabel": "Hotline: {phone}"
+    "welcomeMessage": "Chào mừng bạn đến với {name}"
   },
   "Pagination": {
     "ariaLabel": "Phân trang",
@@ -645,9 +612,9 @@
   },
   "Nav": {
     "home": "Trang chủ",
-    "about": "Giới thiệu",
+    "about": "Về chúng tôi",
     "products": "Sản phẩm",
-    "rental": "Cho thuê máy",
+    "rental": "Dịch vụ",
     "news": "Tin tức",
     "contact": "Liên hệ",
     "mainMenuLabel": "Menu chính",
@@ -656,16 +623,11 @@
     "allProducts": "Tất cả sản phẩm",
     "serviceBadge": "Dịch vụ"
   },
-  "TrustStrip": {
-    "ariaLabel": "Cam kết dịch vụ",
-    "survey": { "title": "Khảo sát miễn phí", "text": "Kỹ sư đến tận nơi" },
-    "quote": { "title": "Báo giá trong ngày", "text": "Gọi {hotline}" },
-    "installation": { "title": "Lắp đặt toàn quốc", "text": "Chạy thử, bàn giao" },
-    "warranty": { "title": "Bảo hành {months} tháng", "text": "Sẵn linh kiện thay thế" }
-  },
   "Footer": {
+    "slogan": "Giải pháp công nghệ – Kiến tạo môi trường xanh. Thiết kế, chế tạo thiết bị xử lý nước thải và bùn từ 2017.",
+    "aboutHeading": "Về chúng tôi",
+    "contactHeading": "Liên hệ",
     "productsHeading": "Sản phẩm",
-    "supportHeading": "Hỗ trợ",
     "taxId": "MST",
     "hotline": "Hotline",
     "email": "Email",
@@ -683,6 +645,7 @@
     "articleImageLabel": "Ảnh tin",
     "productImageLabel": "Ảnh sản phẩm",
     "priceOnRequest": "Liên hệ",
+    "rentableBadge": "CÓ CHO THUÊ",
     "callLabel": "Gọi {phone}",
     "callHotlineLabel": "Gọi hotline {phone}",
     "zaloChat": "Chat Zalo",

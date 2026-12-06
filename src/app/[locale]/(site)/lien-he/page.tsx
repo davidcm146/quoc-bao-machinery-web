@@ -75,7 +75,7 @@ export default async function ContactPage() {
   }))
 
   const faqs: FaqItem[] = [
-    { question: t("faqQuoteTime"), answer: t("faqPlaceholderAnswer") },
+    { question: t("faqQuoteTime"), answer: t("faqQuoteTimeAnswer") },
     { question: t("faqSiteSurvey"), answer: t("faqSiteSurveyAnswer", { name: siteConfig.name }) },
     { question: t("faqRentalPrep"), answer: t("faqRentalPrepAnswer", { name: siteConfig.name }) },
     { question: t("faqWarranty"), answer: t("faqWarrantyAnswer", { months: siteConfig.warrantyMonths }) },
@@ -91,6 +91,7 @@ export default async function ContactPage() {
         eyebrow={tNav("contact")}
         title={t("heroTitle", { name: siteConfig.name })}
         description={t("heroDescription")}
+        image={{ src: "/brand/site/truck-crane-site.jpg" }}
       />
 
       <section aria-label={t("mapSectionLabel")} className="relative flex flex-col gap-8">
@@ -105,15 +106,10 @@ export default async function ContactPage() {
         </div>
 
         <div className="container-page">
-          <ul className="relative z-10 -mt-20 grid grid-cols-2 gap-3 rounded-2xl border bg-card p-4 shadow-[0_18px_44px_rgba(15,61,35,.14)] md:p-5 lg:grid-cols-3">
+          <ul className="relative z-10 -mt-20 grid grid-cols-2 gap-3 rounded-2xl border border-input bg-card p-4 shadow-[0_18px_44px_rgba(0,50,97,.14)] md:p-5 lg:grid-cols-3">
             {channels.map(({ icon: Icon, label, value, href, iconClass, valueClass, iconIsZaloBadge }) => (
               <li key={label}>
-                <a
-                  href={href}
-                  target={href.startsWith("http") ? "_blank" : undefined}
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 rounded-lg p-2"
-                >
+                <a href={href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-lg p-2">
                   <span
                     className={cn(
                       "flex size-12 shrink-0 items-center justify-center rounded-full",
@@ -150,7 +146,7 @@ export default async function ContactPage() {
           </div>
 
           <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
-            <div className="flex flex-col gap-5 rounded-2xl border border-[#D3E6D9] p-6 md:p-8">
+            <div className="flex flex-col gap-5 rounded-2xl border border-input p-6 md:p-8">
               <ContactForm />
             </div>
 
@@ -159,8 +155,11 @@ export default async function ContactPage() {
               <p className="text-sm text-brand-dark-foreground/70">{t("departmentsDescription")}</p>
               <ul className="flex flex-col gap-4">
                 {departments.map(({ icon: Icon, name, desc }, index) => (
-                  <li key={index} className="flex items-center gap-3 rounded-xl bg-white/5 p-3.5">
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                  <li
+                    key={index}
+                    className="flex items-center gap-3 rounded-[14px] border border-white/10 bg-white/5 p-3.5"
+                  >
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary-hover text-primary-foreground">
                       <Icon className="size-5" aria-hidden />
                     </span>
                     <div className="flex-1">
@@ -169,19 +168,21 @@ export default async function ContactPage() {
                     </div>
                     <a
                       href={siteConfig.contact.hotlineHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       aria-label={t("callDepartmentLabel", { name })}
-                      className="flex size-9 shrink-0 items-center justify-center rounded-full bg-gold text-gold-foreground"
+                      className="flex size-11 shrink-0 items-center justify-center rounded-full bg-gold text-gold-foreground"
                     >
-                      <PhoneIcon className="size-4" aria-hidden />
+                      <PhoneIcon className="size-4.5" aria-hidden />
                     </a>
                     <a
                       href={siteConfig.contact.zaloHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={t("zaloDepartmentLabel", { name })}
-                      className="flex size-9 shrink-0 items-center justify-center rounded-full bg-zalo text-xs font-bold text-zalo-foreground"
+                      className="flex size-11 shrink-0 items-center justify-center rounded-full bg-zalo text-[11px] font-extrabold text-zalo-foreground"
                     >
-                      <HeadsetIcon className="size-4" aria-hidden />
+                      {t("zaloBadge")}
                     </a>
                   </li>
                 ))}
@@ -192,7 +193,7 @@ export default async function ContactPage() {
 
         <section
           aria-labelledby="faq-title"
-          className="grid gap-8 rounded-2xl bg-[#F4FAF6] p-6 md:p-8 lg:grid-cols-[1fr_1.4fr]"
+          className="grid gap-8 rounded-2xl bg-surface p-6 md:p-8 lg:grid-cols-[1fr_1.4fr]"
         >
           <div className="flex flex-col gap-2">
             <span className="flex items-center gap-2.5 text-xs font-extrabold tracking-[0.1em] text-primary uppercase">

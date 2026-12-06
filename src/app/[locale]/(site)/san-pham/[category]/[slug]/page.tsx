@@ -128,6 +128,8 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/san-p
           <aside className="rounded-xl border p-4.5 sm:flex sm:flex-col sm:gap-3.5">
             <a
               href={siteConfig.contact.hotlineHref}
+              target="_blank"
+              rel="noopener noreferrer"
               className="hidden flex-col gap-0.5 rounded-lg bg-primary px-4 py-3.5 text-primary-foreground sm:flex"
             >
               <span className="text-xs text-primary-foreground/80">{t("callConsult")}</span>
