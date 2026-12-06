@@ -17,7 +17,7 @@ const fontSans = Be_Vietnam_Pro({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} – ${siteConfig.tagline}`,
+    default: siteConfig.legalName,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -33,12 +33,12 @@ export const metadata: Metadata = {
     locale: siteConfig.locale,
     url: "/",
     siteName: siteConfig.name,
-    title: `${siteConfig.name} – ${siteConfig.tagline}`,
+    title: siteConfig.legalName,
     description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} – ${siteConfig.tagline}`,
+    title: siteConfig.legalName,
     description: siteConfig.description,
   },
   robots: {

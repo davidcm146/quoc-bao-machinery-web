@@ -43,6 +43,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/tin-tuc/
     path: routes.article(slug),
     paths: articlePaths(article.slugs),
     type: "article",
+    images: article.images.length > 0 ? article.images.map((image) => ({ url: image.url, alt: image.alt })) : undefined,
   })
 }
 

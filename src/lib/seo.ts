@@ -106,7 +106,7 @@ export function createMetadata({
   type = "website",
   noIndex = false,
 }: PageMetadataInput): Metadata {
-  const socialTitle = title ?? `${siteConfig.name} – ${siteConfig.tagline}`
+  const socialTitle = title ?? siteConfig.legalName
   const url = path ? localizedPath(path, locale) : undefined
   const alternatePaths = paths ?? (path ? Object.fromEntries(routing.locales.map((l) => [l, path])) : {})
 
@@ -143,7 +143,7 @@ export function organizationJsonLd(): WithContext<LocalBusiness> {
     legalName: siteConfig.legalName,
     description: siteConfig.description,
     url: siteConfig.url,
-    logo: absoluteUrl("/icon.svg"),
+    logo: absoluteUrl("/icon.jpg"),
     image: absoluteUrl("/opengraph-image"),
     telephone: siteConfig.contact.hotlineHref.replace("tel:", ""),
     email: siteConfig.contact.email,

@@ -50,6 +50,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/san-pham
     description: t("metaDescription", { name: product.name, months: siteConfig.warrantyMonths }),
     path: routes.product(product.categorySlug, product.slug),
     paths: productPaths(product.category, product.slugs),
+    images: product.images.length > 0 ? product.images.map((image) => ({ url: image.url, alt: image.alt })) : undefined,
   })
 }
 
