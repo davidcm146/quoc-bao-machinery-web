@@ -2,11 +2,10 @@
 
 import "server-only"
 
-import { updateTag } from "next/cache"
-
 import { fail, failValidation, ok, type ActionResult } from "@/lib/action-result"
 import { getSessionUser, NOT_SIGNED_IN_MESSAGE } from "@/lib/auth/session"
 import { cacheTags } from "@/lib/cache-tags"
+import { refreshPublicPages } from "@/lib/refresh-public-pages"
 import { parseId } from "@/types/common"
 
 import { getProductCategoryByCode } from "./categories"
@@ -18,8 +17,8 @@ import { productInputSchema, type ProductInput } from "./schema"
  * Server Actions for products, called by the Admin forms.
  * Server Actions are public HTTP endpoints, so each one validates every argument
  * before calling ./mutations, then refreshes the cached public pages with
- * updateTag (read-your-own-writes). The session check here only turns "not
- * signed in" into a form message; ./mutations enforces it again with requireAdmin().
+ * refreshPublicPages (src/lib/refresh-public-pages.ts). The session check here
+ * only turns "not signed in" into a form message; ./mutations enforces it again with requireAdmin().
  */
 
 const INVALID_ID = "Sản phẩm không hợp lệ"
@@ -31,7 +30,7 @@ export async function createProductAction(input: ProductInput): Promise<ActionRe
   if (!parsed.success) return failValidation(parsed.error)
 
   const result = await createProduct(parsed.data)
-  if (result.ok) updateTag(cacheTags.products)
+  if (result.ok) refreshPublicPages(cacheTags.products)
   return result
 }
 
@@ -47,7 +46,7 @@ export async function updateProductAction(
   if (!parsed.success) return failValidation(parsed.error)
 
   const result = await updateProduct(productId, parsed.data)
-  if (result.ok) updateTag(cacheTags.products)
+  if (result.ok) refreshPublicPages(cacheTags.products)
   return result
 }
 
@@ -58,7 +57,7 @@ export async function deleteProductAction(id: string): Promise<ActionResult> {
   if (productId === null) return fail(INVALID_ID)
 
   const result = await deleteProduct(productId)
-  if (result.ok) updateTag(cacheTags.products)
+  if (result.ok) refreshPublicPages(cacheTags.products)
   return result
 }
 
@@ -73,7 +72,7 @@ export async function setProductPublishedAction(
   if (productId === null) return fail(INVALID_ID)
 
   const result = await setProductPublished(productId, published)
-  if (result.ok) updateTag(cacheTags.products)
+  if (result.ok) refreshPublicPages(cacheTags.products)
   return result
 }
 

@@ -93,13 +93,9 @@ export function ProductEditForm({ mode, product }: { mode: "new" | "edit"; produ
       return
     }
 
-    if (mode === "new") {
-      toast.success("Đã tạo sản phẩm")
-      router.push("/admin/products")
-    } else {
-      toast.success("Đã lưu thay đổi")
-      router.push(`/admin/products/${result.data.id}`)
-    }
+    // Back to the list after both create and edit.
+    toast.success(mode === "new" ? "Đã tạo sản phẩm" : "Đã lưu thay đổi")
+    router.push("/admin/products")
     router.refresh()
   }
 

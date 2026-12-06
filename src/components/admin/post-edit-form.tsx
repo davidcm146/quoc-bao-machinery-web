@@ -76,13 +76,9 @@ export function PostEditForm({ mode, article }: { mode: "new" | "edit"; article?
       return
     }
 
-    if (mode === "new") {
-      toast.success("Đã tạo bài viết")
-      router.push("/admin/posts")
-    } else {
-      toast.success("Đã lưu thay đổi")
-      router.push(`/admin/posts/${result.data.id}`)
-    }
+    // Back to the list after both create and edit.
+    toast.success(mode === "new" ? "Đã tạo bài viết" : "Đã lưu thay đổi")
+    router.push("/admin/posts")
     router.refresh()
   }
 

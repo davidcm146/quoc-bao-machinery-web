@@ -2,11 +2,10 @@
 
 import "server-only"
 
-import { updateTag } from "next/cache"
-
 import { fail, failValidation, type ActionResult } from "@/lib/action-result"
 import { getSessionUser, NOT_SIGNED_IN_MESSAGE } from "@/lib/auth/session"
 import { cacheTags } from "@/lib/cache-tags"
+import { refreshPublicPages } from "@/lib/refresh-public-pages"
 import { idSchema } from "@/types/common"
 
 import { createArticle, deleteArticle, updateArticle } from "./mutations"
@@ -16,8 +15,8 @@ import { articleInputSchema, type ArticleInput } from "./schema"
  * Server Actions for articles, called by the Admin forms.
  * Server Actions are public HTTP endpoints, so each one validates every argument
  * before calling ./mutations, then refreshes the cached public pages with
- * updateTag (read-your-own-writes). The session check here only turns "not
- * signed in" into a form message; ./mutations enforces it again with requireAdmin().
+ * refreshPublicPages (src/lib/refresh-public-pages.ts). The session check here
+ * only turns "not signed in" into a form message; ./mutations enforces it again with requireAdmin().
  */
 
 const INVALID_ID = "Bài viết không hợp lệ"
@@ -29,7 +28,7 @@ export async function createArticleAction(input: ArticleInput): Promise<ActionRe
   if (!parsed.success) return failValidation(parsed.error)
 
   const result = await createArticle(parsed.data)
-  if (result.ok) updateTag(cacheTags.articles)
+  if (result.ok) refreshPublicPages(cacheTags.articles)
   return result
 }
 
@@ -46,7 +45,7 @@ export async function updateArticleAction(
   if (!parsed.success) return failValidation(parsed.error)
 
   const result = await updateArticle(BigInt(parsedId.data), parsed.data)
-  if (result.ok) updateTag(cacheTags.articles)
+  if (result.ok) refreshPublicPages(cacheTags.articles)
   return result
 }
 
@@ -57,6 +56,6 @@ export async function deleteArticleAction(id: string): Promise<ActionResult> {
   if (!parsedId.success) return fail(INVALID_ID)
 
   const result = await deleteArticle(BigInt(parsedId.data))
-  if (result.ok) updateTag(cacheTags.articles)
+  if (result.ok) refreshPublicPages(cacheTags.articles)
   return result
 }

@@ -570,7 +570,7 @@
     "videoLabel": "Product video",
     "mainImageLabel": "Main product photo",
     "photoLabel": "Photo {n}",
-    "watchVideoLabel": "Watch product video"
+    "videoThumbLabel": "Video {n}"
   },
   "NotFoundPage": {
     "metaTitle": "Page Not Found",

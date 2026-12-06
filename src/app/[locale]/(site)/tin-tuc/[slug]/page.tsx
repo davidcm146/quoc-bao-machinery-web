@@ -97,7 +97,7 @@ export default async function ArticlePage({ params }: PageProps<"/[locale]/tin-t
 
           {/* Admin-authored HTML from the rich-text editor; images/videos/product embeds live inside it. */}
           <div
-            className="flex flex-col gap-3 [&_a]:text-primary [&_a]:underline [&_blockquote]:border-l-2 [&_blockquote]:border-primary [&_blockquote]:pl-3 [&_blockquote]:italic [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-foreground [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-foreground [&_img]:max-w-full [&_img]:rounded-lg [&_ol]:list-decimal [&_ol]:pl-5 [&_table]:w-full [&_table]:border-collapse [&_td]:border [&_td]:p-2 [&_th]:border [&_th]:bg-surface [&_th]:p-2 [&_ul]:list-disc [&_ul]:pl-5"
+            className="flex flex-col gap-3 [&_a]:text-primary [&_a]:underline [&_blockquote]:border-l-2 [&_blockquote]:border-primary [&_blockquote]:pl-3 [&_blockquote]:italic [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-foreground [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-foreground [&_iframe]:aspect-video [&_iframe]:w-full [&_iframe]:rounded-lg [&_img]:max-w-full [&_img]:rounded-lg [&_ol]:list-decimal [&_ol]:pl-5 [&_table]:w-full [&_table]:border-collapse [&_td]:border [&_td]:p-2 [&_th]:border [&_th]:bg-surface [&_th]:p-2 [&_ul]:list-disc [&_ul]:pl-5 [&_video]:max-h-[70vh] [&_video]:w-full [&_video]:rounded-lg [&_video]:bg-black"
             dangerouslySetInnerHTML={{ __html: article.content }}
           />
 

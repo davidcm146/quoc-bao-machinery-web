@@ -38,7 +38,7 @@ import {
  * Reads for products (Data Access Layer).
  *
  * Public reads: cached with "use cache", tagged `products`. Every product write
- * calls updateTag(cacheTags.products), so pages refresh right after an Admin
+ * calls refreshPublicPages(cacheTags.products), so pages refresh right after an Admin
  * edit; products only change through Admin, hence cacheLife("max"). `locale` is
  * always required so an English page can never get Vietnamese data by accident.
  *
