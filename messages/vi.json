@@ -114,7 +114,7 @@
     "readyLines": [
       { "title": "Máy ép bùn trục vít đa đĩa", "text": "Công suất 0,5 – 20 m³/giờ, tự làm sạch, đã cung cấp 87 máy và 42 lượt cho thuê." },
       { "title": "Máy ép bùn băng tải", "text": "Khổ băng 500 – 2000 mm, vận hành liên tục cho lượng bùn lớn." },
-      { "title": "Tuyển nổi DAF", "text": "Siêu nông 23 – 100 m³/giờ và áp lực sâu 1 – 22 m³/giờ, 35 hệ thống đã cung cấp." },
+      { "title": "Tuyển nổi DAF", "text": "Siêu nông 6 – 150 m³/giờ và áp lực sâu 1 – 25 m³/giờ, 35 hệ thống đã cung cấp." },
       { "title": "Lắp đặt – bảo trì – cho thuê", "text": "Bảo hành 18 tháng, bảo trì trọn đời, kỹ thuật có mặt trong 48 giờ." }
     ],
     "equipmentTitle": "Hệ thống thiết bị",
@@ -173,7 +173,7 @@
     "capabilityItems": [
       {
         "title": "Chế tạo tuyển nổi DAF",
-        "text": "Gia công thân bể, đáy, ray dầm gạt Inox 304; dòng siêu nông 23 – 100 m³/giờ và áp lực sâu 1 – 22 m³/giờ."
+        "text": "Gia công thân bể, đáy, ray dầm gạt Inox 304; dòng siêu nông 6 – 150 m³/giờ và áp lực sâu 1 – 25 m³/giờ."
       },
       {
         "title": "Máy ép bùn băng tải",
@@ -583,6 +583,7 @@
   },
   "Hero": {
     "ariaLabel": "Giới thiệu nổi bật",
+    "pageTitle": "{name} – máy ép bùn trục vít đa đĩa & thiết bị tuyển nổi siêu nông",
     "slideLabel": "Slide {n}",
     "prevSlideLabel": "Slide trước",
     "nextSlideLabel": "Slide tiếp theo",

@@ -34,8 +34,8 @@ export const siteConfig = {
   language: "vi",
 
   contact: {
-    hotline: "038 48 48 188",
-    hotlineHref: "tel:+84384848188",
+    hotline: "0972 616 093",
+    hotlineHref: "tel:+84972616093",
     email: "quocbaomoitruongvn@gmail.com",
     zalo: "097 261 6093",
     zaloHref: "https://zalo.me/0972616093",

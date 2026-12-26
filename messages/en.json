@@ -114,7 +114,7 @@
     "readyLines": [
       { "title": "Multi-Disc Screw Press", "text": "Capacity 0.5 – 20 m³/h, self-cleaning; 87 units supplied and 42 rentals to date." },
       { "title": "Belt Filter Press", "text": "500 – 2000 mm belt width, continuous operation for large sludge volumes." },
-      { "title": "DAF Flotation", "text": "Super-shallow 23 – 100 m³/h and deep-pressurized 1 – 22 m³/h; 35 systems supplied." },
+      { "title": "DAF Flotation", "text": "Super-shallow 6 – 150 m³/h and deep-pressurized 1 – 25 m³/h; 35 systems supplied." },
       { "title": "Installation – Maintenance – Rental", "text": "18-month warranty, lifetime maintenance, technicians on-site within 48 hours." }
     ],
     "equipmentTitle": "Equipment Systems",
@@ -173,7 +173,7 @@
     "capabilityItems": [
       {
         "title": "DAF Flotation Manufacturing",
-        "text": "Fabrication of tank bodies, bases and scraper beam rails in 304 stainless steel; super-shallow 23 – 100 m³/h and deep-pressurized 1 – 22 m³/h lines."
+        "text": "Fabrication of tank bodies, bases and scraper beam rails in 304 stainless steel; super-shallow 6 – 150 m³/h and deep-pressurized 1 – 25 m³/h lines."
       },
       {
         "title": "Belt Filter Press",
@@ -583,6 +583,7 @@
   },
   "Hero": {
     "ariaLabel": "Featured highlights",
+    "pageTitle": "{name} – multi-disc screw press sludge dewaterers & super-shallow flotation units",
     "slideLabel": "Slide {n}",
     "prevSlideLabel": "Previous slide",
     "nextSlideLabel": "Next slide",
