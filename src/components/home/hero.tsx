@@ -12,11 +12,14 @@ import { siteConfig } from "@/config/site"
 const SLIDE_DURATION = 5000
 
 /** All 3 slides are ready-made marketing banners (logo, copy, hotline, CTA already
- * baked into the image) — no text/CTA overlay is rendered on top of any of them. */
-const SLIDE_IMAGES: string[] = [
-  "/brand/site/hero-banner-rental.jpg",
-  "/brand/site/hero-banner-daf.jpg",
-  "/brand/site/hero-banner-screw-press.jpg",
+ * baked into the image) — no text/CTA overlay is rendered on top of any of them.
+ * `width`/`height` are the files' real pixel dimensions: the 3 banners were exported
+ * at slightly different ratios (~2.48:1 and ~3:1), so the section below sizes itself
+ * to the active slide's own ratio instead of one fixed ratio for all 3. */
+const SLIDES: { src: string; width: number; height: number }[] = [
+  { src: "/brand/site/hero-banner-rental.jpg", width: 1280, height: 516 },
+  { src: "/brand/site/hero-banner-daf.jpg", width: 1280, height: 427 },
+  { src: "/brand/site/hero-banner-screw-press.jpg", width: 1280, height: 514 },
 ]
 
 /**
@@ -45,15 +48,18 @@ export function Hero() {
     }
   }, [emblaApi])
 
+  // vw-based height matching the ACTIVE slide's own ratio: `fit="contain"` below then
+  // never has a mismatched box to letterbox. Built as `height: clamp(...)` with plain
+  // vw units rather than the `aspect-ratio` CSS property, which previously broke
+  // Embla's width measurement in Safari on this same component (see git history).
+  const activeSlide = SLIDES[selectedIndex]
+  const heightVw = (100 / (activeSlide.width / activeSlide.height)).toFixed(3)
+
   return (
     <section
       aria-label={t("ariaLabel")}
-      // Height tracks width continuously (≈ the banners' own ~2.5:1 ratio) instead of
-      // jumping between fixed per-breakpoint values, so `fit="contain"` below never has
-      // to show a large mismatched gap. A plain `h-[clamp(...)]` is used instead of the
-      // `aspect-ratio` CSS property, which previously broke Embla's width measurement in
-      // Safari (see git history) — clamp() computes a height with no such side effect.
-      className="relative h-[clamp(220px,40vw,480px)] overflow-hidden bg-brand-dark"
+      className="relative overflow-hidden bg-brand-dark transition-[height] duration-300 ease-out"
+      style={{ height: `clamp(220px, ${heightVw}vw, 480px)` }}
     >
       {/* All 3 slide images are banners with their own baked-in text, so the page's
           one required H1 is here, visually hidden (SEO/screen readers only). */}
@@ -61,7 +67,7 @@ export function Hero() {
 
       <div ref={emblaRef} className="h-full overflow-hidden">
         <div className="flex h-full">
-          {SLIDE_IMAGES.map((src, index) => (
+          {SLIDES.map((slide, index) => (
             <div
               key={index}
               aria-hidden={index !== selectedIndex}
@@ -74,7 +80,7 @@ export function Hero() {
               <ImagePlaceholder
                 tone="dark"
                 label={t("slideLabel", { n: index + 1 })}
-                src={src}
+                src={slide.src}
                 sizes="100vw"
                 priority={index === 0}
                 fit="contain"
