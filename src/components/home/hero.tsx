@@ -48,10 +48,12 @@ export function Hero() {
     }
   }, [emblaApi])
 
-  // vw-based height matching the ACTIVE slide's own ratio: `fit="contain"` below then
-  // never has a mismatched box to letterbox. Built as `height: clamp(...)` with plain
-  // vw units rather than the `aspect-ratio` CSS property, which previously broke
-  // Embla's width measurement in Safari on this same component (see git history).
+  // Height is a straight percentage of width (vw), matching the ACTIVE slide's own
+  // ratio, with no min/max clamp — the section is always exactly as tall as the full-
+  // bleed image needs, at any browser width, so `fit="contain"` never has a mismatched
+  // box to letterbox. Plain vw units are used rather than the `aspect-ratio` CSS
+  // property, which previously broke Embla's width measurement in Safari here (see git
+  // history).
   const activeSlide = SLIDES[selectedIndex]
   const heightVw = (100 / (activeSlide.width / activeSlide.height)).toFixed(3)
 
@@ -59,7 +61,7 @@ export function Hero() {
     <section
       aria-label={t("ariaLabel")}
       className="relative overflow-hidden bg-brand-dark transition-[height] duration-300 ease-out"
-      style={{ height: `clamp(220px, ${heightVw}vw, 600px)` }}
+      style={{ height: `${heightVw}vw` }}
     >
       {/* All 3 slide images are banners with their own baked-in text, so the page's
           one required H1 is here, visually hidden (SEO/screen readers only). */}
