@@ -46,10 +46,12 @@ export function AboutSection() {
 
       <div data-reveal suppressHydrationWarning className="relative pb-8 pl-8">
         <span aria-hidden className="absolute bottom-0 left-0 h-[70%] w-[70%] rounded-md border-4 border-gold" />
+        {/* Matches the source image's own ratio (960x1084) exactly, so object-cover never
+            has to crop any of it away. */}
         <ImagePlaceholder
           label={t("posterImageLabel")}
           src="/brand/site/rental-poster.jpg"
-          className="relative aspect-[4/5] w-full rounded-md"
+          className="relative aspect-[960/1084] w-full rounded-md"
         />
       </div>
     </section>
