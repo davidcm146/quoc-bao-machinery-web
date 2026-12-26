@@ -59,7 +59,7 @@ export function Hero() {
     <section
       aria-label={t("ariaLabel")}
       className="relative overflow-hidden bg-brand-dark transition-[height] duration-300 ease-out"
-      style={{ height: `clamp(220px, ${heightVw}vw, 480px)` }}
+      style={{ height: `clamp(220px, ${heightVw}vw, 600px)` }}
     >
       {/* All 3 slide images are banners with their own baked-in text, so the page's
           one required H1 is here, visually hidden (SEO/screen readers only). */}
