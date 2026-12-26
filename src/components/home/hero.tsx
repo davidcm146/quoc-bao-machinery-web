@@ -48,7 +48,12 @@ export function Hero() {
   return (
     <section
       aria-label={t("ariaLabel")}
-      className="relative h-70 overflow-hidden bg-brand-dark md:h-90 lg:h-105 xl:h-120"
+      // Height tracks width continuously (≈ the banners' own ~2.5:1 ratio) instead of
+      // jumping between fixed per-breakpoint values, so `fit="contain"` below never has
+      // to show a large mismatched gap. A plain `h-[clamp(...)]` is used instead of the
+      // `aspect-ratio` CSS property, which previously broke Embla's width measurement in
+      // Safari (see git history) — clamp() computes a height with no such side effect.
+      className="relative h-[clamp(220px,40vw,480px)] overflow-hidden bg-brand-dark"
     >
       {/* All 3 slide images are banners with their own baked-in text, so the page's
           one required H1 is here, visually hidden (SEO/screen readers only). */}
