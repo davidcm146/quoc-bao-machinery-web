@@ -72,6 +72,7 @@ export function Hero() {
                 src={src}
                 sizes="100vw"
                 priority={index === 0}
+                fit="contain"
                 className="absolute inset-0 size-full rounded-none"
               />
             </div>

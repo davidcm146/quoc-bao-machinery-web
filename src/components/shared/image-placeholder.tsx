@@ -20,6 +20,7 @@ export function ImagePlaceholder({
   src,
   sizes = "(min-width: 1024px) 50vw, 100vw",
   priority = false,
+  fit = "cover",
   className,
 }: {
   label?: string
@@ -27,6 +28,8 @@ export function ImagePlaceholder({
   src?: string | null
   sizes?: string
   priority?: boolean
+  /** "contain" for images (like ready-made banners) whose edges must never be cropped. */
+  fit?: "cover" | "contain"
   className?: string
 }) {
   if (src) {
@@ -42,7 +45,7 @@ export function ImagePlaceholder({
           // Next 16 replaced `priority`: load the top-of-page image first instead of lazily.
           {...(priority && { loading: "eager" as const, fetchPriority: "high" as const })}
           draggable={false}
-          className="object-cover object-center"
+          className={cn("object-center", fit === "cover" ? "object-cover" : "object-contain")}
         />
       </div>
     )
