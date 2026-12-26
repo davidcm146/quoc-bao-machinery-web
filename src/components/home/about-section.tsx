@@ -46,15 +46,10 @@ export function AboutSection() {
 
       <div data-reveal suppressHydrationWarning className="relative pb-8 pl-8">
         <span aria-hidden className="absolute bottom-0 left-0 h-[70%] w-[70%] rounded-md border-4 border-gold" />
-        {/* The source banner is a wide marketing graphic (logo + machine photo + checklist, all
-            in one landscape image); showing it uncropped in this portrait slot needs
-            fit="contain" (whitespace top/bottom) instead of cover, which would always
-            have to cut some of those elements out. */}
         <ImagePlaceholder
           label={t("posterImageLabel")}
-          src="/brand/site/hero-banner-rental.jpg"
-          fit="contain"
-          className="relative aspect-[4/5] w-full rounded-md bg-background"
+          src="/brand/site/rental-poster.jpg"
+          className="relative aspect-[4/5] w-full rounded-md"
         />
       </div>
     </section>
