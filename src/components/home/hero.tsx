@@ -17,9 +17,9 @@ const SLIDE_DURATION = 5000
  * at slightly different ratios (~2.48:1 and ~3:1), so the section below sizes itself
  * to the active slide's own ratio instead of one fixed ratio for all 3. */
 const SLIDES: { src: string; width: number; height: number }[] = [
-  { src: "/brand/site/hero-banner-rental.jpg", width: 1280, height: 516 },
-  { src: "/brand/site/hero-banner-daf.jpg", width: 1280, height: 427 },
-  { src: "/brand/site/hero-banner-screw-press.jpg", width: 1280, height: 514 },
+  { src: "/brand/site/hero-banner-rental.jpg", width: 2560, height: 1032 },
+  { src: "/brand/site/hero-banner-daf.jpg", width: 2560, height: 854 },
+  { src: "/brand/site/hero-banner-screw-press.jpg", width: 2560, height: 1028 },
 ]
 
 /**
